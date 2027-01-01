@@ -1,7 +1,7 @@
 # virtax-perf-arena
 
 [![CI](https://github.com/jollyroger1480/virtax-perf-arena/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jollyroger1480/virtax-perf-arena/actions/workflows/ci.yml)
-![Version 0.9.2](https://img.shields.io/badge/version-0.9.2-22c55e)
+![Version 0.9.3](https://img.shields.io/badge/version-0.9.3-22c55e)
 
 ![Buccaneer Salvage — Cap'n Jules](assets/hero.jpg)
 

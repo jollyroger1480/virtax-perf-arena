@@ -3,6 +3,18 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.3] - 2027-01-01
+
+### Fixed
+
+- The New Run directory browser modal (`mode="dir"`) now shows files alongside subdirectories for reference so folders containing `.py` scripts, `.patch` files, or configs no longer appear empty.
+- Resolved `mypy` typing errors in `src/virtax_arena/server.py` (`SimpleNamespace` vs. `argparse.Namespace` and mapping types).
+
+### Changed
+
+- Updated `assets/hero.jpg` to the optimized `1920x823` banner.
+- Polished the `README.md` demo videos section and added local `scripts/build_arcade_demo.py` to `.gitignore`.
+
 ## [0.9.2] - 2027-01-01
 
 This version goes back to the original timing bench: `status`, `demo`, `variance`, `canary`, `gate`,

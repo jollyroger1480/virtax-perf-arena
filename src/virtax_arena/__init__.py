@@ -25,7 +25,7 @@ if TYPE_CHECKING:
     )
     from .variance import format_variance_markdown, run_variance_benchmark
 
-__version__ = "0.9.2"
+__version__ = "0.9.3"
 
 __all__ = [
     "ArenaConfig",
