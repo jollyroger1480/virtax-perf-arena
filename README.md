@@ -13,9 +13,9 @@
 - YouTube: [@BuccaneerSalvage](https://www.youtube.com/@BuccaneerSalvage)
 - X: [@jollyroger1480](https://x.com/jollyroger1480)
 
-[![Virtax Perf Arena v0.9.2 Arcade Demo (click to watch)](assets/arcade-demo-poster.jpg)](`v0.9.2`)
+[![Virtax Perf Arena v0.9.2 Arcade Demo (click to watch)](assets/arcade-demo-poster.jpg)](https://youtu.be/9M3sC5gO2gA)
 
-*44-second 1080p Arcade Demo — [Watch on YouTube](`v0.9.2`) or [download MP4](https://youtu.be/9M3sC5gO2gA).*
+*44-second 1080p Arcade Demo — [Watch on YouTube](https://youtu.be/9M3sC5gO2gA) or [download MP4](https://github.com/jollyroger1480/virtax-perf-arena/releases/download/v0.9.2/virtax-perf-arena-v0.9.2-arcade-demo.mp4).*
 
 Evaluates candidate performance patches in isolated copy-on-write microVMs on a
 [Virtax](https://pypi.org/project/virtax/) cluster, and shows the cluster and the results on a live
