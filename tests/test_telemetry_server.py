@@ -768,6 +768,12 @@ def test_fs_browse_lists_directories_and_detects_project_profile(client, tmp_pat
     assert repo_entry["is_git"] is True
     assert repo_entry["has_toml"] is True
 
+    # Inside the repo, mode=dir shows both subfolders and files (for reference so folders never look empty)
+    res_repo_dir = client.get("/api/fs/browse", params={"path": str(repo), "mode": "dir"})
+    assert res_repo_dir.status_code == 200
+    dir_file_names = [e["name"] for e in res_repo_dir.json()["entries"] if not e["is_dir"]]
+    assert "bench.py" in dir_file_names and "arena.toml" in dir_file_names
+
     # Inside the repo, mode=toml lists arena.toml and pyproject.toml and detects Python profile
     res_repo = client.get("/api/fs/browse", params={"path": str(repo), "mode": "toml"})
     assert res_repo.status_code == 200

@@ -575,6 +575,9 @@ pre {
   box-shadow: none; cursor: pointer; min-height: 28px;
 }
 .fs-row-main:hover { color: var(--gold-bright); filter: none; }
+.fs-row.preview { opacity: 0.78; }
+.fs-row.preview .fs-row-main { cursor: default; color: var(--muted); }
+.fs-row.preview .fs-row-main:hover { color: var(--muted); }
 .fs-icon { flex: none; width: 18px; text-align: center; color: var(--gold); font-weight: 700; }
 .fs-icon.file { color: var(--muted); }
 .fs-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -2762,16 +2765,20 @@ function renderFsList() {
     return;
   }
   const nodes = visible.map((entry) => {
-    const rowDiv = el("div", null, "fs-row");
-    const mainBtn = el("button", null, "fs-row-main");
-    mainBtn.type = "button";
+    const isPreviewFile = !entry.is_dir && fsState.mode === "dir";
+    const rowDiv = el("div", null, isPreviewFile ? "fs-row preview" : "fs-row");
+    const mainBtn = el(isPreviewFile ? "div" : "button", null, "fs-row-main");
+    if (!isPreviewFile) mainBtn.type = "button";
+    else mainBtn.title = "File in this folder — click Use Current Folder to select the folder";
     const icon = el("span", entry.is_dir ? "▸" : "·", "fs-icon" + (entry.is_dir ? "" : " file"));
     const name = el("span", entry.name + (entry.is_dir ? "/" : ""), "fs-name");
     mainBtn.append(icon, name);
-    mainBtn.addEventListener("click", () => {
-      if (entry.is_dir) loadFsDir(entry.path);
-      else selectFsPath(entry.path, fsState.detected);
-    });
+    if (!isPreviewFile) {
+      mainBtn.addEventListener("click", () => {
+        if (entry.is_dir) loadFsDir(entry.path);
+        else selectFsPath(entry.path, fsState.detected);
+      });
+    }
 
     const badges = el("span", null, "fs-badges");
     if (entry.is_dir) {
@@ -2798,7 +2805,7 @@ function renderFsList() {
         selectFsPath(entry.path, null);
       });
       rowDiv.append(useBtn);
-    } else if (!entry.is_dir) {
+    } else if (!entry.is_dir && fsState.mode !== "dir") {
       const useBtn = el("button", "Select", "fs-use-btn");
       useBtn.type = "button";
       useBtn.addEventListener("click", () => selectFsPath(entry.path, fsState.detected));
@@ -2843,7 +2850,7 @@ async function loadFsDir(path) {
     }));
     let hint = fsState.mode === "toml"
       ? "Open a folder or click a .toml file to select it."
-      : "Click a folder to open it, or click Use to pick it.";
+      : "Click a folder to open it, or click Use / Use Current Folder to pick it (files shown for reference).";
     if (fsState.detected && fsState.detected.label) {
       hint = "Detected " + fsState.detected.label + " project here. " + hint;
     }

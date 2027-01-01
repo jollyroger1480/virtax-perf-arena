@@ -255,7 +255,7 @@ The microVM was 12.5% slower with the same CV. Forking was 2.30x faster than one
 
 ## Demo videos
 
-A 56-second 1080p walkthrough of the `v0.9.2` CLI workflow and live dashboard is on YouTube and attached to
+Both `v0.9.2` 1080p walkthroughs of the CLI workflow and live Pit-Wall dashboard are on YouTube and attached to
 [Release `v0.9.2`](https://github.com/jollyroger1480/virtax-perf-arena/releases/tag/v0.9.2):
 
 | Video | Length | MP4 |

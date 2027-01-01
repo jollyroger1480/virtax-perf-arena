@@ -167,7 +167,7 @@ def _browse_directory(raw_path: str | None, mode: str, show_hidden: bool) -> dic
                         "patch_count": patch_count,
                         "has_toml": has_toml,
                     })
-                elif mode != "dir":
+                else:
                     if mode == "toml" and not name.lower().endswith(".toml"):
                         continue
                     try:
