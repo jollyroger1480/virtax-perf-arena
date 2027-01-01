@@ -1,0 +1,8 @@
+{
+  "target_dir": "target",
+  "candidates": [
+    "candidates/baseline.json",
+    "candidates/fast_index_opt.json",
+    "candidates/broken_logic_bug.json"
+  ]
+}

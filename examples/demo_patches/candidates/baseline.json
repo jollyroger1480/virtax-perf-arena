@@ -1,0 +1,7 @@
+{
+  "name": "baseline",
+  "description": "Reference implementation: list-based postings, linear membership scans, IDF recomputed per document.",
+  "files_from": {},
+  "test_cmd": ["python3", "-m", "unittest", "-q", "test_textindex"],
+  "bench_cmd": ["python3", "bench_textindex.py"]
+}

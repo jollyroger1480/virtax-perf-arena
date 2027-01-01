@@ -1,0 +1,7 @@
+{
+  "name": "broken_logic_bug",
+  "description": "Same hash-based index, but multi-term queries are intersected over only the two rarest terms, so documents missing a query term are returned. Fast and wrong: the correctness tests must reject it.",
+  "files_from": {"textindex.py": "broken_logic_bug/textindex.py"},
+  "test_cmd": ["python3", "-m", "unittest", "-q", "test_textindex"],
+  "bench_cmd": ["python3", "bench_textindex.py"]
+}

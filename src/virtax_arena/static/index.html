@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtax Perf Arena</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0e11;
+  --surface: #10161a;
+  --surface-2: #141c21;
+  --surface-3: #1a242b;
+  --line: #24313a;
+  --line-strong: #344752;
+  --text: #e7eef3;
+  --muted: #8a9aa6;
+  --dim: #5d6f7b;
+  --emerald: #2fbf71;
+  --amber: #e3a52b;
+  --crimson: #e5484d;
+  --cyan: #22b8cf;
+  --steel: #6f8fa8;
+  --mono: ui-monospace, "JetBrains Mono", "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, "Segoe UI", "Noto Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text);
+  font: 13px/1.45 var(--sans);
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font: 650 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+h2 { font: 600 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #b9c8d2; }
+h3 { font: 600 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 16px 0 7px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emerald { color: var(--emerald); }
+.amber { color: var(--amber); }
+.crimson { color: var(--crimson); }
+.cyan { color: var(--cyan); }
+.small { font-size: 11px; }
+button:focus-visible, summary:focus-visible, .scroll:focus-visible, svg:focus-visible,
+tr:focus-visible, .inspector-close:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+
+/* ---- top status bar ---- */
+#status-bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 9px 18px;
+  background: rgba(10, 14, 17, .96);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 10px 28px rgba(0, 0, 0, .35);
+}
+.brand { display: flex; align-items: center; gap: 10px; margin-right: 6px; }
+.brand-mark {
+  width: 22px; height: 22px; flex: none; position: relative;
+  border: 1px solid var(--cyan);
+  background:
+    linear-gradient(135deg, transparent 42%, var(--cyan) 42%, var(--cyan) 58%, transparent 58%),
+    #0d1519;
+  box-shadow: inset 0 0 0 3px #0a0e11;
+}
+.tagline { display: block; margin-top: 2px; font: 500 9px/1.2 var(--mono); letter-spacing: .16em; color: var(--dim); }
+.status-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 26px; padding: 2px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.chip-label { font: 600 9px/1 var(--mono); letter-spacing: .12em; color: var(--dim); }
+.chip .mono { font-size: 11px; overflow-wrap: anywhere; }
+.right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); flex: none; }
+.dot.good { background: var(--emerald); box-shadow: 0 0 7px rgba(47, 191, 113, .65); }
+.dot.warning { background: var(--amber); box-shadow: 0 0 7px rgba(227, 165, 43, .55); }
+.dot.critical { background: var(--crimson); box-shadow: 0 0 7px rgba(229, 72, 77, .6); }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 650 10px/1.35 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+  padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 2px;
+  color: var(--muted); background: rgba(255, 255, 255, .02); white-space: nowrap;
+}
+.pill.good { color: var(--emerald); border-color: rgba(47, 191, 113, .55); background: rgba(47, 191, 113, .1); }
+.pill.warn { color: var(--amber); border-color: rgba(227, 165, 43, .55); background: rgba(227, 165, 43, .1); }
+.pill.bad { color: var(--crimson); border-color: rgba(229, 72, 77, .55); background: rgba(229, 72, 77, .1); }
+.pill.cyan { color: var(--cyan); border-color: rgba(34, 184, 207, .55); background: rgba(34, 184, 207, .1); }
+.pill.dim { color: var(--dim); }
+button {
+  font: 650 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: #04120a; background: var(--emerald);
+  border: 1px solid #4be08e; border-radius: 2px;
+  padding: 8px 13px; cursor: pointer;
+}
+button:hover { background: #43d484; }
+button:disabled { background: var(--surface-3); border-color: var(--line); color: var(--muted); cursor: default; }
+
+/* ---- layout ---- */
+main { padding: 14px 18px 26px; max-width: 1680px; margin: 0 auto; }
+#notice {
+  margin-bottom: 12px; padding: 9px 12px;
+  background: rgba(229, 72, 77, .08);
+  border: 1px solid rgba(229, 72, 77, .6);
+  border-left: 3px solid var(--crimson);
+  border-radius: 2px; overflow-wrap: anywhere; color: #ffd7d8;
+}
+.kpis {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden;
+}
+.kpi { background: var(--surface); padding: 12px 14px 13px; min-width: 0; }
+.kpi-label { font: 600 9px/1.2 var(--mono); letter-spacing: .13em; color: var(--dim); }
+.kpi-value {
+  font: 650 25px/1.15 var(--mono); font-variant-numeric: tabular-nums;
+  margin-top: 5px; overflow-wrap: anywhere;
+}
+.kpi-value small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.kpi-sub { color: var(--muted); font: 11px/1.35 var(--mono); margin-top: 4px; min-height: 16px; overflow-wrap: anywhere; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+.col { display: grid; gap: 14px; min-width: 0; }
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 2px;
+  min-width: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+.panel-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px;
+  padding: 9px 13px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+}
+.panel-head .meta { font: 10px/1.3 var(--mono); color: var(--muted); letter-spacing: .03em; }
+.panel-body { padding: 12px 13px 14px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; margin-bottom: 8px; }
+.scroll { overflow: auto; max-height: 300px; padding-bottom: 4px; }
+.scroll.tall { max-height: 360px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th {
+  position: sticky; top: 0; z-index: 1; background: var(--surface); text-align: left;
+  font: 600 9px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--dim); padding: 6px 10px 6px 0; white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+td { border-top: 1px solid var(--line); padding: 7px 10px 7px 0; white-space: nowrap; vertical-align: middle; }
+th:last-child, td:last-child { padding-right: 0; }
+tbody tr:first-child td { border-top: 0; }
+tr.candidate-row { cursor: pointer; transition: background .1s ease; }
+tr.candidate-row:hover { background: rgba(34, 184, 207, .055); }
+tr.candidate-row.selected { background: rgba(34, 184, 207, .1); box-shadow: inset 2px 0 0 var(--cyan); }
+td .sub { display: block; font-size: 10.5px; color: var(--muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+td .sub.mono { font-family: var(--mono); }
+.empty { color: var(--muted); padding: 12px 0; white-space: normal; }
+.empty-pre { color: var(--dim); font-style: italic; }
+
+.badge, .verdict {
+  display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line-strong);
+  border-radius: 2px; padding: 2px 6px; font: 650 10px/1.25 var(--mono); letter-spacing: .06em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.verdict b { font-weight: 700; font-size: 10px; }
+.verdict.win { border-color: rgba(47, 191, 113, .6); color: var(--emerald); background: rgba(47, 191, 113, .08); }
+.verdict.baseline { border-color: rgba(34, 184, 207, .5); color: var(--cyan); background: rgba(34, 184, 207, .06); }
+.verdict.neutral { border-color: rgba(227, 165, 43, .55); color: var(--amber); background: rgba(227, 165, 43, .07); }
+.verdict.regression, .verdict.failed { border-color: rgba(229, 72, 77, .6); color: var(--crimson); background: rgba(229, 72, 77, .08); }
+.verdict.pending { border-color: var(--line); color: var(--muted); }
+.status-chip {
+  font: 600 10px/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+}
+.status-chip.good { color: var(--emerald); }
+.status-chip.bad { color: var(--crimson); }
+.checksum { font: 600 10px/1.3 var(--mono); letter-spacing: .02em; }
+.checksum.good { color: var(--emerald); }
+.checksum.bad { color: var(--crimson); }
+.checksum.warn { color: var(--amber); }
+.checksum.dim { color: var(--dim); }
+
+/* ---- waterfall ---- */
+.wf-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 10px; font: 10px/1.3 var(--mono); color: var(--muted); }
+.wf-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 8px; height: 8px; flex: none; border-radius: 1px; }
+.wf-row { padding: 10px 0 9px; border-top: 1px solid var(--line); }
+.wf-row:first-child { border-top: 0; padding-top: 0; }
+.wf-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+.wf-name { font-size: 12px; color: var(--text); }
+.wf-total { font-size: 11px; color: var(--muted); }
+.wf-svg { display: block; width: 100%; height: 22px; border: 1px solid var(--line); background: #0b1115; }
+.wf-svg rect { cursor: help; }
+.wf-svg rect:hover { filter: brightness(1.25); }
+.wf-labels { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; font-size: 10px; color: var(--muted); }
+.wf-label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* ---- variance ---- */
+.chart-box { position: relative; margin: -2px 0 8px; }
+.var-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.var-svg .axis-text { fill: var(--dim); font: 10px var(--mono); }
+.var-svg .row-label { fill: var(--text); font: 600 11px var(--mono); }
+.var-svg .val-text { fill: var(--text); font: 600 11px var(--mono); }
+.var-svg .cv-text { fill: var(--muted); font: 10px var(--mono); }
+.mini-figures {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); margin: 8px 0 12px;
+}
+.mini-figures > div { background: var(--surface-2); padding: 8px 10px; min-width: 0; }
+.mini-label { display: block; font: 600 9px/1.2 var(--mono); letter-spacing: .1em; color: var(--dim); }
+.mini-value { display: block; margin-top: 3px; font: 600 15px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.fork-bars {
+  display: grid; grid-template-columns: 70px minmax(0, 1fr) max-content; gap: 7px 10px;
+  align-items: center; font-size: 11px; margin-bottom: 12px;
+}
+.fork-bars .track { height: 10px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; }
+.fork-bars .track i { display: block; height: 100%; width: 0; background: var(--cyan); }
+.fork-bars .track i#b-cold { background: var(--steel); }
+.fork-bars .track i#b-fork { background: var(--cyan); }
+.fork-bars .num { font-size: 11px; color: var(--muted); }
+
+/* ---- cluster ---- */
+.cluster-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 11px/1.4 var(--mono); color: var(--muted); margin-bottom: 8px; }
+.cluster-facts b { color: var(--text); font-weight: 600; }
+.legend { display: flex; gap: 14px; font-size: 10px; color: var(--muted); font-family: var(--mono); }
+.legend i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 5px; }
+#chart { position: relative; }
+#chart svg { display: block; width: 100%; height: 150px; }
+#chart text { fill: var(--muted); font: 10px var(--mono); }
+#tip {
+  position: absolute; top: 4px; pointer-events: none; background: var(--surface-3);
+  font: 11px/1.5 var(--mono); border: 1px solid var(--line-strong); border-radius: 2px;
+  padding: 5px 8px; white-space: pre; z-index: 2;
+}
+.state { display: inline-flex; align-items: center; gap: 6px; }
+summary { cursor: pointer; font: 10px var(--mono); color: var(--muted); margin-top: 8px; width: max-content; }
+
+/* ---- timeline ---- */
+#timeline .panel-body { padding: 0; }
+#log {
+  height: 260px; overflow: auto; background: #080c0f; padding: 7px 11px;
+  font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 11.5px;
+}
+.ev {
+  display: grid; grid-template-columns: 86px 44px 178px minmax(0, 1fr); gap: 9px;
+  padding: 2px 0; border-bottom: 1px dashed rgba(36, 49, 58, .6); align-items: baseline;
+}
+.ev:last-child { border-bottom: 0; }
+.ev > * { overflow-wrap: anywhere; }
+.ev-time { color: var(--dim); }
+.ev-seq { color: var(--dim); text-align: right; }
+.ev-kind { font-weight: 650; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-kind.ev-fork, .ev-kind.ev-cache { color: var(--cyan); }
+.ev-kind.ev-apply { color: var(--amber); }
+.ev-kind.ev-test { color: #8fb3d1; }
+.ev-kind.ev-bench, .ev-kind.ev-ok { color: var(--emerald); }
+.ev-kind.ev-fail { color: var(--crimson); }
+.ev-kind.ev-sys { color: var(--muted); }
+.ev-detail { color: #c4d3dc; }
+.ev-detail .ev-msg { color: var(--text); }
+
+/* ---- inspector ---- */
+.backdrop {
+  position: fixed; inset: 0; z-index: 30; background: rgba(3, 6, 8, .55);
+  backdrop-filter: blur(1px);
+}
+.inspector {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 40;
+  width: min(540px, 95vw);
+  display: flex; flex-direction: column;
+  background: var(--surface); border-left: 1px solid var(--line-strong);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, .55);
+  transform: translateX(104%); transition: transform .18s ease;
+}
+.inspector.open { transform: translateX(0); }
+.inspector-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+}
+.inspector-head .eyebrow { font: 600 9px/1.2 var(--mono); letter-spacing: .14em; color: var(--cyan); margin-bottom: 4px; }
+.inspector-head h2 { font-size: 13px; color: var(--text); text-transform: none; letter-spacing: .02em; overflow-wrap: anywhere; }
+.inspector-close {
+  background: transparent; color: var(--muted); border: 1px solid var(--line-strong);
+  padding: 5px 8px; font-size: 12px; line-height: 1;
+}
+.inspector-close:hover { background: var(--surface-3); color: var(--text); }
+.inspector-body { overflow: auto; padding: 13px 14px 20px; }
+.insp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.stat { background: var(--surface-2); padding: 7px 9px; min-width: 0; }
+.stat-label { display: block; font: 600 8.5px/1.2 var(--mono); letter-spacing: .1em; color: var(--dim); }
+.stat-value { display: block; margin-top: 3px; font: 600 12px/1.3 var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.insp-stage { display: grid; grid-template-columns: 10px 120px minmax(0, 1fr); gap: 8px; align-items: center; padding: 3px 0; font-size: 11px; }
+.insp-stage .num { text-align: left; }
+.sample-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 88px; gap: 8px; align-items: center; padding: 2px 0; font-size: 11px; }
+.sample-idx { color: var(--dim); }
+.sample-track { height: 7px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; }
+.sample-track i { display: block; height: 100%; background: var(--emerald); }
+.sample-val { text-align: right; color: var(--text); }
+.sample-summary { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--muted); }
+.checksum-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+pre {
+  margin: 0; padding: 9px 10px; background: #0a0f12; border: 1px solid var(--line);
+  font: 11px/1.5 var(--mono); color: #cfe0ea; white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 230px; overflow: auto;
+}
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  header, main { padding-left: 10px; padding-right: 10px; }
+  #status-bar { padding: 8px 10px; }
+  .right { margin-left: 0; width: 100%; }
+  .right button { width: 100%; }
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .kpi-value { font-size: 22px; }
+  .ev { grid-template-columns: 78px 180px minmax(0, 1fr); }
+  .ev-seq { display: none; }
+  .ev-detail { grid-column: 1 / -1; }
+  .insp-grid { grid-template-columns: minmax(0, 1fr); }
+  .mini-figures { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header id="status-bar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Virtax Perf Arena</h1>
+      <span class="tagline">CoW MICROVM BENCHMARK TELEMETRY</span>
+    </div>
+  </div>
+  <div class="status-cluster" aria-label="Live system status">
+    <div class="chip" title="Cluster reachability"><span class="dot" id="conn-dot"></span><span class="chip-label">CLUSTER</span><span class="mono" id="conn">Connecting</span></div>
+    <div class="chip" title="Cluster API host"><span class="chip-label">HOST</span><span class="mono" id="api">-</span></div>
+    <div class="chip" title="Arena version and cluster build"><span class="chip-label">ARENA</span><span class="mono" id="version">-</span><span class="mono dim" id="build"></span></div>
+    <div class="chip" title="Persistent Point cache status"><span class="chip-label">POINT CACHE</span><span class="pill" id="point-cache">—</span></div>
+    <div class="chip" title="Guest kernel clocksource"><span class="chip-label">CLOCKSOURCE</span><span class="pill" id="clocksource">—</span></div>
+    <div class="chip" title="A/A canary result"><span class="chip-label">CANARY</span><span class="pill dim" id="canary-badge">—</span></div>
+    <div class="chip" title="Server-sent events connection"><span class="dot" id="sse-dot"></span><span class="chip-label">SSE</span><span class="mono" id="sse-status">Connecting</span></div>
+  </div>
+  <div class="right">
+    <button id="run" type="button">▶ Run Demo Race</button>
+  </div>
+</header>
+
+<main>
+  <p id="notice" role="alert" hidden></p>
+
+  <section class="kpis" aria-label="Performance KPIs">
+    <div class="kpi">
+      <div class="kpi-label">BEST SPEEDUP</div>
+      <div class="kpi-value emerald" id="k-best-speedup">—</div>
+      <div class="kpi-sub" id="k-best-sub">Awaiting arena report</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">COW FORK VS COLD BOOT</div>
+      <div class="kpi-value cyan" id="k-fork-speedup">—</div>
+      <div class="kpi-sub" id="k-fork-sub">Awaiting variance run</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">BARE METAL VS MICROVM CV</div>
+      <div class="kpi-value" id="k-cv-compare">—</div>
+      <div class="kpi-sub" id="k-cv-sub">Awaiting variance run</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">WARM TOTAL RUN TIME</div>
+      <div class="kpi-value" id="k-warm-total">—</div>
+      <div class="kpi-sub" id="k-warm-sub">Awaiting arena report</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="panel" id="panel-waterfall">
+        <div class="panel-head"><h2>Per-Stage Latency Waterfall</h2><span class="meta">ms · stacked by stage</span></div>
+        <div class="panel-body">
+          <div class="wf-legend" aria-hidden="true">
+            <span><i class="swatch" style="background:#22b8cf"></i>fork_ms</span>
+            <span><i class="swatch" style="background:#e3a52b"></i>apply_ms</span>
+            <span><i class="swatch" style="background:#6f8fa8"></i>test_ms</span>
+            <span><i class="swatch" style="background:#2fbf71"></i>bench_ms</span>
+            <span><i class="swatch" style="background:#8a99a6"></i>exec_overhead_ms</span>
+          </div>
+          <div id="waterfall"><p class="empty">No arena run yet. Run the demo race to capture per-stage latencies.</p></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-results">
+        <div class="panel-head"><h2>Candidate Results</h2><span class="meta" id="arena-note">No report loaded</span></div>
+        <div class="panel-body">
+          <div class="scroll tall" tabindex="0">
+            <table id="candidate-table">
+              <thead><tr><th>Candidate</th><th>Verdict</th><th>Status</th><th class="num">Median ms</th><th class="num">IQR / CV</th><th class="num">Speedup</th><th>Checksum</th></tr></thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" id="panel-variance">
+        <div class="panel-head"><h2>Variance &amp; Distribution</h2><span class="meta" id="var-note">No variance loaded</span></div>
+        <div class="panel-body">
+          <p class="empty" id="var-empty">No variance benchmark yet. Run <span class="mono">virtax-arena variance</span>, then restart the dashboard.</p>
+          <div id="var-body" hidden>
+            <div id="variance-chart" class="chart-box"></div>
+            <div class="mini-figures">
+              <div><span class="mini-label">FORK VS COLD BOOT</span><span class="mini-value cyan" id="v-speed">-</span></div>
+              <div><span class="mini-label">MEDIAN OVERHEAD</span><span class="mini-value" id="v-over">-</span></div>
+              <div><span class="mini-label">CV DELTA</span><span class="mini-value" id="v-cv">-</span></div>
+            </div>
+            <div class="fork-bars">
+              <span>Cold boot</span><div class="track"><i id="b-cold"></i></div><span class="num" id="v-cold"></span>
+              <span>CoW fork</span><div class="track"><i id="b-fork"></i></div><span class="num" id="v-fork"></span>
+            </div>
+            <div class="scroll" tabindex="0"><table>
+              <thead><tr><th>Environment</th><th class="num">Median ms</th><th class="num">IQR ms</th><th class="num">p95 ms</th><th class="num">CV</th></tr></thead>
+              <tbody id="var-rows"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-cluster">
+        <div class="panel-head"><h2>Cluster &amp; Cache Telemetry</h2><span class="meta" id="fleet-note"></span></div>
+        <div class="panel-body">
+          <div class="cluster-facts">
+            <span>WORKERS <b id="k-workers">-</b></span>
+            <span>MEMORY <b id="k-mem">-</b></span>
+            <span>POOL <b id="k-pool">-</b></span>
+            <span>MICROVMS <b id="k-vms">-</b></span>
+          </div>
+          <div class="head">
+            <h2>Memory and pool utilization</h2>
+            <div class="legend"><span><i style="background:#22b8cf"></i>Memory</span><span><i style="background:#e3a52b"></i>Pool</span></div>
+          </div>
+          <div id="chart"><div id="tip" hidden></div></div>
+          <details><summary>Recent samples as a table</summary><div class="scroll" tabindex="0"><table>
+            <thead><tr><th>Time</th><th class="num">Memory</th><th class="num">Pool</th></tr></thead><tbody id="samples"></tbody></table></div></details>
+          <h3>Nodes</h3>
+          <div class="scroll" style="max-height:none" tabindex="0"><table><thead><tr><th>Node</th><th>Role</th><th>State</th><th class="num">CPUs</th><th class="num">Memory</th></tr></thead><tbody id="nodes"></tbody></table></div>
+          <h3>MicroVMs</h3>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Machine</th><th>Phase</th><th>Worker</th><th class="num">CPUs</th><th class="num">Memory</th></tr></thead><tbody id="machines"></tbody></table></div>
+          <h3>Copy-on-write points</h3>
+          <div class="scroll" tabindex="0"><table><thead><tr><th>Point</th><th>Captured from</th><th>Pinned</th><th class="num">CPUs</th><th class="num">Memory</th></tr></thead><tbody id="points"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" id="panel-gate" style="margin-top:14px">
+    <div class="panel-head"><h2>Gate Verdicts</h2><span class="meta" id="gate-note">No gate run loaded</span></div>
+    <div class="panel-body">
+      <p class="empty" id="gate-empty">No gate result yet. Run <span class="mono">virtax-arena gate</span> to evaluate candidates.</p>
+      <div id="gate-body" hidden>
+        <div class="cluster-facts" id="gate-facts"></div>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Candidate</th><th>Verdict</th><th>Stage</th><th class="num">Speedup</th><th class="num">Res %</th><th>Checksum</th><th>Reason</th></tr></thead>
+            <tbody id="gate-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-bench" style="margin-top:14px">
+    <div class="panel-head"><h2>Virtax Virtualization Benchmark</h2><span class="meta" id="bench-note">No virtualization benchmark loaded</span></div>
+    <div class="panel-body">
+      <p class="empty" id="bench-empty">No virtualization timing benchmark yet. Run <span class="mono">virtax-arena bench-virtax</span> to capture host vs guest determinism and fork scaling.</p>
+      <div id="bench-body" hidden>
+        <div class="mini-figures">
+          <div><span class="mini-label">TIMER JITTER RATIO</span><span class="mini-value cyan" id="b-jitter-ratio">-</span></div>
+          <div><span class="mini-label">SYSCALL GETPID RATIO</span><span class="mini-value" id="b-syscall-ratio">-</span></div>
+          <div><span class="mini-label">COW TOUCH RATIO</span><span class="mini-value" id="b-cow-ratio">-</span></div>
+        </div>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Metric</th><th class="num">Host</th><th class="num">Guest</th><th class="num">Ratio (G/H)</th></tr></thead>
+            <tbody id="bench-probe-rows"></tbody>
+          </table>
+        </div>
+        <div class="cluster-facts" id="bench-flags" style="margin-top:10px"></div>
+        <h3>Concurrent CoW Fork Scaling</h3>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th class="num">n</th><th class="num">Disks</th><th class="num">Premake ms</th><th class="num">p50 ms</th><th class="num">p95 ms</th><th class="num">max ms</th><th class="num">Wall ms</th><th class="num">Forks/s</th></tr></thead>
+            <tbody id="bench-scale-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="timeline" style="margin-top:14px">
+    <div class="panel-head"><h2>Live Event Timeline</h2><span class="meta" id="event-count">0 events · fork / apply / test / bench / cache</span></div>
+    <div class="panel-body">
+      <div id="log" tabindex="0" aria-live="polite"><p class="muted" id="log-empty">No events yet.</p></div>
+    </div>
+  </section>
+</main>
+
+<div id="inspector-backdrop" class="backdrop" hidden></div>
+<aside id="inspector" class="inspector" aria-hidden="true" aria-label="Candidate inspector">
+  <div class="inspector-head">
+    <div>
+      <div class="eyebrow">CANDIDATE INSPECTOR</div>
+      <h2 id="inspector-name">—</h2>
+    </div>
+    <button id="inspector-close" class="inspector-close" type="button" aria-label="Close inspector">✕</button>
+  </div>
+  <div class="inspector-body">
+    <div class="insp-grid" id="inspector-summary"></div>
+    <h3>Stage latency</h3>
+    <div id="inspector-stages"></div>
+    <h3>Benchmark samples (ms)</h3>
+    <div id="inspector-samples"></div>
+    <h3>Checksum</h3>
+    <div id="inspector-checksum"></div>
+    <h3>Error</h3>
+    <pre id="inspector-error"></pre>
+    <h3>stdout tail</h3>
+    <pre id="inspector-stdout"></pre>
+    <h3>stderr tail</h3>
+    <pre id="inspector-stderr"></pre>
+  </div>
+</aside>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
+const MAX_SAMPLES = 120, MAX_LOG = 400;
+const COLORS = {
+  fork: "#22b8cf", apply: "#e3a52b", test: "#6f8fa8", bench: "#2fbf71", overhead: "#8a99a6",
+  bare: "#6f8fa8", microvm: "#22b8cf",
+};
+const state = { report: null, variance: null, canary: null, gate: null, bench: null, health: null, selected: null };
+
+// All server data reaches the page through textContent or numeric styles.
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  if (cls) node.className = cls;
+  return node;
+}
+function svg(tag, attrs, text) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+function put(id, text) { const node = $(id); if (node) node.textContent = text; }
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+const fmt = (v, d = 1, suffix = "") => isNum(v) ? v.toFixed(d) + suffix : "-";
+const fmtMs = (v) => !isNum(v) ? "-" : ((Math.abs(v) > 0 && Math.abs(v) < 1) ? v.toFixed(3) : v.toFixed(2)) + " ms";
+const signed = (v, d, suffix) => isNum(v) ? (v > 0 ? "+" : "") + v.toFixed(d) + suffix : "-";
+const pct = (used, total) => total > 0 ? Math.min(100, 100 * used / total) : 0;
+const clock = (sec) => new Date(sec * 1000).toLocaleTimeString([], { hour12: false });
+function clockMs(sec) {
+  const d = new Date(sec * 1000);
+  return d.toLocaleTimeString([], { hour12: false }) + "." + String(d.getMilliseconds()).padStart(3, "0");
+}
+function bytes(v) {
+  if (!isNum(v)) return "-";
+  const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+  let i = 0;
+  while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+  return v.toFixed(i === 0 || v >= 100 ? 0 : 1) + " " + units[i];
+}
+function median(values) {
+  const s = (values || []).filter(isNum).sort((a, b) => a - b), m = s.length >> 1;
+  return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null;
+}
+function fill(id, items, columns, emptyText, render) {
+  const rows = (items || []).map(render);
+  if (!rows.length) {
+    const td = el("td", emptyText, "empty"), tr = el("tr");
+    td.colSpan = columns; tr.append(td); rows.push(tr);
+  }
+  const body = $(id);
+  if (body) body.replaceChildren(...rows);
+}
+function row(...cells) {
+  const tr = el("tr");
+  tr.append(...cells.map((c) => c instanceof Node ? c : el("td", c)));
+  return tr;
+}
+const num = (text) => el("td", text, "num");
+function named(name, id) {
+  const td = el("td", name || id || "-");
+  if (name && id) td.append(el("span", id, "sub mono"));
+  td.title = id || "";
+  return td;
+}
+function stateCell(text, level) {
+  const td = el("td"), wrap = el("span", null, "state");
+  wrap.append(el("span", null, "dot " + level), el("span", text));
+  td.append(wrap);
+  return td;
+}
+function notice(text) { $("notice").hidden = !text; put("notice", text); }
+
+/* ---- cluster telemetry ---- */
+let samples = [], lastSeen = 0, streamUp = false, clusterDown = false;
+function onSnapshot(s) {
+  if (!s || typeof s !== "object") return;
+  if (samples.length && samples[samples.length - 1].timestamp >= s.timestamp) return;
+  samples.push(s);
+  if (samples.length > MAX_SAMPLES) samples.shift();
+  lastSeen = Date.now();
+  clusterDown = false;
+  renderSnapshot(s);
+  renderChart();
+  renderConnection();
+}
+function renderSnapshot(s) {
+  put("api", s.api || "-");
+  if (s.build) put("build", s.build);
+  const mem = pct(s.memory_used_bytes, s.memory_total_bytes);
+  const pool = pct(s.pool_used_bytes, s.pool_total_bytes);
+  put("k-workers", (s.workers ?? "-") + " / " + (s.cpus_total ?? "-") + " CPUs");
+  put("k-mem", bytes(s.memory_used_bytes) + " / " + bytes(s.memory_total_bytes) + " (" + mem.toFixed(1) + "%)");
+  put("k-pool", bytes(s.pool_used_bytes) + " / " + bytes(s.pool_total_bytes) + " (" + pool.toFixed(1) + "%)");
+  const pinned = (s.points || []).filter((p) => p.pinned).length;
+  put("k-vms", (s.machines_running ?? "-") + " / " + (s.machines_total ?? "-") + " running · " + pinned + " pinned · " + (s.disks_count ?? "-") + " disks");
+  put("fleet-note", "Updated " + clock(s.timestamp));
+
+  fill("nodes", s.nodes, 5, "No nodes reported.", (n) => {
+    const words = [n.health, n.membership, n.placement === "excluded" ? "excluded" : "", n.leader ? "leader" : ""].filter(Boolean);
+    const level = n.health === "dead" ? "critical" : n.membership && n.membership !== "serving" ? "warning" : n.health === "alive" ? "good" : "";
+    const memory = isNum(n.memory_in_use) ? bytes(n.memory_in_use) + " / " + bytes(n.memory_total) : bytes(n.memory_total);
+    return row(named(n.name, n.at), n.role, stateCell(words.join(", ") || "not reported", level), num(isNum(n.cpus) ? n.cpus : "-"), num(memory));
+  });
+  fill("machines", s.machines, 5, "No microVMs on the cluster.", (m) =>
+    row(named(m.name, m.id), stateCell(m.phase || "unknown", m.phase === "running" ? "good" : ""), m.worker || "-", num(m.cpus), num(bytes(m.memory_bytes))));
+  fill("points", s.points, 5, "No points captured.", (p) =>
+    row(named(p.name, p.id), el("td", p.of || "-", "mono"), p.pinned ? "Yes" : "No", num(p.cpus), num(bytes(p.memory_bytes))));
+}
+
+/* ---- utilization chart ---- */
+const chart = svg("svg", { role: "img" });
+chart.tabIndex = 0;
+$("chart").prepend(chart);
+const SERIES = [["Memory", "#22b8cf", (s) => pct(s.memory_used_bytes, s.memory_total_bytes)],
+                ["Pool", "#e3a52b", (s) => pct(s.pool_used_bytes, s.pool_total_bytes)]];
+let geometry = null, hover = null;
+function shape(tag, attrs, style, text) {
+  const node = svg(tag, attrs, text);
+  if (style) node.setAttribute("style", style);
+  chart.append(node);
+  return node;
+}
+function renderChart() {
+  const w = chart.clientWidth || 600, h = 150, left = 36, right = w - 10, top = 8, bottom = h - 20;
+  chart.setAttribute("viewBox", "0 0 " + w + " " + h);
+  chart.replaceChildren();
+  const y = (v) => bottom - (bottom - top) * v / 100;
+  for (const tick of [0, 50, 100]) {
+    shape("line", { x1: left, x2: right, y1: y(tick), y2: y(tick) }, "stroke:#24313a");
+    shape("text", { x: left - 6, y: y(tick) + 4, "text-anchor": "end" }, "", tick + "%");
+  }
+  if (!samples.length) { geometry = null; return; }
+  const t0 = samples[0].timestamp, t1 = samples[samples.length - 1].timestamp;
+  const x = (t) => t1 > t0 ? left + (right - left) * (t - t0) / (t1 - t0) : right;
+  geometry = { x, w };
+  shape("text", { x: right, y: h - 4, "text-anchor": "end" }, "", clock(t1));
+  if (t1 > t0) shape("text", { x: left, y: h - 4 }, "", clock(t0));
+  if (hover !== null && samples[hover]) {
+    const hx = x(samples[hover].timestamp);
+    shape("line", { x1: hx, x2: hx, y1: top, y2: bottom }, "stroke:#8a9aa6");
+  }
+  const marked = samples[hover !== null && samples[hover] ? hover : samples.length - 1];
+  for (const [, color, value] of SERIES) {
+    const d = samples.map((s, i) => (i ? "L" : "M") + x(s.timestamp).toFixed(1) + " " + y(value(s)).toFixed(1)).join("");
+    shape("path", { d }, "fill:none;stroke:" + color + ";stroke-width:2;stroke-linejoin:round;stroke-linecap:round");
+    shape("circle", { cx: x(marked.timestamp), cy: y(value(marked)), r: 3.5 }, "fill:" + color + ";stroke:#10161a;stroke-width:2");
+  }
+  const last = samples[samples.length - 1];
+  chart.setAttribute("aria-label", SERIES.map(([n, , v]) => n + " " + v(last).toFixed(1) + "%").join(", "));
+  fill("samples", samples.slice(-20).reverse(), 3, "", (s) =>
+    row(clock(s.timestamp), ...SERIES.map(([, , v]) => num(v(s).toFixed(1) + "%"))));
+}
+function setHover(index) {
+  hover = index;
+  renderChart();
+  const tip = $("tip");
+  tip.hidden = hover === null || !geometry;
+  if (tip.hidden) return;
+  const s = samples[hover], at = geometry.x(s.timestamp);
+  tip.textContent = clock(s.timestamp) + "\n" + SERIES.map(([n, , v]) => n + "  " + v(s).toFixed(1) + "%").join("\n");
+  tip.style.left = (at > geometry.w / 2 ? at - tip.offsetWidth - 10 : at + 10) + "px";
+}
+chart.addEventListener("pointermove", (e) => {
+  if (!geometry) return;
+  const px = e.clientX - chart.getBoundingClientRect().left;
+  let best = 0;
+  samples.forEach((s, i) => { if (Math.abs(geometry.x(s.timestamp) - px) < Math.abs(geometry.x(samples[best].timestamp) - px)) best = i; });
+  setHover(best);
+});
+chart.addEventListener("pointerleave", () => setHover(null));
+chart.addEventListener("blur", () => setHover(null));
+chart.addEventListener("keydown", (e) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!step || !samples.length) return;
+  e.preventDefault();
+  setHover(Math.max(0, Math.min(samples.length - 1, (hover === null ? samples.length - 1 : hover) + step)));
+});
+window.addEventListener("resize", () => setHover(null));
+
+/* ---- verdicts and checksums ---- */
+const VERDICTS = {
+  win: ["▲", "WIN"], baseline: ["●", "BASELINE"], neutral: ["=", "NEUTRAL"],
+  regression: ["▼", "REGRESSION"], failed: ["✕", "FAILED"], pending: ["…", "PENDING"],
+};
+function verdictBadge(verdict) {
+  const known = Object.hasOwn(VERDICTS, verdict), [icon, label] = known ? VERDICTS[verdict] : ["?", String(verdict || "UNKNOWN").toUpperCase()];
+  const node = el("span", null, "verdict " + (known ? verdict : "pending"));
+  node.append(el("b", icon), el("span", label));
+  return node;
+}
+function verdictColor(verdict) {
+  return { win: "emerald", baseline: "cyan", neutral: "amber", regression: "crimson", failed: "crimson", pending: "muted" }[verdict] || "";
+}
+function extractChecksums(text) {
+  const out = [];
+  const re = /RESULT_CHECKSUM[ \t]*=[ \t]*([^\s\r\n]+)/g;
+  let match;
+  while ((match = re.exec(String(text || ""))) !== null) {
+    const value = match[1].trim().replace(/^["']+|["']+$/g, "");
+    if (value) out.push(value);
+  }
+  return out;
+}
+function baselineChecksum(results) {
+  const base = (results || []).find((c) => c.verdict === "baseline" || c.name === "baseline") || (results || [])[0];
+  if (!base) return null;
+  const list = extractChecksums(base.stdout_tail);
+  return list.length ? list[list.length - 1] : null;
+}
+function checksumStatus(c, base) {
+  const list = extractChecksums(c.stdout_tail);
+  if (!list.length) return { text: "NO CHECKSUM", cls: "dim" };
+  const last = list[list.length - 1];
+  if (!base) return { text: last + " (no baseline)", cls: "warn" };
+  if (last === base) return { text: "MATCH " + last, cls: "good" };
+  return { text: "MISMATCH " + last + " ≠ " + base, cls: "bad" };
+}
+
+/* ---- arena report ---- */
+function updatePointCache(hit, reused) {
+  const node = $("point-cache");
+  if (hit === true) {
+    node.textContent = "HIT";
+    node.className = "pill good";
+    node.title = reused ? "Persistent Point cache hit; base OCI disk reused" : "Persistent Point cache hit";
+  } else if (hit === false) {
+    node.textContent = "MISS";
+    node.className = "pill warn";
+    node.title = "Point cache miss; golden boot required";
+  } else {
+    node.textContent = "—";
+    node.className = "pill";
+    node.title = "";
+  }
+}
+function onReport(r) {
+  if (!r || typeof r !== "object") return;
+  state.report = r;
+  updatePointCache(r.point_cache_hit, r.oci_disk_reused);
+  const results = Array.isArray(r.results) ? r.results : [];
+  put("arena-note", results.length + " candidates · golden boot " + fmt(r.golden_boot_ms, 0) + " ms · capture " +
+    fmt(r.point_capture_ms, 0) + " ms · total " + fmt(r.total_wall_ms / 1000, 2) + " s");
+  let best = null;
+  for (const c of results) {
+    if (isNum(c.speedup_vs_baseline) && (!best || c.speedup_vs_baseline > best.speedup_vs_baseline)) best = c;
+  }
+  if (best) {
+    put("k-best-speedup", fmt(best.speedup_vs_baseline, 2, "x"));
+    put("k-best-sub", best.name + " · " + String(best.verdict || best.status || "").toUpperCase());
+  } else {
+    put("k-best-speedup", "—");
+    put("k-best-sub", "No speedup data");
+  }
+  put("k-warm-total", isNum(r.total_wall_ms) ? fmt(r.total_wall_ms / 1000, 2, " s") : "-");
+  put("k-warm-sub", "golden boot " + fmt(r.golden_boot_ms, 0) + " ms · capture " + fmt(r.point_capture_ms, 0) + " ms · " + results.length + " candidates");
+  renderWaterfall(results);
+  renderResults(results);
+  if (state.selected) {
+    const fresh = results.find((c) => c.name === state.selected.name);
+    if (fresh) openInspector(fresh, false);
+    else closeInspector();
+  }
+}
+function renderWaterfall(results) {
+  const wrap = $("waterfall");
+  if (!results.length) {
+    wrap.replaceChildren(el("p", "No arena run yet. Run the demo race to capture per-stage latencies.", "empty"));
+    return;
+  }
+  const blocks = results.map((c) => {
+    const stages = [
+      { label: "fork_ms", value: c.fork_ms, color: COLORS.fork },
+      { label: "apply_ms", value: c.apply_ms, color: COLORS.apply },
+      { label: "test_ms", value: c.test_ms, color: COLORS.test },
+      { label: "bench_ms", value: c.bench_stats ? c.bench_stats.median_ms : 0, color: COLORS.bench },
+      { label: "exec_overhead_ms", value: c.exec_overhead_ms, color: COLORS.overhead },
+    ];
+    const total = stages.reduce((sum, s) => sum + (isNum(s.value) && s.value > 0 ? s.value : 0), 0);
+    const block = el("div", null, "wf-row");
+    const head = el("div", null, "wf-head");
+    head.append(el("span", c.name, "wf-name mono"), el("span", "Σ " + fmtMs(total), "wf-total mono"));
+    const bar = svg("svg", { viewBox: "0 0 1000 24", preserveAspectRatio: "none", "class": "wf-svg", role: "img", "aria-label": c.name + " stage latency waterfall" });
+    bar.append(svg("rect", { x: 0, y: 3, width: 1000, height: 18, fill: "#182229" }));
+    let x = 0;
+    for (const s of stages) {
+      const value = isNum(s.value) && s.value > 0 ? s.value : 0;
+      if (value <= 0 || total <= 0) continue;
+      const width = Math.min(Math.max(1.5, 1000 * value / total), Math.max(0, 1000 - x));
+      if (width <= 0) break;
+      const rect = svg("rect", { x: x.toFixed(2), y: 3, width: width.toFixed(2), height: 18, fill: s.color });
+      const tip = svg("title", {}, c.name + " · " + s.label + ": " + value.toFixed(3) + " ms (" + (100 * value / total).toFixed(1) + "%)");
+      rect.append(tip);
+      bar.append(rect);
+      x += width;
+    }
+    const labels = el("div", null, "wf-labels mono");
+    for (const s of stages) {
+      const item = el("span", null, "wf-label");
+      const swatch = el("i", null, "swatch");
+      swatch.style.background = s.color;
+      item.append(swatch, document.createTextNode(s.label + " " + fmtMs(isNum(s.value) ? s.value : null)));
+      labels.append(item);
+    }
+    block.append(head, bar, labels);
+    return block;
+  });
+  wrap.replaceChildren(...blocks);
+}
+function renderResults(results) {
+  const base = baselineChecksum(results);
+  fill("results", results, 7, "No arena run yet. Use Run Demo Race to start one.", (c) => {
+    const st = c.bench_stats;
+    const tr = el("tr", null, "candidate-row");
+    tr.tabIndex = 0;
+    tr.setAttribute("role", "button");
+    tr.setAttribute("aria-label", "Inspect candidate " + c.name);
+    tr.dataset.cand = c.name;
+    if (state.selected && state.selected.name === c.name) tr.classList.add("selected");
+    const nameTd = el("td");
+    nameTd.append(el("span", c.name, "cand-name mono"));
+    const problem = c.error || (c.status && c.status !== "pass" ? String(c.status).replaceAll("_", " ") : "");
+    if (problem) nameTd.append(el("span", problem, "sub mono"));
+    const verdictTd = el("td");
+    verdictTd.append(verdictBadge(c.verdict));
+    const statusTd = el("td");
+    statusTd.append(el("span", String(c.status || "unknown").toUpperCase(), "status-chip " + (c.status === "pass" ? "good" : "bad")));
+    const medianTd = num(st ? fmt(st.median_ms, 2) : "-");
+    const iqrTd = num(st ? fmt(st.iqr_ms, 2) + " / " + fmt(st.cv_pct, 2, "%") : "-");
+    const speedTd = num(isNum(c.speedup_vs_baseline) ? c.speedup_vs_baseline.toFixed(2) + "x" : "-");
+    const cs = checksumStatus(c, base);
+    const csTd = el("td");
+    csTd.append(el("span", cs.text, "checksum " + cs.cls));
+    tr.append(nameTd, verdictTd, statusTd, medianTd, iqrTd, speedTd, csTd);
+    const open = () => openInspector(c);
+    tr.addEventListener("click", open);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    return tr;
+  });
+}
+
+/* ---- variance ---- */
+function onVariance(v) {
+  if (!v || typeof v !== "object") return;
+  state.variance = v;
+  $("var-empty").hidden = true;
+  $("var-body").hidden = false;
+  put("var-note", (v.workload_name || "workload") + " · " + (v.iterations ?? "-") + " iterations");
+  put("v-speed", fmt(v.fork_speedup_vs_cold, 2, "x"));
+  put("v-over", signed(v.overhead_pct, 2, "%"));
+  put("v-cv", signed(v.cv_delta_pct, 2, " pts"));
+
+  const cs = $("clocksource");
+  cs.textContent = v.guest_clocksource || "—";
+  cs.className = "pill " + (v.guest_clocksource ? "cyan" : "");
+  cs.title = v.guest_cmdline || "";
+
+  const coldMed = median(v.cold_boot_ms), forkMed = median(v.cow_fork_ms);
+  put("k-fork-speedup", fmt(v.fork_speedup_vs_cold, 2, "x"));
+  put("k-fork-sub", "cold boot " + fmt(coldMed, 0) + " ms → CoW fork " + fmt(forkMed, 0) + " ms");
+
+  const bm = v.bare_metal_stats, vm = v.virtax_vm_stats;
+  if (bm && vm) {
+    put("k-cv-compare", fmt(bm.cv_pct, 2, "%") + " / " + fmt(vm.cv_pct, 2, "%"));
+    put("k-cv-sub", "Δ " + signed(v.cv_delta_pct, 2, " pts") + " · bare metal / microVM");
+  } else {
+    put("k-cv-compare", "—");
+    put("k-cv-sub", "Awaiting variance run");
+  }
+
+  const top = Math.max(coldMed || 0, forkMed || 0) || 1;
+  $("b-cold").style.width = 100 * (coldMed || 0) / top + "%";
+  $("b-fork").style.width = 100 * (forkMed || 0) / top + "%";
+  const coldRuns = v.cold_boot_ms || [], forkRuns = v.cow_fork_ms || [];
+  put("v-cold", coldRuns.length ? fmtMs(coldMed) + (coldRuns.length > 1 ? " (median of " + coldRuns.length + ")" : " (1 run)") : "-");
+  put("v-fork", forkRuns.length ? fmtMs(forkMed) + (forkRuns.length > 1 ? " (median of " + forkRuns.length + ")" : " (1 run)") : "-");
+  fill("var-rows", [["Bare metal", bm], ["Virtax microVM", vm]], 5, "", ([name, s]) =>
+    row(name, num(fmt(s && s.median_ms, 2)), num(fmt(s && s.iqr_ms, 2)), num(fmt(s && s.p95_ms, 2)), num(fmt(s && s.cv_pct, 2, "%"))));
+  renderVarianceChart(v);
+}
+function renderVarianceChart(v) {
+  const host = $("variance-chart");
+  const rows = [["Bare metal", v.bare_metal_stats, COLORS.bare], ["CoW microVM", v.virtax_vm_stats, COLORS.microvm]];
+  const maxVal = Math.max(1, ...rows.map(([, s]) => s ? Math.max(s.max_ms || 0, s.p95_ms || 0, s.median_ms || 0) : 0));
+  const domain = maxVal * 1.06;
+  const W = 700, H = 186, left = 128, right = 566, top = 24, rowGap = 66, axisY = 154;
+  const x = (val) => left + (right - left) * Math.max(0, Math.min(domain, val)) / domain;
+  const chartSvg = svg("svg", { viewBox: "0 0 " + W + " " + H, "class": "var-svg", role: "img", "aria-label": "Bare metal versus CoW microVM timing distribution" });
+  const ticks = 4;
+  for (let i = 0; i <= ticks; i++) {
+    const val = domain * i / ticks;
+    const gx = x(val);
+    chartSvg.append(svg("line", { x1: gx, y1: top - 6, x2: gx, y2: axisY, stroke: "#24313a", "stroke-width": 1 }));
+    chartSvg.append(svg("text", { x: gx, y: axisY + 15, "text-anchor": "middle", "class": "axis-text" }, val >= 100 ? val.toFixed(0) : val.toFixed(1)));
+  }
+  chartSvg.append(svg("text", { x: right, y: H - 5, "text-anchor": "end", "class": "axis-text" }, "workload time (ms)"));
+  rows.forEach(([name, s, color], idx) => {
+    const cy = top + 26 + idx * rowGap;
+    if (!s || !isNum(s.median_ms)) {
+      chartSvg.append(svg("text", { x: 8, y: cy + 4, "class": "row-label" }, name + ": no data"));
+      return;
+    }
+    const med = s.median_ms;
+    const iqr = isNum(s.iqr_ms) ? s.iqr_ms : 0;
+    const lo = Math.max(0, med - iqr / 2), hi = med + iqr / 2;
+    const minV = isNum(s.min_ms) ? s.min_ms : lo;
+    const maxV = isNum(s.max_ms) ? s.max_ms : hi;
+    const g = svg("g", {});
+    g.append(svg("title", {}, name + ": median " + med.toFixed(2) + " ms, IQR " + iqr.toFixed(2) +
+      " ms, CV " + (isNum(s.cv_pct) ? s.cv_pct.toFixed(2) : "-") + "%"));
+    g.append(svg("text", { x: 8, y: cy + 4, "class": "row-label" }, name));
+    g.append(svg("line", { x1: x(minV), y1: cy, x2: x(maxV), y2: cy, stroke: color, "stroke-width": 2 }));
+    g.append(svg("line", { x1: x(minV), y1: cy - 7, x2: x(minV), y2: cy + 7, stroke: color, "stroke-width": 1.5 }));
+    g.append(svg("line", { x1: x(maxV), y1: cy - 7, x2: x(maxV), y2: cy + 7, stroke: color, "stroke-width": 1.5 }));
+    g.append(svg("rect", {
+      x: x(lo), y: cy - 14, width: Math.max(2, x(hi) - x(lo)), height: 28,
+      fill: color, "fill-opacity": 0.22, stroke: color, "stroke-width": 1.5,
+    }));
+    g.append(svg("line", { x1: x(med), y1: cy - 20, x2: x(med), y2: cy + 20, stroke: "#e7eef3", "stroke-width": 2.5 }));
+    const vals = Array.isArray(s.samples_ms) ? s.samples_ms : [];
+    vals.forEach((val, i) => {
+      if (!isNum(val)) return;
+      const jitter = ((i % 5) - 2) * 3;
+      g.append(svg("circle", { cx: x(val), cy: cy + 25 + jitter, r: 2, fill: color, "fill-opacity": 0.75 }));
+    });
+    g.append(svg("text", { x: right + 10, y: cy - 2, "class": "val-text" }, med.toFixed(2) + " ms"));
+    g.append(svg("text", { x: right + 10, y: cy + 13, "class": "cv-text" }, "CV " + (isNum(s.cv_pct) ? s.cv_pct.toFixed(2) : "-") + "%"));
+    chartSvg.append(g);
+  });
+  host.replaceChildren(chartSvg);
+}
+
+/* ---- canary ---- */
+function setCanary(c) {
+  state.canary = c;
+  const node = $("canary-badge");
+  if (!c) {
+    node.textContent = "NONE";
+    node.className = "pill dim";
+    node.title = "No canary result available";
+    return;
+  }
+  let text = "LOADED", cls = "";
+  if (typeof c.noisy === "boolean") {
+    text = c.noisy ? "NOISY" : "CLEAN";
+    cls = c.noisy ? "bad" : "good";
+  } else {
+    const verdict = c.verdict ?? c.status ?? c.result;
+    if (typeof verdict === "string" && verdict) {
+      text = verdict.toUpperCase();
+      const low = text.toLowerCase();
+      cls = (low.includes("pass") || low.includes("ok") || low.includes("win") || low.includes("clean")) ? "good"
+        : (low.includes("fail") || low.includes("reject") || low.includes("error") || low.includes("noisy")) ? "bad" : "warn";
+    } else if (typeof c.passed === "boolean") {
+      text = c.passed ? "PASS" : "FAIL";
+      cls = c.passed ? "good" : "bad";
+    } else if (typeof c.ok === "boolean") {
+      text = c.ok ? "PASS" : "FAIL";
+      cls = c.ok ? "good" : "bad";
+    } else {
+      const delta = c.delta_pct ?? c.aa_diff_pct ?? c.difference_pct;
+      if (isNum(delta)) {
+        text = "Δ " + delta.toFixed(2) + "%";
+        cls = Math.abs(delta) <= 1.5 ? "good" : "warn";
+      }
+    }
+  }
+  node.textContent = text;
+  node.className = "pill " + cls;
+  const tip = [];
+  if (isNum(c.delta_pct)) tip.push("Δ " + signed(c.delta_pct, 2, "%"));
+  if (isNum(c.cv_a) || isNum(c.cv_b)) tip.push("CV A/B " + fmt(c.cv_a, 2, "%") + " / " + fmt(c.cv_b, 2, "%"));
+  if (isNum(c.recommended_noise_floor_pct)) tip.push("rec floor " + fmt(c.recommended_noise_floor_pct, 2, "%"));
+  const warns = Array.isArray(c.warnings) ? c.warnings.filter(Boolean) : (c.warnings ? [String(c.warnings)] : []);
+  if (warns.length) tip.push("warnings: " + warns.join("; "));
+  node.title = tip.length ? tip.join(" · ") : "Canary result";
+}
+async function loadCanary() {
+  try {
+    const res = await fetch("/api/canary/latest");
+    if (!res.ok) { setCanary(null); return; }
+    setCanary(await res.json());
+  } catch (err) { setCanary(null); }
+}
+
+/* ---- gate ---- */
+function gateVerdictPill(verdict) {
+  const text = String(verdict || "UNKNOWN").toUpperCase();
+  let cls = "dim";
+  if (text.includes("PROMOTE") || text.includes("PASS")) cls = "good";
+  else if (text.includes("REJECT") || text.includes("FAIL")) cls = "bad";
+  else if (text.includes("UNDECIDED") || text.includes("NOISY") || text.includes("DEFER")) cls = "warn";
+  return el("span", text, "pill " + cls);
+}
+function onGate(g) {
+  state.gate = g;
+  if (!g || typeof g !== "object") {
+    $("gate-empty").hidden = false;
+    $("gate-body").hidden = true;
+    put("gate-note", "No gate run loaded");
+    return;
+  }
+  const decisions = Array.isArray(g.decisions) ? g.decisions : [];
+  $("gate-empty").hidden = true;
+  $("gate-body").hidden = false;
+  put("gate-note", decisions.length + " decision(s)" + (g.created_at ? " · " + g.created_at : ""));
+  const facts = $("gate-facts");
+  const baseSpan = el("span", "BASELINE ");
+  baseSpan.append(el("b", g.baseline_name || "-"));
+  const floorSpan = el("span", "NOISE FLOOR ");
+  floorSpan.append(el("b", isNum(g.noise_floor_pct) ? fmt(g.noise_floor_pct, 2, "%") : "-"));
+  const canSpan = el("span", "CANARY ");
+  if (g.canary && typeof g.canary.noisy === "boolean") {
+    canSpan.append(el("span", g.canary.noisy ? "NOISY" : "CLEAN", "pill " + (g.canary.noisy ? "bad" : "good")));
+  } else {
+    canSpan.append(el("b", "NONE"));
+  }
+  facts.replaceChildren(baseSpan, floorSpan, canSpan);
+  fill("gate-rows", decisions, 7, "No gate decisions recorded.", (d) => {
+    const verdictTd = el("td");
+    verdictTd.append(gateVerdictPill(d.verdict));
+    const csTd = el("td");
+    if (typeof d.checksum_ok === "boolean") {
+      csTd.append(el("span", d.checksum_ok ? "OK" : "MISMATCH", "checksum " + (d.checksum_ok ? "good" : "bad")));
+    } else {
+      csTd.append(el("span", "-", "dim"));
+    }
+    const reasonTd = el("td", d.reason || "-", "small muted");
+    reasonTd.style.whiteSpace = "normal";
+    return row(
+      el("td", d.candidate_name || "-", "mono"),
+      verdictTd,
+      el("td", d.stage_reached || "-", "mono"),
+      num(isNum(d.speedup_pct) ? signed(d.speedup_pct, 2, "%") : "-"),
+      num(isNum(d.resolution_pct) ? fmt(d.resolution_pct, 2, "%") : "-"),
+      csTd,
+      reasonTd
+    );
+  });
+}
+async function loadGate() {
+  onGate(await loadJson("/api/gate/latest"));
+}
+
+/* ---- virtax virtualization benchmark ---- */
+function fmtFlags(probe) {
+  if (!probe || typeof probe !== "object") return "-";
+  const flags = probe.cpu_flags && typeof probe.cpu_flags === "object" ? probe.cpu_flags : {};
+  const present = Object.keys(flags).filter((k) => flags[k]);
+  const vpmu = probe.vpmu_available ? "yes" : "no";
+  return (present.length ? present.join(", ") : "none") + " (vPMU: " + vpmu + ")";
+}
+function onBench(b) {
+  state.bench = b;
+  if (!b || typeof b !== "object") {
+    $("bench-empty").hidden = false;
+    $("bench-body").hidden = true;
+    put("bench-note", "No virtualization benchmark loaded");
+    return;
+  }
+  $("bench-empty").hidden = true;
+  $("bench-body").hidden = false;
+  const cacheTxt = b.point_cache_hit === true ? "cache HIT" : (b.point_cache_hit === false ? "cache MISS" : "cache -");
+  put("bench-note", (b.image || "-") + " · " + cacheTxt + " · probe fork " + fmtMs(b.guest_fork_ms));
+  const ratios = b.overhead_ratios && typeof b.overhead_ratios === "object" ? b.overhead_ratios : {};
+  put("b-jitter-ratio", fmt(ratios.timer_jitter_ratio, 2, "x"));
+  put("b-syscall-ratio", fmt(ratios.syscall_ratio, 2, "x"));
+  put("b-cow-ratio", fmt(ratios.cow_touch_ratio, 2, "x"));
+
+  const h = b.host || {}, g = b.guest || {};
+  const hm = h.monotonic_checks || {}, gm = g.monotonic_checks || {};
+  const hj = h.timer_jitter_us || {}, gj = g.timer_jitter_us || {};
+  const hs = h.syscall_getpid_ns || {}, gs = g.syscall_getpid_ns || {};
+  const hc = h.cow_page_touch_mbs || {}, gc = g.cow_page_touch_mbs || {};
+  const probeRows = [
+    ["Clocksource", h.clocksource || "unknown", g.clocksource || "unknown", "-"],
+    ["Monotonic backward jumps", String(hm.backward_jumps ?? "-"), String(gm.backward_jumps ?? "-"), "-"],
+    ["Monotonic min / avg ns", String(hm.min_nonzero_delta_ns ?? "-") + " / " + fmt(hm.avg_call_ns, 1), String(gm.min_nonzero_delta_ns ?? "-") + " / " + fmt(gm.avg_call_ns, 1), "-"],
+    ["Timer jitter median (µs)", fmt(hj.median_us, 1), fmt(gj.median_us, 1), fmt(ratios.timer_jitter_ratio, 2, "x")],
+    ["Timer jitter p95 / max / IQR (µs)", fmt(hj.p95_us, 1) + " / " + fmt(hj.max_us, 1) + " / " + fmt(hj.iqr_us, 1), fmt(gj.p95_us, 1) + " / " + fmt(gj.max_us, 1) + " / " + fmt(gj.iqr_us, 1), "-"],
+    ["os.getpid() syscall (ns/call)", fmt(hs.ns_per_call, 1), fmt(gs.ns_per_call, 1), fmt(ratios.syscall_ratio, 2, "x")],
+    ["CoW page touch 16 MiB (ms / MB/s)", fmt(hc.median_ms, 2) + " / " + fmt(hc.mb_per_sec, 0), fmt(gc.median_ms, 2) + " / " + fmt(gc.mb_per_sec, 0), fmt(ratios.cow_touch_ratio, 2, "x")],
+  ];
+  fill("bench-probe-rows", probeRows, 4, "No probe measurements.", ([label, hv, gv, rv]) =>
+    row(label, num(hv), num(gv), num(rv))
+  );
+  const hostFlagSpan = el("span", "HOST FLAGS ");
+  hostFlagSpan.append(el("b", fmtFlags(h)));
+  const guestFlagSpan = el("span", "GUEST FLAGS ");
+  guestFlagSpan.append(el("b", fmtFlags(g)));
+  $("bench-flags").replaceChildren(hostFlagSpan, guestFlagSpan);
+
+  const scales = Array.isArray(b.fork_scaling) ? b.fork_scaling : [];
+  fill("bench-scale-rows", scales, 8, "No fork scaling points recorded.", (s) =>
+    row(
+      num(String(s.concurrency ?? "-")),
+      num(String(s.disks_premaked ?? "-")),
+      num(fmt(s.premake_ms, 1)),
+      num(fmt(s.p50_ms, 1)),
+      num(fmt(s.p95_ms, 1)),
+      num(fmt(s.max_ms, 1)),
+      num(fmt(s.wall_ms, 1)),
+      num(fmt(s.forks_per_sec, 2))
+    )
+  );
+}
+async function loadBench() {
+  onBench(await loadJson("/api/bench/latest"));
+}
+
+/* ---- events ---- */
+const seen = new Set();
+const RUN_OVER = new Set(["demo_finished", "demo_failed"]);
+let demoEventCount = 0, eventCount = 0;
+function eventCategory(kind) {
+  const k = String(kind || "").toLowerCase();
+  if (k.includes("fail") || k.includes("error") || k.includes("unreachable")) return "fail";
+  if (k.includes("cache") || k.includes("fork") || k.includes("point") || k.includes("disk") || k.includes("golden")) return "fork";
+  if (k.includes("apply") || k.includes("seed")) return "apply";
+  if (k.includes("test")) return "test";
+  if (k.includes("bench") || k.includes("finished") || k.includes("reachable")) return "bench";
+  return "sys";
+}
+function onEvent(e) {
+  if (!e || typeof e !== "object") return;
+  const key = e.seq + ":" + e.timestamp;
+  if (seen.has(key)) return;
+  seen.add(key);
+  if (seen.size > 2000) seen.delete(seen.values().next().value);
+  const kind = e.event || e.type || "event";
+  if (kind === "demo_started") { demoEventCount++; setRunning(true); }
+  if (RUN_OVER.has(kind)) { demoEventCount++; setRunning(false); loadCanary(); loadGate(); loadBench(); }
+  if (kind === "cluster_unreachable" || kind === "cluster_reachable") {
+    clusterDown = kind === "cluster_unreachable";
+    renderConnection();
+  }
+  if (kind === "point_cache_hit") updatePointCache(true, false);
+
+  const skip = new Set(["type", "event", "timestamp", "seq", "arena_id", "message"]);
+  const rest = Object.entries(e).filter(([k, v]) => !skip.has(k) && v !== null && v !== "")
+    .map(([k, v]) => k + "=" + (typeof v === "object" ? JSON.stringify(v) : v)).join("  ");
+  const line = el("div", null, "ev");
+  const category = eventCategory(kind);
+  line.append(
+    el("span", clockMs(e.timestamp), "ev-time"),
+    el("span", "#" + (e.seq ?? ""), "ev-seq"),
+    el("span", kind, "ev-kind ev-" + category),
+    el("span", [e.message, rest].filter(Boolean).join("  "), "ev-detail")
+  );
+  const log = $("log");
+  const pinned = log.scrollHeight - log.scrollTop - log.clientHeight < 30;
+  if ($("log-empty")) $("log-empty").remove();
+  log.append(line);
+  while (log.childElementCount > MAX_LOG) log.firstElementChild.remove();
+  eventCount++;
+  put("event-count", eventCount + " events · fork / apply / test / bench / cache");
+  if (pinned) log.scrollTop = log.scrollHeight;
+}
+
+/* ---- inspector ---- */
+function statCell(label, value, cls) {
+  const cell = el("div", null, "stat");
+  cell.append(el("span", label, "stat-label"), el("span", value, "stat-value " + (cls || "")));
+  return cell;
+}
+function setPre(id, text) {
+  const node = $(id);
+  node.textContent = text || "(none)";
+  node.classList.toggle("empty-pre", !text);
+}
+function openInspector(c, slide = true) {
+  state.selected = c;
+  const rows = document.querySelectorAll("#results tr.candidate-row");
+  rows.forEach((tr) => tr.classList.toggle("selected", tr.dataset.cand === c.name));
+  renderInspector(c);
+  if (slide) {
+    $("inspector").classList.add("open");
+    $("inspector").setAttribute("aria-hidden", "false");
+    $("inspector-backdrop").hidden = false;
+  }
+}
+function closeInspector() {
+  state.selected = null;
+  $("inspector").classList.remove("open");
+  $("inspector").setAttribute("aria-hidden", "true");
+  $("inspector-backdrop").hidden = true;
+  document.querySelectorAll("#results tr.candidate-row").forEach((tr) => tr.classList.remove("selected"));
+}
+function renderInspector(c) {
+  put("inspector-name", c.name || "candidate");
+  const st = c.bench_stats;
+  const results = state.report && Array.isArray(state.report.results) ? state.report.results : [];
+  const base = baselineChecksum(results);
+  const cs = checksumStatus(c, base);
+  const csCls = cs.cls === "good" ? "emerald" : cs.cls === "bad" ? "crimson" : cs.cls === "warn" ? "amber" : "muted";
+  const summary = $("inspector-summary");
+  summary.replaceChildren(
+    statCell("STATUS", String(c.status || "unknown").toUpperCase(), c.status === "pass" ? "emerald" : "crimson"),
+    statCell("VERDICT", String(c.verdict || "unknown").toUpperCase(), verdictColor(c.verdict)),
+    statCell("SPEEDUP VS BASELINE", isNum(c.speedup_vs_baseline) ? c.speedup_vs_baseline.toFixed(3) + "x" : "-", "cyan"),
+    statCell("MEDIAN", st ? fmt(st.median_ms, 2, " ms") : "-"),
+    statCell("IQR", st ? fmt(st.iqr_ms, 2, " ms") : "-"),
+    statCell("CV", st ? fmt(st.cv_pct, 2, "%") : "-"),
+    statCell("FORK", fmtMs(c.fork_ms)),
+    statCell("APPLY", fmtMs(c.apply_ms)),
+    statCell("TEST", fmtMs(c.test_ms)),
+    statCell("BENCH (MEDIAN)", st ? fmtMs(st.median_ms) : "-"),
+    statCell("EXEC OVERHEAD", fmtMs(c.exec_overhead_ms)),
+    statCell("TEST EXIT CODE", c.test_exit_code === null || c.test_exit_code === undefined ? "-" : String(c.test_exit_code)),
+    statCell("MACHINE ID", c.machine_id || "-"),
+    statCell("CHECKSUM", cs.text, csCls)
+  );
+
+  const stages = [
+    { label: "fork_ms", value: c.fork_ms, color: COLORS.fork },
+    { label: "apply_ms", value: c.apply_ms, color: COLORS.apply },
+    { label: "test_ms", value: c.test_ms, color: COLORS.test },
+    { label: "bench_ms", value: st ? st.median_ms : null, color: COLORS.bench },
+    { label: "exec_overhead_ms", value: c.exec_overhead_ms, color: COLORS.overhead },
+  ];
+  $("inspector-stages").replaceChildren(...stages.map((s) => {
+    const r = el("div", null, "insp-stage");
+    const swatch = el("i", null, "swatch");
+    swatch.style.background = s.color;
+    r.append(swatch, el("span", s.label, "mono"), el("span", fmtMs(s.value), "mono num"));
+    return r;
+  }));
+
+  const samplesWrap = $("inspector-samples");
+  const sampleList = st && Array.isArray(st.samples_ms) ? st.samples_ms : [];
+  if (!sampleList.length) {
+    samplesWrap.replaceChildren(el("p", "No benchmark samples recorded.", "empty"));
+  } else {
+    const max = Math.max(...sampleList.filter(isNum), 1);
+    const nodes = [];
+    if (st) {
+      nodes.push(el("div",
+        "min " + fmtMs(st.min_ms) + " · mean " + fmtMs(st.mean_ms) + " · median " + fmtMs(st.median_ms) +
+        " · max " + fmtMs(st.max_ms) + " · stdev " + fmtMs(st.stdev_ms) + " · p95 " + fmtMs(st.p95_ms),
+        "sample-summary mono"));
+    }
+    sampleList.forEach((value, i) => {
+      const r = el("div", null, "sample-row mono");
+      const track = el("div", null, "sample-track");
+      const bar = el("i");
+      bar.style.width = (isNum(value) ? 100 * value / max : 0) + "%";
+      track.append(bar);
+      r.append(el("span", "#" + (i + 1), "sample-idx"), track, el("span", fmtMs(value), "sample-val"));
+      nodes.push(r);
+    });
+    samplesWrap.replaceChildren(...nodes);
+  }
+
+  const checksumWrap = $("inspector-checksum");
+  const csLine = el("div", null, "checksum-line");
+  csLine.append(el("span", cs.text, "pill " + (cs.cls === "dim" ? "dim" : cs.cls)));
+  if (base) csLine.append(el("span", "baseline " + base, "mono muted small"));
+  checksumWrap.replaceChildren(csLine);
+  const occurrences = extractChecksums(c.stdout_tail);
+  if (occurrences.length > 1) {
+    checksumWrap.append(el("div", "occurrences: " + occurrences.join(", "), "mono muted small"));
+  }
+
+  setPre("inspector-error", c.error);
+  setPre("inspector-stdout", c.stdout_tail);
+  setPre("inspector-stderr", c.stderr_tail);
+}
+$("inspector-close").addEventListener("click", closeInspector);
+$("inspector-backdrop").addEventListener("click", closeInspector);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInspector(); });
+
+/* ---- demo trigger ---- */
+function setRunning(on) {
+  const btn = $("run");
+  btn.disabled = on;
+  put("run", on ? "Arena Running…" : "▶ Run Demo Race");
+}
+$("run").addEventListener("click", async () => {
+  notice("");
+  setRunning(true);
+  try {
+    const res = await fetch("/api/demo", { method: "POST" });
+    if (res.ok || res.status === 409) return;  // on 409 a run is active, so stay disabled
+    const body = await res.json().catch(() => ({}));
+    notice("Could not start the demo race: " + (body.detail || "HTTP " + res.status));
+  } catch (err) {
+    notice("Could not start the demo race: the dashboard server did not answer.");
+  }
+  setRunning(false);
+});
+
+/* ---- connection ---- */
+function renderConnection() {
+  const age = lastSeen ? Math.round((Date.now() - lastSeen) / 1000) : null;
+  let level = "good", text = "Reachable";
+  if (clusterDown) { level = "critical"; text = "Unreachable"; }
+  else if (age === null) { level = "warning"; text = "Waiting"; }
+  else if (age > 30) { level = "warning"; text = age + " s old"; }
+  $("conn-dot").className = "dot " + level;
+  if ($("conn").textContent !== text) put("conn", text);
+  const sseDot = $("sse-dot");
+  if (streamUp) {
+    sseDot.className = "dot good";
+    if ($("sse-status").textContent !== "LIVE") put("sse-status", "LIVE");
+  } else {
+    sseDot.className = "dot critical";
+    if ($("sse-status").textContent !== "RECONNECTING") put("sse-status", "RECONNECTING");
+  }
+}
+setInterval(renderConnection, 1000);
+
+async function syncHealth() {
+  const before = demoEventCount;
+  try {
+    const res = await fetch("/api/health");
+    if (!res.ok) return;
+    const health = await res.json();
+    state.health = health;
+    if (health.version) put("version", health.version);
+    if (health.cluster_build) put("build", health.cluster_build);
+    if (health.cluster_host) put("api", health.cluster_host);
+    if (demoEventCount === before) setRunning(Boolean(health.demo_running));
+  } catch (err) { /* the stream below reports the connection state */ }
+}
+
+async function loadJson(path) {
+  try {
+    const res = await fetch(path);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (err) { return null; }
+}
+
+async function start() {
+  await syncHealth();
+  const history = await loadJson("/api/history");
+  if (Array.isArray(history)) history.forEach(onSnapshot);
+  const report = await loadJson("/api/arena/latest");
+  if (report) onReport(report);
+  const variance = await loadJson("/api/variance/latest");
+  if (variance) onVariance(variance);
+  loadCanary();
+  loadGate();
+  loadBench();
+  renderChart();
+  renderConnection();
+  const source = new EventSource("/api/stream");
+  source.onopen = () => {
+    streamUp = true;
+    seen.clear();
+    eventCount = 0;
+    $("log").replaceChildren();
+    syncHealth();
+    loadCanary();
+    loadGate();
+    loadBench();
+    renderConnection();
+  };
+  source.onerror = () => { streamUp = false; renderConnection(); };
+  const on = (kind, handler) => source.addEventListener(kind, (m) => {
+    try { handler(JSON.parse(m.data)); } catch (err) { /* ignore malformed event */ }
+  });
+  on("snapshot", onSnapshot);
+  on("event", onEvent);
+  on("report", onReport);
+  on("variance", onVariance);
+}
+renderWaterfall([]);
+renderResults([]);
+start();
+</script>
+</body>
+</html>

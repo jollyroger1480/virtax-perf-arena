@@ -1,0 +1,7 @@
+{
+  "name": "fast_index_opt",
+  "description": "Hash-based postings, single-pass term counting, rarest-first set intersection and a cached IDF table. Output is bit-identical to the baseline.",
+  "files_from": {"textindex.py": "fast_index_opt/textindex.py"},
+  "test_cmd": ["python3", "-m", "unittest", "-q", "test_textindex"],
+  "bench_cmd": ["python3", "bench_textindex.py"]
+}
