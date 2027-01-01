@@ -3,6 +3,20 @@
 [![CI](https://github.com/jollyroger1480/virtax-perf-arena/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jollyroger1480/virtax-perf-arena/actions/workflows/ci.yml)
 ![Version 0.9.2](https://img.shields.io/badge/version-0.9.2-22c55e)
 
+![Buccaneer Salvage — Cap'n Jules](assets/hero.jpg)
+
+**Support and links.** Free to use. If it saved you time, a tip is welcome but never expected.
+
+- Tip (Cash App): [$jollyroger1480](https://cash.app/$jollyroger1480)
+- Bitcoin: `bc1qydycnf5pjhez5d0mrgmmumyv2g5nc63mwet89j`
+- eBay store: [Buccaneer Salvage](https://www.ebay.com/str/buccaneersalvage)
+- YouTube: [@BuccaneerSalvage](https://www.youtube.com/@BuccaneerSalvage)
+- X: [@jollyroger1480](https://x.com/jollyroger1480)
+
+[![Virtax Perf Arena v0.9.2 Arcade Demo (click to watch)](assets/arcade-demo-poster.jpg)](`v0.9.2`)
+
+*44-second 1080p Arcade Demo — [Watch on YouTube](`v0.9.2`) or [download MP4](https://youtu.be/9M3sC5gO2gA).*
+
 Evaluates candidate performance patches in isolated copy-on-write microVMs on a
 [Virtax](https://pypi.org/project/virtax/) cluster, and shows the cluster and the results on a live
 dashboard. It also measures how much timing noise a microVM adds compared with bare metal.
