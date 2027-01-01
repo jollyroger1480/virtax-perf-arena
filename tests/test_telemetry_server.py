@@ -98,7 +98,7 @@ def fake_engine(monkeypatch):
     state = NS(release=threading.Event(), error=None, configs=[], factories=[])
 
     class PatchArena:
-        def __init__(self, client, config, on_event=None, *, client_factory=None):
+        def __init__(self, client, config, on_event=None, *, client_factory=None, defer_teardown=True):
             state.configs.append(config)
             state.factories.append(client_factory)
             self.on_event = on_event
@@ -610,6 +610,82 @@ def test_index_html_security_and_contract():
     assert "loadBench()" in html
 
 
+def test_index_live_hud_results_and_waterfall_contract(client):
+    html = client.get("/").text
+
+    # Live Pit-Wall HUD DOM mounts
+    for mount in (
+        "live-hud",
+        "hud-title",
+        "hud-phase",
+        "hud-cache-pill",
+        "hud-vms",
+        "hud-progress-pct",
+        "hud-clock",
+        "hud-close",
+        "hud-progress-bar",
+        "hud-progress-fill",
+        "hud-lanes",
+        "hud-ticker-msg",
+        "hud-ticker-count",
+    ):
+        assert f'id="{mount}"' in html, f"missing HUD mount #{mount}"
+
+    # Live Pit-Wall HUD lifecycle functions and SSE event handlers
+    for fn in (
+        "function raceReset(",
+        "function raceHandleEvent(",
+        "function raceRender(",
+        "function raceStartClock(",
+        "function raceStopClock(",
+    ):
+        assert fn in html, f"missing HUD function {fn}"
+
+    for event_kind in (
+        '"demo_started"',
+        '"gate_started"',
+        '"arena_started"',
+        '"point_cache_hit"',
+        '"golden_booting"',
+        '"candidate_started"',
+        '"candidate_forked"',
+        '"candidate_applied"',
+        '"candidate_tested"',
+        '"bench_sample"',
+        '"candidate_finished"',
+        '"verdicts_assigned"',
+        '"arena_finished"',
+    ):
+        assert event_kind in html, f"missing live SSE handler for {event_kind}"
+
+    # Live Candidate Results in-place patching hooks
+    for hook in (
+        "function liveBenchStats(",
+        "function laneSpeedup(",
+        "function laneToCandidate(",
+        "function ensureLiveResultRow(",
+        "function patchLiveResultRow(",
+        "function syncLiveResultsTable(",
+        "syncLiveResultsTable(cand, pulseRow)",
+        'tr.dataset.live = "1"',
+        'tr.classList.add("row-tick")',
+    ):
+        assert hook in html, f"missing live results hook {hook}"
+
+    # Live Stage Waterfall in-place SVG bar hooks
+    for hook in (
+        "function waterfallStagesFor(",
+        "function ensureLiveWaterfallRow(",
+        "function renderWaterfall(results, opts)",
+        "renderWaterfall(liveCandidates, { live: true, changed: cand, pulse: pulseWf })",
+        'block.dataset.live = "1"',
+        '"data-stage": s.key',
+        'bar.querySelectorAll("rect[data-stage]")',
+        'block.classList.add("wf-tick")',
+    ):
+        assert hook in html, f"missing live waterfall hook {hook}"
+
+
 @pytest.mark.parametrize(
     ("host", "status"),
     [("127.0.0.1:8740", 200), ("[::1]:8740", 200), ("localhost:8740", 200), ("evil.example:8740", 400), ("[bad", 400)],
@@ -621,3 +697,109 @@ def test_only_own_host_names_are_served(client, host, status):
 def test_a_foreign_host_name_cannot_start_a_run(client):
     headers = {"host": "evil.example:8740", "origin": "http://evil.example:8740"}
     assert client.post("/api/arena/demo", headers=headers).status_code == 400
+
+
+def test_gate_demo_runs_and_persists_latest_gate(client, telemetry, fake_engine):
+    fake_engine.release.set()
+    res = client.post("/api/gate", json={"demo": True, "runs": 3})
+    assert res.status_code == 202
+    body = res.json()
+    assert body["started"] is True and body["mode"] == "demo"
+    wait_for(lambda: "gate_finished" in event_types(telemetry))
+    wait_for(lambda: client.get("/api/health").json()["demo_running"] is False)
+    latest = client.get("/api/gate/latest")
+    assert latest.status_code == 200
+    assert latest.json()["arena_id"] == "demo-run"
+    assert len(latest.json()["decisions"]) == 1
+
+
+def test_gate_inline_patches_validates_and_runs(client, telemetry, fake_engine, tmp_path):
+    repo_dir = tmp_path / "sample_repo"
+    repo_dir.mkdir()
+    (repo_dir / "bench.py").write_text("print('ok')\n", encoding="utf-8")
+    fake_engine.release.set()
+    res = client.post(
+        "/api/gate",
+        json={
+            "repo": str(repo_dir),
+            "bench_cmd": "python3 bench.py",
+            "runs": 2,
+            "patches": [
+                {"name": "fast_loop", "patch_diff": "--- a/bench.py\n+++ b/bench.py\n@@ -1 +1 @@\n-print('ok')\n+print('fast')\n"}
+            ],
+        },
+    )
+    assert res.status_code == 202
+    body = res.json()
+    assert body == {"started": True, "mode": "inline", "candidates": 2}
+    wait_for(lambda: "gate_finished" in event_types(telemetry))
+    wait_for(lambda: client.get("/api/health").json()["demo_running"] is False)
+
+
+def test_gate_rejects_invalid_params_and_cross_origin(client, fake_engine):
+    assert client.post("/api/gate", json={}).status_code == 422
+    assert client.post("/api/gate", content="{bad", headers={"content-type": "application/json"}).status_code == 400
+    cross = client.post("/api/gate", json={"demo": True}, headers={"origin": "http://evil.example"})
+    assert cross.status_code == 403 and cross.json()["error"] == "cross_origin"
+    assert fake_engine.configs == []
+
+
+def test_fs_browse_lists_directories_and_detects_project_profile(client, tmp_path):
+    repo = tmp_path / "demo_py_repo"
+    repo.mkdir()
+    (repo / ".git").mkdir()
+    (repo / "pyproject.toml").write_text("[project]\nname='demo'\n", encoding="utf-8")
+    (repo / "bench.py").write_text("print(1)\n", encoding="utf-8")
+    (repo / "arena.toml").write_text("[arena]\n", encoding="utf-8")
+    patches = repo / "patches"
+    patches.mkdir()
+    (patches / "fast.patch").write_text("--- a/x\n+++ b/x\n", encoding="utf-8")
+    (tmp_path / ".secret_dir").mkdir()
+
+    res = client.get("/api/fs/browse", params={"path": str(tmp_path), "mode": "dir"})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["path"] == str(tmp_path.resolve())
+    names = [e["name"] for e in body["entries"]]
+    assert "demo_py_repo" in names
+    assert ".secret_dir" not in names
+    repo_entry = next(e for e in body["entries"] if e["name"] == "demo_py_repo")
+    assert repo_entry["is_dir"] is True
+    assert repo_entry["is_git"] is True
+    assert repo_entry["has_toml"] is True
+
+    # Inside the repo, mode=toml lists arena.toml and pyproject.toml and detects Python profile
+    res_repo = client.get("/api/fs/browse", params={"path": str(repo), "mode": "toml"})
+    assert res_repo.status_code == 200
+    repo_body = res_repo.json()
+    assert repo_body["detected"]["label"] == "Python"
+    assert repo_body["detected"]["bench_cmd"] == "python3 bench.py"
+    assert repo_body["detected"]["patch_dir"] == str(patches.resolve())
+    assert repo_body["detected"]["spec"] == str((repo / "arena.toml").resolve())
+    file_names = [e["name"] for e in repo_body["entries"] if not e["is_dir"]]
+    assert "arena.toml" in file_names and "bench.py" not in file_names
+
+    # Hidden toggle exposes dotfiles
+    res_hidden = client.get("/api/fs/browse", params={"path": str(tmp_path), "mode": "dir", "show_hidden": "true"})
+    assert ".secret_dir" in [e["name"] for e in res_hidden.json()["entries"]]
+
+    # Invalid mode and missing path return clean errors
+    assert client.get("/api/fs/browse", params={"mode": "bogus"}).status_code == 422
+    assert client.get("/api/fs/browse", params={"path": str(tmp_path / "does_not_exist")}).status_code == 404
+
+
+def test_index_html_contains_browse_modal_and_command_presets(client):
+    html = client.get("/").text
+    for marker in (
+        'id="fs-modal-backdrop"',
+        'data-browse-target="gate-repo"',
+        'data-browse-target="gate-patch-dir"',
+        'data-browse-target="gate-spec"',
+        'id="gate-presets-group"',
+        'data-preset="python"',
+        'data-preset="rust"',
+        "/api/fs/browse",
+    ):
+        assert marker in html, f"missing expected UI marker: {marker}"
+
+

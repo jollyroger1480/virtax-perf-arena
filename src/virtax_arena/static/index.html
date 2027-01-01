@@ -3,44 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Isolated microVM patch benchmarking dashboard for Virtax Perf Arena.">
 <title>Virtax Perf Arena</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
 <style>
+/* Hallmark · Virtax Perf Arena · Pirate Gold */
 :root {
   color-scheme: dark;
-  --bg: #0a0e11;
-  --surface: #10161a;
-  --surface-2: #141c21;
-  --surface-3: #1a242b;
-  --line: #24313a;
-  --line-strong: #344752;
-  --text: #e7eef3;
-  --muted: #8a9aa6;
-  --dim: #5d6f7b;
-  --emerald: #2fbf71;
-  --amber: #e3a52b;
-  --crimson: #e5484d;
-  --cyan: #22b8cf;
-  --steel: #6f8fa8;
-  --mono: ui-monospace, "JetBrains Mono", "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  --sans: system-ui, "Segoe UI", "Noto Sans", sans-serif;
+  --bg: #050403;
+  --surface: #0c0907;
+  --surface-2: #14100c;
+  --surface-3: #1c1612;
+  --line: rgba(240, 208, 120, .14);
+  --line-strong: rgba(240, 208, 120, .32);
+  --line-hot: rgba(240, 208, 120, .55);
+  --line-dashed: rgba(240, 208, 120, .12);
+  --gold: #c5a028;
+  --gold-bright: #f0d078;
+  --gold-foil-top: #fff1b8;
+  --gold-mid: #d4af37;
+  --gold-deep: #7a5a12;
+  --glow-top: rgba(197, 160, 40, .11);
+  --glow-corner: rgba(122, 90, 18, .08);
+  --sel-bg: rgba(212, 175, 55, .32);
+  --btn-border: rgba(255, 241, 184, .45);
+  --shadow-btn: rgba(5, 4, 3, .45);
+  --scrim: rgba(5, 4, 3, .76);
+  --row-hover: rgba(240, 208, 120, .06);
+  --row-selected: rgba(240, 208, 120, .13);
+  --text: #f3ead8;
+  --text-light: #eee4d4;
+  --text-ink: #0c0907;
+  --muted: #b3a48c;
+  --dim: #8a7b64;
+  --test-tone: #b8a992;
+  --overhead-tone: #6b5f4d;
+  --emerald: #4cc38a;
+  --emerald-bg: rgba(76, 195, 138, .12);
+  --emerald-line: rgba(76, 195, 138, .44);
+  --amber: #e2a93b;
+  --amber-bg: rgba(226, 169, 59, .1);
+  --amber-line: rgba(226, 169, 59, .45);
+  --crimson: #e05252;
+  --crimson-bg: rgba(185, 28, 28, .16);
+  --crimson-line: rgba(224, 82, 82, .45);
+  --crimson-text: #fde2e2;
+  --gold-bg: rgba(197, 160, 40, .12);
+  --gold-line: rgba(240, 208, 120, .4);
+  --cyan: #f0d078;
+  --steel: #8f826d;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --display: "Cormorant Garamond", Georgia, "Palatino Linotype", serif;
+  --sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html, body { min-height: 100%; }
+html { scroll-padding-top: 120px; overflow-x: clip; }
+html, body { min-height: 100%; overflow-x: clip; }
 body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(ellipse 75% 38% at 50% -12%, var(--glow-top), transparent 72%),
+    radial-gradient(ellipse 45% 28% at 92% 4%, var(--glow-corner), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--text);
-  font: 13px/1.45 var(--sans);
+  font: 14px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--sel-bg); color: var(--gold-foil-top); }
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 60;
+  padding: 12px 16px; border-radius: 6px;
+  background: var(--gold-bright); color: var(--text-ink);
+  font: 600 13px/1 var(--sans); text-decoration: none;
+}
+.skip-link:focus { left: 16px; }
 h1, h2, h3, p { margin: 0; }
-h1 { font: 650 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-h2 { font: 600 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #b9c8d2; }
-h3 { font: 600 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 16px 0 7px; }
+h1 { font: 600 22px/1.15 var(--display); letter-spacing: .01em; color: var(--gold-bright); text-wrap: balance; }
+h2 { font: 600 14px/1.3 var(--sans); color: var(--text); letter-spacing: -.005em; text-wrap: balance; }
+h3 { font: 600 12px/1.3 var(--sans); color: var(--muted); margin: 20px 0 8px; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
 .dim { color: var(--dim); }
@@ -48,378 +90,909 @@ h3 { font: 600 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppe
 .emerald { color: var(--emerald); }
 .amber { color: var(--amber); }
 .crimson { color: var(--crimson); }
-.cyan { color: var(--cyan); }
-.small { font-size: 11px; }
+.cyan { color: var(--gold-bright); }
+.small { font-size: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-12 { margin-top: 12px; }
+.scroll-auto { max-height: none; }
 button:focus-visible, summary:focus-visible, .scroll:focus-visible, svg:focus-visible,
-tr:focus-visible, .inspector-close:focus-visible {
-  outline: 2px solid var(--cyan); outline-offset: 2px;
+tr:focus-visible, .inspector-close:focus-visible, a:focus-visible {
+  outline: 2px solid var(--gold-bright); outline-offset: 2px;
 }
 [hidden] { display: none !important; }
 
-/* ---- top status bar ---- */
+/* ---- Header & underline tabs ---- */
 #status-bar {
   position: sticky; top: 0; z-index: 20;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
-  padding: 9px 18px;
-  background: rgba(10, 14, 17, .96);
-  border-bottom: 1px solid var(--line-strong);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 10px 28px rgba(0, 0, 0, .35);
-}
-.brand { display: flex; align-items: center; gap: 10px; margin-right: 6px; }
-.brand-mark {
-  width: 22px; height: 22px; flex: none; position: relative;
-  border: 1px solid var(--cyan);
-  background:
-    linear-gradient(135deg, transparent 42%, var(--cyan) 42%, var(--cyan) 58%, transparent 58%),
-    #0d1519;
-  box-shadow: inset 0 0 0 3px #0a0e11;
-}
-.tagline { display: block; margin-top: 2px; font: 500 9px/1.2 var(--mono); letter-spacing: .16em; color: var(--dim); }
-.status-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
-.chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 26px; padding: 2px 8px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  white-space: nowrap;
+  color: var(--text);
+  border-bottom: 1px solid var(--line-strong);
 }
-.chip-label { font: 600 9px/1 var(--mono); letter-spacing: .12em; color: var(--dim); }
-.chip .mono { font-size: 11px; overflow-wrap: anywhere; }
-.right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); flex: none; }
-.dot.good { background: var(--emerald); box-shadow: 0 0 7px rgba(47, 191, 113, .65); }
-.dot.warning { background: var(--amber); box-shadow: 0 0 7px rgba(227, 165, 43, .55); }
-.dot.critical { background: var(--crimson); box-shadow: 0 0 7px rgba(229, 72, 77, .6); }
+.header-top {
+  max-width: 1380px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+  padding: 12px 24px 8px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 44px; height: 44px; flex: none; display: block; object-fit: contain;
+}
+.tagline { display: block; margin-top: 0; font: 400 12px/1.3 var(--sans); color: var(--muted); }
+.right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+.header-tabs {
+  max-width: 1380px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  padding: 0 24px;
+}
+.tab-btn {
+  min-height: 44px; min-width: 44px;
+  font: 500 13px/1.2 var(--sans);
+  color: var(--muted); background: transparent;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  padding: 12px 16px; cursor: pointer;
+  transition: color .16s var(--ease), border-color .16s var(--ease);
+}
+.tab-btn:hover { color: var(--text); background: transparent; }
+.tab-btn.active { color: var(--gold-bright); font-weight: 600; border-bottom-color: var(--gold-mid); }
+.tab-hint { margin-left: auto; font: 12px/1.3 var(--sans); color: var(--dim); padding-bottom: 4px; }
+
+/* ---- Status dots, pills, gold foil primary button ---- */
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex: none; }
+.dot.good { background: var(--emerald); }
+.dot.warning { background: var(--amber); }
+.dot.critical { background: var(--crimson); }
 .pill {
-  display: inline-flex; align-items: center; justify-content: center;
-  font: 650 10px/1.35 var(--mono); letter-spacing: .07em; text-transform: uppercase;
-  padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 2px;
-  color: var(--muted); background: rgba(255, 255, 255, .02); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 11.5px/1.3 var(--sans);
+  padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 6px;
+  color: var(--muted); background: var(--surface-3); white-space: nowrap;
 }
-.pill.good { color: var(--emerald); border-color: rgba(47, 191, 113, .55); background: rgba(47, 191, 113, .1); }
-.pill.warn { color: var(--amber); border-color: rgba(227, 165, 43, .55); background: rgba(227, 165, 43, .1); }
-.pill.bad { color: var(--crimson); border-color: rgba(229, 72, 77, .55); background: rgba(229, 72, 77, .1); }
-.pill.cyan { color: var(--cyan); border-color: rgba(34, 184, 207, .55); background: rgba(34, 184, 207, .1); }
+.pill.good { color: var(--emerald); border-color: var(--emerald-line); background: var(--emerald-bg); }
+.pill.warn { color: var(--amber); border-color: var(--amber-line); background: var(--amber-bg); }
+.pill.bad { color: var(--crimson); border-color: var(--crimson-line); background: var(--crimson-bg); }
+.pill.cyan { color: var(--gold-bright); border-color: var(--gold-line); background: var(--gold-bg); }
 .pill.dim { color: var(--dim); }
 button {
-  font: 650 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
-  color: #04120a; background: var(--emerald);
-  border: 1px solid #4be08e; border-radius: 2px;
-  padding: 8px 13px; cursor: pointer;
+  min-height: 44px;
+  font: 600 13px/1 var(--sans);
+  color: var(--text-ink);
+  background-color: var(--gold);
+  background-image: linear-gradient(180deg, var(--gold-foil-top) 0%, var(--gold-bright) 24%, var(--gold-mid) 72%, var(--gold) 100%);
+  border: 1px solid var(--btn-border); border-radius: 6px;
+  padding: 12px 16px; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 10px var(--shadow-btn);
+  transition: filter .15s var(--ease), transform .12s var(--ease);
 }
-button:hover { background: #43d484; }
-button:disabled { background: var(--surface-3); border-color: var(--line); color: var(--muted); cursor: default; }
+button:hover { filter: brightness(1.07); }
+button:active { transform: translateY(1px); }
+button:disabled {
+  background-color: var(--surface-3); background-image: none;
+  border-color: var(--line); color: var(--muted); box-shadow: none; cursor: default; transform: none;
+}
 
-/* ---- layout ---- */
-main { padding: 14px 18px 26px; max-width: 1680px; margin: 0 auto; }
+/* ---- Environment chips (inside Cluster & Logs tab) ---- */
+.status-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 4px 12px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
+  white-space: nowrap;
+}
+.chip-label { font: 500 11.5px/1 var(--sans); color: var(--muted); }
+.chip .mono { font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
+
+/* ---- Main layout ---- */
+main { padding: 20px 24px 40px; max-width: 1380px; margin: 0 auto; }
 #notice {
-  margin-bottom: 12px; padding: 9px 12px;
-  background: rgba(229, 72, 77, .08);
-  border: 1px solid rgba(229, 72, 77, .6);
-  border-left: 3px solid var(--crimson);
-  border-radius: 2px; overflow-wrap: anywhere; color: #ffd7d8;
+  margin-bottom: 16px; padding: 12px 16px;
+  background: var(--crimson-bg);
+  border: 1px solid var(--crimson-line);
+  border-radius: 10px; overflow-wrap: anywhere; color: var(--crimson-text);
 }
+#summary-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+  margin-bottom: 16px; padding: 12px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+#summary-text { font: 400 13.5px/1.55 var(--sans); color: var(--text-light); max-width: 78ch; }
+
 .kpis {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
-  background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  margin-bottom: 20px;
 }
-.kpi { background: var(--surface); padding: 12px 14px 13px; min-width: 0; }
-.kpi-label { font: 600 9px/1.2 var(--mono); letter-spacing: .13em; color: var(--dim); }
+.kpi {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 20px; min-width: 0;
+  transition: border-color .16s var(--ease);
+}
+.kpi:hover { border-color: var(--line-strong); }
+.kpi-label { font: 500 12px/1.25 var(--sans); color: var(--muted); }
 .kpi-value {
-  font: 650 25px/1.15 var(--mono); font-variant-numeric: tabular-nums;
-  margin-top: 5px; overflow-wrap: anywhere;
+  font: 600 26px/1.2 var(--mono); font-variant-numeric: tabular-nums;
+  margin-top: 8px; overflow-wrap: anywhere; color: var(--text);
 }
 .kpi-value small { font-size: 13px; font-weight: 400; color: var(--muted); }
-.kpi-sub { color: var(--muted); font: 11px/1.35 var(--mono); margin-top: 4px; min-height: 16px; overflow-wrap: anywhere; }
+.kpi-sub { color: var(--muted); font: 12px/1.4 var(--sans); margin-top: 4px; min-height: 17px; overflow-wrap: anywhere; }
 
-.grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
-.col { display: grid; gap: 14px; min-width: 0; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.col { display: grid; gap: 16px; min-width: 0; }
 .panel {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 2px;
-  min-width: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: 10px;
+  min-width: 0; overflow: hidden;
 }
 .panel-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px;
-  padding: 9px 13px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: 12px 16px; background: var(--surface-2); color: var(--text); border-bottom: 1px solid var(--line);
 }
-.panel-head .meta { font: 10px/1.3 var(--mono); color: var(--muted); letter-spacing: .03em; }
-.panel-body { padding: 12px 13px 14px; min-width: 0; }
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; margin-bottom: 8px; }
-.scroll { overflow: auto; max-height: 300px; padding-bottom: 4px; }
-.scroll.tall { max-height: 360px; }
-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.panel-head .meta { font: 12px/1.3 var(--mono); color: var(--muted); }
+.panel-body { padding: 16px 16px 20px; min-width: 0; }
+.panel-desc { font: 13px/1.5 var(--sans); color: var(--muted); margin: 0 0 16px; max-width: 72ch; }
+.tab-hidden { display: none !important; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.scroll { overflow: auto; max-height: 350px; padding-bottom: 4px; }
+.scroll.tall { max-height: 430px; }
+
+/* ---- Tables ---- */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th {
-  position: sticky; top: 0; z-index: 1; background: var(--surface); text-align: left;
-  font: 600 9px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--dim); padding: 6px 10px 6px 0; white-space: nowrap;
-  border-bottom: 1px solid var(--line);
+  background: var(--surface); text-align: left;
+  font: 600 12px/1.2 var(--sans);
+  color: var(--muted); padding: 8px 12px 8px 0; white-space: nowrap;
+  border-bottom: 1px solid var(--line-strong);
 }
-td { border-top: 1px solid var(--line); padding: 7px 10px 7px 0; white-space: nowrap; vertical-align: middle; }
+td { border-top: 1px solid var(--line); padding: 12px 12px 12px 0; white-space: nowrap; vertical-align: middle; }
 th:last-child, td:last-child { padding-right: 0; }
 tbody tr:first-child td { border-top: 0; }
-tr.candidate-row { cursor: pointer; transition: background .1s ease; }
-tr.candidate-row:hover { background: rgba(34, 184, 207, .055); }
-tr.candidate-row.selected { background: rgba(34, 184, 207, .1); box-shadow: inset 2px 0 0 var(--cyan); }
-td .sub { display: block; font-size: 10.5px; color: var(--muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+tr.candidate-row { cursor: pointer; transition: background .14s var(--ease); }
+tr.candidate-row:hover { background: var(--row-hover); }
+tr.candidate-row.selected { background: var(--row-selected); }
+td .sub { display: block; font-size: 11.5px; color: var(--muted); max-width: 340px; overflow: hidden; text-overflow: ellipsis; }
 td .sub.mono { font-family: var(--mono); }
 .empty { color: var(--muted); padding: 12px 0; white-space: normal; }
 .empty-pre { color: var(--dim); font-style: italic; }
 
 .badge, .verdict {
-  display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line-strong);
-  border-radius: 2px; padding: 2px 6px; font: 650 10px/1.25 var(--mono); letter-spacing: .06em;
-  text-transform: uppercase; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line-strong);
+  border-radius: 6px; padding: 4px 8px; font: 600 11px/1.35 var(--sans);
+  white-space: nowrap;
 }
-.verdict b { font-weight: 700; font-size: 10px; }
-.verdict.win { border-color: rgba(47, 191, 113, .6); color: var(--emerald); background: rgba(47, 191, 113, .08); }
-.verdict.baseline { border-color: rgba(34, 184, 207, .5); color: var(--cyan); background: rgba(34, 184, 207, .06); }
-.verdict.neutral { border-color: rgba(227, 165, 43, .55); color: var(--amber); background: rgba(227, 165, 43, .07); }
-.verdict.regression, .verdict.failed { border-color: rgba(229, 72, 77, .6); color: var(--crimson); background: rgba(229, 72, 77, .08); }
+.verdict b { font-weight: 700; font-size: 11px; }
+.verdict.win { border-color: var(--emerald-line); color: var(--emerald); background: var(--emerald-bg); }
+.verdict.baseline { border-color: var(--gold-line); color: var(--gold-bright); background: var(--gold-bg); }
+.verdict.neutral { border-color: var(--amber-line); color: var(--amber); background: var(--amber-bg); }
+.verdict.regression, .verdict.failed { border-color: var(--crimson-line); color: var(--crimson); background: var(--crimson-bg); }
 .verdict.pending { border-color: var(--line); color: var(--muted); }
-.status-chip {
-  font: 600 10px/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
-}
+.status-chip { font: 600 12px/1.25 var(--sans); white-space: nowrap; }
 .status-chip.good { color: var(--emerald); }
 .status-chip.bad { color: var(--crimson); }
-.checksum { font: 600 10px/1.3 var(--mono); letter-spacing: .02em; }
+.status-chip.live { color: var(--gold-bright); }
+.status-chip.dim { color: var(--dim); }
+tr.candidate-row.live-active { background: rgba(240, 208, 120, .05); }
+tr.candidate-row.live-pass { background: rgba(76, 195, 138, .04); }
+tr.candidate-row.live-fail { background: rgba(224, 82, 82, .05); }
+@keyframes row-tick {
+  0% { background: rgba(240, 208, 120, .2); }
+  100% { background: transparent; }
+}
+tr.candidate-row.row-tick { animation: row-tick .75s var(--ease); }
+.checksum { font: 500 12px/1.3 var(--mono); }
 .checksum.good { color: var(--emerald); }
 .checksum.bad { color: var(--crimson); }
 .checksum.warn { color: var(--amber); }
 .checksum.dim { color: var(--dim); }
 
-/* ---- waterfall ---- */
-.wf-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 10px; font: 10px/1.3 var(--mono); color: var(--muted); }
-.wf-legend span { display: inline-flex; align-items: center; gap: 5px; }
-.swatch { display: inline-block; width: 8px; height: 8px; flex: none; border-radius: 1px; }
-.wf-row { padding: 10px 0 9px; border-top: 1px solid var(--line); }
+/* ---- Waterfall ---- */
+.wf-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; font: 11.5px/1.3 var(--sans); color: var(--muted); }
+.wf-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.swatch { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 2px; }
+.swatch-fork { background: var(--gold-bright); }
+.swatch-apply { background: var(--amber); }
+.swatch-test { background: var(--steel); }
+.swatch-bench { background: var(--emerald); }
+.swatch-overhead { background: var(--overhead-tone); }
+.wf-row { padding: 12px 0 12px; border-top: 1px solid var(--line); border-radius: 6px; transition: background .2s var(--ease); }
 .wf-row:first-child { border-top: 0; padding-top: 0; }
-.wf-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
-.wf-name { font-size: 12px; color: var(--text); }
-.wf-total { font-size: 11px; color: var(--muted); }
-.wf-svg { display: block; width: 100%; height: 22px; border: 1px solid var(--line); background: #0b1115; }
-.wf-svg rect { cursor: help; }
-.wf-svg rect:hover { filter: brightness(1.25); }
-.wf-labels { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; font-size: 10px; color: var(--muted); }
+.wf-row.wf-live-active { background: rgba(240, 208, 120, .03); }
+@keyframes wf-tick {
+  0% { background: rgba(240, 208, 120, .14); }
+  100% { background: transparent; }
+}
+.wf-row.wf-tick { animation: wf-tick .7s var(--ease); }
+.wf-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.wf-head-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.wf-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.wf-total { font-size: 12px; color: var(--muted); }
+.wf-svg { display: block; width: 100%; height: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); overflow: hidden; }
+.wf-svg rect { cursor: help; transition: x .22s var(--ease), width .22s var(--ease); }
+.wf-svg rect:hover { filter: brightness(1.18); }
+.wf-labels { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 11px; color: var(--muted); }
 .wf-label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.wf-label.wf-active { color: var(--gold-bright); font-weight: 600; }
 
-/* ---- variance ---- */
-.chart-box { position: relative; margin: -2px 0 8px; }
+/* ---- Variance ---- */
+.chart-box { position: relative; margin: 0 0 12px; }
 .var-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .var-svg .axis-text { fill: var(--dim); font: 10px var(--mono); }
-.var-svg .row-label { fill: var(--text); font: 600 11px var(--mono); }
+.var-svg .row-label { fill: var(--text); font: 600 11px var(--sans); }
 .var-svg .val-text { fill: var(--text); font: 600 11px var(--mono); }
 .var-svg .cv-text { fill: var(--muted); font: 10px var(--mono); }
 .mini-figures {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
-  background: var(--line); border: 1px solid var(--line); margin: 8px 0 12px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin: 12px 0 16px;
 }
-.mini-figures > div { background: var(--surface-2); padding: 8px 10px; min-width: 0; }
-.mini-label { display: block; font: 600 9px/1.2 var(--mono); letter-spacing: .1em; color: var(--dim); }
-.mini-value { display: block; margin-top: 3px; font: 600 15px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.mini-figures > div {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px 12px; min-width: 0;
+}
+.mini-label { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.mini-value { display: block; margin-top: 4px; font: 600 16px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
 .fork-bars {
-  display: grid; grid-template-columns: 70px minmax(0, 1fr) max-content; gap: 7px 10px;
-  align-items: center; font-size: 11px; margin-bottom: 12px;
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) max-content; gap: 8px 12px;
+  align-items: center; font-size: 12px; margin-bottom: 16px;
 }
-.fork-bars .track { height: 10px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; }
-.fork-bars .track i { display: block; height: 100%; width: 0; background: var(--cyan); }
+.fork-bars .track { height: 10px; background: var(--surface-3); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.fork-bars .track i { display: block; height: 100%; width: 0; background: var(--gold-bright); border-radius: 4px; }
 .fork-bars .track i#b-cold { background: var(--steel); }
-.fork-bars .track i#b-fork { background: var(--cyan); }
-.fork-bars .num { font-size: 11px; color: var(--muted); }
+.fork-bars .track i#b-fork { background: var(--gold-bright); }
+.fork-bars .num { font-size: 12px; color: var(--muted); }
 
-/* ---- cluster ---- */
-.cluster-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 11px/1.4 var(--mono); color: var(--muted); margin-bottom: 8px; }
-.cluster-facts b { color: var(--text); font-weight: 600; }
-.legend { display: flex; gap: 14px; font-size: 10px; color: var(--muted); font-family: var(--mono); }
-.legend i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 5px; }
+/* ---- Cluster ---- */
+.cluster-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 12px/1.4 var(--sans); color: var(--muted); margin-bottom: 12px; }
+.cluster-facts b { color: var(--text); font-weight: 600; font-family: var(--mono); }
+.legend { display: flex; gap: 16px; font-size: 11px; color: var(--muted); font-family: var(--sans); }
+.legend i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 4px; }
+.legend-mem { background: var(--gold-bright); }
+.legend-pool { background: var(--gold); }
 #chart { position: relative; }
 #chart svg { display: block; width: 100%; height: 150px; }
 #chart text { fill: var(--muted); font: 10px var(--mono); }
 #tip {
   position: absolute; top: 4px; pointer-events: none; background: var(--surface-3);
-  font: 11px/1.5 var(--mono); border: 1px solid var(--line-strong); border-radius: 2px;
-  padding: 5px 8px; white-space: pre; z-index: 2;
+  font: 11px/1.5 var(--mono); border: 1px solid var(--line-strong); border-radius: 6px;
+  padding: 8px 12px; white-space: pre; z-index: 2;
 }
-.state { display: inline-flex; align-items: center; gap: 6px; }
-summary { cursor: pointer; font: 10px var(--mono); color: var(--muted); margin-top: 8px; width: max-content; }
+.state { display: inline-flex; align-items: center; gap: 8px; }
+summary { cursor: pointer; font: 12px var(--sans); color: var(--gold-bright); margin-top: 12px; width: max-content; }
 
-/* ---- timeline ---- */
+/* ---- Timeline ---- */
 #timeline .panel-body { padding: 0; }
 #log {
-  height: 260px; overflow: auto; background: #080c0f; padding: 7px 11px;
-  font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 11.5px;
+  height: 280px; overflow: auto; background: var(--bg); padding: 12px 16px;
+  font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12px;
 }
 .ev {
-  display: grid; grid-template-columns: 86px 44px 178px minmax(0, 1fr); gap: 9px;
-  padding: 2px 0; border-bottom: 1px dashed rgba(36, 49, 58, .6); align-items: baseline;
+  display: grid; grid-template-columns: 86px 44px 178px minmax(0, 1fr); gap: 8px;
+  padding: 4px 0; border-bottom: 1px dashed var(--line-dashed); align-items: baseline;
 }
 .ev:last-child { border-bottom: 0; }
 .ev > * { overflow-wrap: anywhere; }
 .ev-time { color: var(--dim); }
 .ev-seq { color: var(--dim); text-align: right; }
-.ev-kind { font-weight: 650; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ev-kind.ev-fork, .ev-kind.ev-cache { color: var(--cyan); }
+.ev-kind { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-kind.ev-fork, .ev-kind.ev-cache { color: var(--gold-bright); }
 .ev-kind.ev-apply { color: var(--amber); }
-.ev-kind.ev-test { color: #8fb3d1; }
+.ev-kind.ev-test { color: var(--test-tone); }
 .ev-kind.ev-bench, .ev-kind.ev-ok { color: var(--emerald); }
 .ev-kind.ev-fail { color: var(--crimson); }
 .ev-kind.ev-sys { color: var(--muted); }
-.ev-detail { color: #c4d3dc; }
+.ev-detail { color: var(--text-light); }
 .ev-detail .ev-msg { color: var(--text); }
 
-/* ---- inspector ---- */
+/* ---- Inspector drawer ---- */
 .backdrop {
-  position: fixed; inset: 0; z-index: 30; background: rgba(3, 6, 8, .55);
-  backdrop-filter: blur(1px);
+  position: fixed; inset: 0; z-index: 30; background: var(--scrim);
 }
 .inspector {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 40;
-  width: min(540px, 95vw);
+  width: min(560px, 95vw);
   display: flex; flex-direction: column;
-  background: var(--surface); border-left: 1px solid var(--line-strong);
-  box-shadow: -18px 0 48px rgba(0, 0, 0, .55);
-  transform: translateX(104%); transition: transform .18s ease;
+  background: var(--surface); color: var(--text); border-left: 1px solid var(--line-strong);
+  transform: translateX(104%); transition: transform .2s var(--ease);
 }
 .inspector.open { transform: translateX(0); }
 .inspector-head {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-  padding: 12px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; background: var(--surface-2); color: var(--text); border-bottom: 1px solid var(--line);
 }
-.inspector-head .eyebrow { font: 600 9px/1.2 var(--mono); letter-spacing: .14em; color: var(--cyan); margin-bottom: 4px; }
-.inspector-head h2 { font-size: 13px; color: var(--text); text-transform: none; letter-spacing: .02em; overflow-wrap: anywhere; }
+.inspector-head h2 { font-size: 16px; color: var(--gold-bright); overflow-wrap: anywhere; }
 .inspector-close {
-  background: transparent; color: var(--muted); border: 1px solid var(--line-strong);
-  padding: 5px 8px; font-size: 12px; line-height: 1;
+  min-height: 44px; min-width: 44px;
+  background: var(--surface-3); background-image: none; color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  padding: 8px 12px; font: 600 12px/1 var(--sans); box-shadow: none;
 }
-.inspector-close:hover { background: var(--surface-3); color: var(--text); }
-.inspector-body { overflow: auto; padding: 13px 14px 20px; }
-.insp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.stat { background: var(--surface-2); padding: 7px 9px; min-width: 0; }
-.stat-label { display: block; font: 600 8.5px/1.2 var(--mono); letter-spacing: .1em; color: var(--dim); }
-.stat-value { display: block; margin-top: 3px; font: 600 12px/1.3 var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.insp-stage { display: grid; grid-template-columns: 10px 120px minmax(0, 1fr); gap: 8px; align-items: center; padding: 3px 0; font-size: 11px; }
+.inspector-close:hover { background: var(--surface-2); border-color: var(--line-hot); filter: none; }
+.inspector-body { overflow: auto; padding: 16px 20px 24px; }
+.insp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.stat-label { display: block; font: 500 11px/1.2 var(--sans); color: var(--muted); }
+.stat-value { display: block; margin-top: 4px; font: 600 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.insp-stage { display: grid; grid-template-columns: 10px 130px minmax(0, 1fr); gap: 8px; align-items: center; padding: 4px 0; font-size: 12px; }
 .insp-stage .num { text-align: left; }
-.sample-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 88px; gap: 8px; align-items: center; padding: 2px 0; font-size: 11px; }
+.sample-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 88px; gap: 8px; align-items: center; padding: 4px 0; font-size: 12px; }
 .sample-idx { color: var(--dim); }
-.sample-track { height: 7px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; }
-.sample-track i { display: block; height: 100%; background: var(--emerald); }
+.sample-track { height: 7px; background: var(--surface-3); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.sample-track i { display: block; height: 100%; background: var(--emerald); border-radius: 4px; }
 .sample-val { text-align: right; color: var(--text); }
-.sample-summary { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--muted); }
+.sample-summary { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
 .checksum-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 pre {
-  margin: 0; padding: 9px 10px; background: #0a0f12; border: 1px solid var(--line);
-  font: 11px/1.5 var(--mono); color: #cfe0ea; white-space: pre-wrap; overflow-wrap: anywhere;
-  max-height: 230px; overflow: auto;
+  margin: 0; padding: 12px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  font: 12px/1.5 var(--mono); color: var(--text-light); white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 240px; overflow: auto;
 }
 
+/* ---- Gate launch form ---- */
+.launch-form { display: grid; gap: 16px; }
+.mode-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.mode-btn {
+  min-height: 44px; padding: 8px 16px;
+  background: var(--surface-2); background-image: none; color: var(--text-light);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  font: 600 12.5px/1 var(--sans); box-shadow: none; cursor: pointer;
+}
+.mode-btn:hover { border-color: var(--line-hot); color: var(--text); filter: none; }
+.mode-btn.active {
+  background: var(--gold-bg); border-color: var(--gold-line); color: var(--gold-bright);
+}
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font: 500 12px/1.2 var(--sans); color: var(--muted); }
+.field input[type="text"],
+.field input[type="number"],
+.field textarea {
+  width: 100%; min-height: 44px; padding: 8px 12px;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  font: 13px/1.4 var(--mono);
+}
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+.field input:focus,
+.field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.check-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.check-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; font: 500 13px/1 var(--sans); color: var(--text-light); cursor: pointer;
+}
+.check-item input { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+.patch-list { display: grid; gap: 12px; }
+.patch-card {
+  display: grid; gap: 12px; padding: 12px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+}
+.patch-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.btn-ghost {
+  min-height: 44px; padding: 8px 16px;
+  background: var(--surface-3); background-image: none; color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  font: 600 12.5px/1 var(--sans); box-shadow: none;
+}
+.btn-ghost:hover { background: var(--surface-2); border-color: var(--line-hot); filter: none; }
+.launch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.launch-status { font: 13px/1.4 var(--sans); color: var(--text-light); }
+.launch-status.ok { color: var(--emerald); }
+.launch-status.err { color: var(--crimson-text); }
+
+/* ---- Browse inputs, command presets & FS modal ---- */
+.input-with-btn { display: flex; gap: 8px; align-items: stretch; }
+.input-with-btn input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.btn-browse {
+  flex: none; min-height: 44px; padding: 0 14px;
+  background: var(--surface-3); background-image: none; color: var(--gold-bright);
+  border: 1px solid var(--gold-line); border-radius: 6px;
+  font: 600 12px/1 var(--sans); box-shadow: none; cursor: pointer; white-space: nowrap;
+}
+.btn-browse:hover { background: var(--gold-bg); border-color: var(--gold); filter: none; }
+.preset-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  padding: 10px 12px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+}
+.preset-label { font: 600 11.5px/1 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+.preset-btn {
+  min-height: 30px; padding: 5px 11px;
+  background: var(--surface-3); background-image: none; color: var(--text-light);
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  font: 600 11.5px/1 var(--sans); box-shadow: none; cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--gold-line); color: var(--gold-bright); filter: none; }
+.preset-btn.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-bright); }
+.preset-btn.detected { background: rgba(52, 211, 153, .12); border-color: rgba(52, 211, 153, .45); color: var(--emerald); }
+.preset-btn.detected:hover { background: rgba(52, 211, 153, .2); color: var(--emerald); }
+.cmd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.cmd-chip {
+  min-height: 24px; padding: 3px 9px;
+  background: var(--surface-2); background-image: none; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  font: 500 11px/1.2 var(--mono); box-shadow: none; cursor: pointer;
+}
+.cmd-chip:hover { border-color: var(--line-hot); color: var(--gold-bright); background: var(--surface-3); filter: none; }
+.cmd-chip.clear-chip { font-family: var(--sans); color: var(--crimson-text); border-color: rgba(239, 68, 68, .28); }
+.cmd-chip.clear-chip:hover { border-color: rgba(239, 68, 68, .6); color: var(--crimson-text); }
+
+.fs-modal-backdrop {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(8, 6, 4, .76);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.fs-modal-backdrop[hidden] { display: none; }
+.fs-modal {
+  width: min(760px, 100%); max-height: min(640px, 90vh);
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line-hot); border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .65); overflow: hidden;
+}
+.fs-modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.fs-modal-head h3 { margin: 0; font: 600 15px/1.2 var(--sans); color: var(--gold-bright); }
+.fs-modal-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 18px; border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.fs-roots { display: flex; flex-wrap: wrap; gap: 6px; }
+.fs-root-btn {
+  min-height: 28px; padding: 4px 10px;
+  background: var(--surface-2); background-image: none; color: var(--text-light);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  font: 600 11.5px/1 var(--sans); box-shadow: none; cursor: pointer;
+}
+.fs-root-btn:hover { border-color: var(--gold-line); color: var(--gold-bright); filter: none; }
+.fs-filter {
+  flex: 1 1 180px; min-height: 32px; padding: 4px 10px;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  font: 12.5px/1.3 var(--mono);
+}
+.fs-filter:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.fs-pathbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 18px; border-bottom: 1px solid var(--line);
+  font: 12px/1.4 var(--mono); color: var(--text-light); background: var(--surface);
+}
+.fs-path-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-list {
+  flex: 1 1 auto; overflow-y: auto; padding: 8px 12px;
+  display: grid; gap: 4px; align-content: start; min-height: 220px;
+}
+.fs-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 10px; border-radius: 6px;
+  border: 1px solid transparent; background: transparent;
+}
+.fs-row:hover { background: var(--surface-2); border-color: var(--line); }
+.fs-row-main {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px;
+  background: none; background-image: none; border: 0; padding: 0; margin: 0;
+  color: var(--text); text-align: left; font: 13px/1.3 var(--mono);
+  box-shadow: none; cursor: pointer; min-height: 28px;
+}
+.fs-row-main:hover { color: var(--gold-bright); filter: none; }
+.fs-icon { flex: none; width: 18px; text-align: center; color: var(--gold); font-weight: 700; }
+.fs-icon.file { color: var(--muted); }
+.fs-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-badges { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.fs-badge {
+  padding: 2px 7px; border-radius: 999px; font: 600 10.5px/1.2 var(--sans);
+  border: 1px solid var(--line-strong); color: var(--muted); background: var(--surface-3);
+}
+.fs-badge.git { color: var(--emerald); border-color: rgba(52, 211, 153, .35); background: rgba(52, 211, 153, .1); }
+.fs-badge.patch { color: var(--gold-bright); border-color: var(--gold-line); background: var(--gold-bg); }
+.fs-use-btn {
+  flex: none; min-height: 28px; padding: 4px 10px;
+  background: var(--gold-bg); background-image: none; color: var(--gold-bright);
+  border: 1px solid var(--gold-line); border-radius: 6px;
+  font: 600 11.5px/1 var(--sans); box-shadow: none; cursor: pointer;
+}
+.fs-use-btn:hover { background: var(--gold); color: #16110a; filter: none; }
+.fs-modal-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 18px; border-top: 1px solid var(--line); background: var(--surface-2);
+}
+.fs-hint { font: 12px/1.3 var(--sans); color: var(--muted); }
+.fs-foot-actions { display: flex; gap: 8px; }
+
+/* ---- God Mode Live Pit-Wall HUD ---- */
+#live-hud {
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-hot);
+  background: linear-gradient(180deg, rgba(240, 208, 120, .07), var(--surface) 44%);
+  box-shadow: 0 0 0 1px rgba(240, 208, 120, .12), 0 12px 32px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+#live-hud.hud-done {
+  border-color: var(--emerald-line);
+  background: linear-gradient(180deg, rgba(76, 195, 138, .08), var(--surface) 44%);
+  box-shadow: 0 0 0 1px rgba(76, 195, 138, .15), 0 12px 32px rgba(0, 0, 0, .45);
+}
+#live-hud.hud-fail {
+  border-color: var(--crimson-line);
+  background: linear-gradient(180deg, rgba(224, 82, 82, .09), var(--surface) 44%);
+}
+.hud-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(20, 16, 12, .75);
+}
+.hud-title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hud-pulse {
+  width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 0 rgba(240, 208, 120, .7);
+  animation: hud-beacon 1.3s ease-out infinite;
+}
+#live-hud.hud-done .hud-pulse { background: var(--emerald); animation: none; box-shadow: 0 0 8px rgba(76, 195, 138, .6); }
+#live-hud.hud-fail .hud-pulse { background: var(--crimson); animation: none; box-shadow: 0 0 8px rgba(224, 82, 82, .6); }
+@keyframes hud-beacon {
+  0% { box-shadow: 0 0 0 0 rgba(240, 208, 120, .75); }
+  70% { box-shadow: 0 0 0 9px rgba(240, 208, 120, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(240, 208, 120, 0); }
+}
+.hud-title { font: 600 13px/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--gold-bright); }
+.hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.hud-clock {
+  font: 700 18px/1 var(--mono); color: var(--gold-foil-top);
+  padding: 4px 10px; border-radius: 6px;
+  background: var(--surface-3); border: 1px solid var(--line-strong);
+}
+.hud-close {
+  min-height: 28px; padding: 4px 10px; border-radius: 5px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--line);
+  font: 600 11.5px/1 var(--sans); cursor: pointer;
+}
+.hud-close:hover { color: var(--text); border-color: var(--line-hot); }
+.hud-progress-track {
+  position: relative; height: 6px; background: var(--surface-3); overflow: hidden;
+}
+.hud-progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--emerald));
+  transition: width .22s var(--ease);
+}
+#live-hud.hud-running .hud-progress-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 241, 184, .45), transparent);
+  animation: hud-shimmer 1.4s linear infinite;
+}
+@keyframes hud-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.hud-lanes { display: grid; gap: 8px; padding: 12px 16px; }
+.hud-lane {
+  display: grid; grid-template-columns: minmax(150px, 1.25fr) auto minmax(150px, 1fr);
+  align-items: center; gap: 8px 14px;
+  padding: 9px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.hud-lane.lane-active { border-color: var(--line-hot); background: rgba(240, 208, 120, .05); }
+.hud-lane.lane-pass { border-color: var(--emerald-line); background: rgba(76, 195, 138, .05); }
+.hud-lane.lane-fail { border-color: var(--crimson-line); background: rgba(224, 82, 82, .06); }
+.lane-id { display: flex; flex-direction: column; min-width: 0; }
+.lane-name { font: 600 13px/1.2 var(--mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lane-vm { font: 11px/1.3 var(--mono); color: var(--dim); margin-top: 2px; }
+.lane-stages { display: flex; flex-wrap: wrap; gap: 5px; }
+.stage-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 7px; border-radius: 4px;
+  font: 600 10.5px/1.1 var(--mono); letter-spacing: .02em;
+  background: var(--surface-3); color: var(--dim); border: 1px solid var(--line);
+}
+.stage-pill.st-active {
+  color: var(--gold-foil-top); border-color: var(--gold-bright);
+  background: rgba(240, 208, 120, .14);
+}
+.stage-pill.st-done { color: var(--emerald); border-color: var(--emerald-line); background: var(--emerald-bg); }
+.stage-pill.st-fail { color: var(--crimson-text); border-color: var(--crimson-line); background: var(--crimson-bg); }
+.lane-metrics { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+.lane-readout { font: 600 12px/1.2 var(--mono); color: var(--gold-bright); white-space: nowrap; }
+.lane-bar { width: 100%; max-width: 170px; height: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.lane-bar > i { display: block; height: 100%; width: 0%; background: var(--gold-bright); transition: width .2s var(--ease); }
+.hud-lane.lane-pass .lane-bar > i { background: var(--emerald); }
+.hud-lane.lane-fail .lane-bar > i { background: var(--crimson); }
+.hud-ticker {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 16px; border-top: 1px solid var(--line);
+  background: rgba(5, 4, 3, .65);
+  font: 11.5px/1.3 var(--mono); color: var(--muted);
+}
+.hud-ticker-msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-ticker-count { flex: none; color: var(--dim); }
+@keyframes kpi-flash {
+  0% { border-color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright), 0 0 20px rgba(240, 208, 120, .28); }
+  100% { border-color: var(--line); box-shadow: none; }
+}
+.flash-update { animation: kpi-flash 1.4s var(--ease); }
+@media (max-width: 900px) {
+  .hud-lane { grid-template-columns: minmax(0, 1fr); }
+  .lane-metrics { align-items: flex-start; }
+  .lane-bar { max-width: none; }
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  max-width: 1380px; margin: 0 auto; padding: 16px 24px 32px;
+  border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  font: 12px/1.4 var(--sans); color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 @media (max-width: 1100px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  header, main { padding-left: 10px; padding-right: 10px; }
-  #status-bar { padding: 8px 10px; }
-  .right { margin-left: 0; width: 100%; }
-  .right button { width: 100%; }
+  .header-top, .header-tabs, main, .site-footer { padding-left: 16px; padding-right: 16px; }
+  .right { margin-left: 0; width: 100%; justify-content: space-between; }
   .kpis { grid-template-columns: minmax(0, 1fr); }
-  .kpi-value { font-size: 22px; }
+  .kpi-value { font-size: 23px; }
+  .tab-hint { display: none; }
   .ev { grid-template-columns: 78px 180px minmax(0, 1fr); }
   .ev-seq { display: none; }
   .ev-detail { grid-column: 1 / -1; }
   .insp-grid { grid-template-columns: minmax(0, 1fr); }
   .mini-figures { grid-template-columns: minmax(0, 1fr); }
+  .field-grid, .field-grid.four { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header id="status-bar">
-  <div class="brand">
-    <span class="brand-mark" aria-hidden="true"></span>
-    <div>
-      <h1>Virtax Perf Arena</h1>
-      <span class="tagline">CoW MICROVM BENCHMARK TELEMETRY</span>
+  <div class="header-top">
+    <div class="brand">
+      <img class="brand-logo" src="data:image/webp;base64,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" width="44" height="44" alt="BuccaneerSalvage">
+      <div>
+        <h1>Virtax Perf Arena</h1>
+        <span class="tagline">Isolated microVM patch benchmarking</span>
+      </div>
+    </div>
+    <div class="right">
+      <span class="pill cyan" id="mode-pill">Saved Results</span>
+      <button id="run" type="button">Run Demo Race</button>
     </div>
   </div>
-  <div class="status-cluster" aria-label="Live system status">
-    <div class="chip" title="Cluster reachability"><span class="dot" id="conn-dot"></span><span class="chip-label">CLUSTER</span><span class="mono" id="conn">Connecting</span></div>
-    <div class="chip" title="Cluster API host"><span class="chip-label">HOST</span><span class="mono" id="api">-</span></div>
-    <div class="chip" title="Arena version and cluster build"><span class="chip-label">ARENA</span><span class="mono" id="version">-</span><span class="mono dim" id="build"></span></div>
-    <div class="chip" title="Persistent Point cache status"><span class="chip-label">POINT CACHE</span><span class="pill" id="point-cache">—</span></div>
-    <div class="chip" title="Guest kernel clocksource"><span class="chip-label">CLOCKSOURCE</span><span class="pill" id="clocksource">—</span></div>
-    <div class="chip" title="A/A canary result"><span class="chip-label">CANARY</span><span class="pill dim" id="canary-badge">—</span></div>
-    <div class="chip" title="Server-sent events connection"><span class="dot" id="sse-dot"></span><span class="chip-label">SSE</span><span class="mono" id="sse-status">Connecting</span></div>
-  </div>
-  <div class="right">
-    <button id="run" type="button">▶ Run Demo Race</button>
-  </div>
+  <nav class="header-tabs" role="tablist" aria-label="Dashboard sections">
+    <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="benchmarks">Benchmarks</button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="launch">New Run</button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cluster">Cluster &amp; Logs</button>
+    <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="all">All Panels</button>
+    <span class="tab-hint" id="tab-hint">Patch leaderboard and stage timings</span>
+  </nav>
 </header>
 
-<main>
+<main id="main">
   <p id="notice" role="alert" hidden></p>
 
+  <section id="summary-banner" aria-label="Plain-English summary">
+    <p id="summary-text">Every candidate patch runs in its own instant clone of a warm microVM so speedups are real and reproducible. Click any candidate row to inspect its timings.</p>
+  </section>
+
+  <section id="live-hud" aria-label="Live race pit wall" aria-live="polite" hidden>
+    <div class="hud-head">
+      <div class="hud-title-group">
+        <span class="hud-pulse" aria-hidden="true"></span>
+        <span class="hud-title" id="hud-title">Live Pit Wall</span>
+        <span class="pill cyan" id="hud-phase">INITIALIZING</span>
+        <span class="pill dim" id="hud-cache-pill">CACHE —</span>
+      </div>
+      <div class="hud-stats">
+        <span class="mono small muted" id="hud-vms">0 VMs active</span>
+        <span class="mono small muted" id="hud-progress-pct">0%</span>
+        <span class="hud-clock" id="hud-clock">00:00.0</span>
+        <button class="hud-close" id="hud-close" type="button" hidden>Dismiss</button>
+      </div>
+    </div>
+    <div class="hud-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-progress-bar">
+      <div class="hud-progress-fill" id="hud-progress-fill"></div>
+    </div>
+    <div class="hud-lanes" id="hud-lanes"></div>
+    <div class="hud-ticker">
+      <span class="hud-ticker-msg" id="hud-ticker-msg">Waiting for Virtax cluster events…</span>
+      <span class="hud-ticker-count" id="hud-ticker-count">0 events</span>
+    </div>
+  </section>
+
   <section class="kpis" aria-label="Performance KPIs">
-    <div class="kpi">
-      <div class="kpi-label">BEST SPEEDUP</div>
-      <div class="kpi-value emerald" id="k-best-speedup">—</div>
+    <div class="kpi" title="Fastest passing candidate patch compared against the unmodified baseline">
+      <div class="kpi-label">Best Speedup</div>
+      <div class="kpi-value emerald" id="k-best-speedup">-</div>
       <div class="kpi-sub" id="k-best-sub">Awaiting arena report</div>
     </div>
-    <div class="kpi">
-      <div class="kpi-label">COW FORK VS COLD BOOT</div>
-      <div class="kpi-value cyan" id="k-fork-speedup">—</div>
+    <div class="kpi" title="How much faster Virtax clones a warm microVM snapshot (CoW fork) compared to booting from scratch">
+      <div class="kpi-label">Instant Fork vs Cold Boot</div>
+      <div class="kpi-value cyan" id="k-fork-speedup">-</div>
       <div class="kpi-sub" id="k-fork-sub">Awaiting variance run</div>
     </div>
-    <div class="kpi">
-      <div class="kpi-label">BARE METAL VS MICROVM CV</div>
-      <div class="kpi-value" id="k-cv-compare">—</div>
+    <div class="kpi" title="Coefficient of Variation (CV): timing noise percentage; lower means steadier, more repeatable benchmarks">
+      <div class="kpi-label">Timing Noise (Bare vs VM)</div>
+      <div class="kpi-value" id="k-cv-compare">-</div>
       <div class="kpi-sub" id="k-cv-sub">Awaiting variance run</div>
     </div>
-    <div class="kpi">
-      <div class="kpi-label">WARM TOTAL RUN TIME</div>
-      <div class="kpi-value" id="k-warm-total">—</div>
+    <div class="kpi" title="Total wall-clock time to test and benchmark every candidate patch using the cached warm VM">
+      <div class="kpi-label">Warm Total Run Time</div>
+      <div class="kpi-value" id="k-warm-total">-</div>
       <div class="kpi-sub" id="k-warm-sub">Awaiting arena report</div>
     </div>
   </section>
 
-  <div class="grid">
-    <div class="col">
-      <section class="panel" id="panel-waterfall">
-        <div class="panel-head"><h2>Per-Stage Latency Waterfall</h2><span class="meta">ms · stacked by stage</span></div>
+  <div class="grid" id="main-grid">
+    <div class="col" id="col-left">
+      <section class="panel" id="panel-launch" data-tabs="launch">
+        <div class="panel-head"><h2>New Gate Run</h2><span class="meta">POST /api/gate · P0/P1/P2</span></div>
         <div class="panel-body">
-          <div class="wf-legend" aria-hidden="true">
-            <span><i class="swatch" style="background:#22b8cf"></i>fork_ms</span>
-            <span><i class="swatch" style="background:#e3a52b"></i>apply_ms</span>
-            <span><i class="swatch" style="background:#6f8fa8"></i>test_ms</span>
-            <span><i class="swatch" style="background:#2fbf71"></i>bench_ms</span>
-            <span><i class="swatch" style="background:#8a99a6"></i>exec_overhead_ms</span>
-          </div>
-          <div id="waterfall"><p class="empty">No arena run yet. Run the demo race to capture per-stage latencies.</p></div>
+          <p class="panel-desc">Run an isolated microVM gate against a repo, patch folder, pasted diffs, or TOML spec.</p>
+          <form id="gate-form" class="launch-form">
+            <div class="mode-bar" role="group" aria-label="Gate run input mode">
+              <button type="button" class="mode-btn active" data-mode="patch_dir">Repo + Patch Folder</button>
+              <button type="button" class="mode-btn" data-mode="inline">Repo + Pasted Diffs</button>
+              <button type="button" class="mode-btn" data-mode="spec">TOML Spec File</button>
+              <button type="button" class="mode-btn" data-mode="demo">Built-in Demo Gate</button>
+            </div>
+
+            <div class="field-grid" id="gate-paths-group">
+              <div class="field" id="f-repo">
+                <label for="gate-repo">Repository path on server</label>
+                <div class="input-with-btn">
+                  <input id="gate-repo" type="text" placeholder="/home/bot/my-repo" autocomplete="off">
+                  <button type="button" class="btn-browse" data-browse-target="gate-repo" data-browse-mode="dir">Browse…</button>
+                </div>
+              </div>
+              <div class="field" id="f-patch-dir">
+                <label for="gate-patch-dir">Patch directory (.patch / .diff)</label>
+                <div class="input-with-btn">
+                  <input id="gate-patch-dir" type="text" placeholder="/home/bot/my-repo/patches" autocomplete="off">
+                  <button type="button" class="btn-browse" data-browse-target="gate-patch-dir" data-browse-mode="dir">Browse…</button>
+                </div>
+              </div>
+              <div class="field full" id="f-spec" hidden>
+                <label for="gate-spec">TOML spec file path</label>
+                <div class="input-with-btn">
+                  <input id="gate-spec" type="text" placeholder="/home/bot/virtax-perf-arena/arena.toml" autocomplete="off">
+                  <button type="button" class="btn-browse" data-browse-target="gate-spec" data-browse-mode="toml">Browse…</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="gate-inline-group" hidden>
+              <div class="patch-list" id="inline-patch-list"></div>
+              <div style="margin-top:10px">
+                <button type="button" class="btn-ghost" id="add-inline-patch">+ Add Candidate Patch</button>
+              </div>
+            </div>
+
+            <div class="preset-bar" id="gate-presets-group" role="group" aria-label="Command presets">
+              <span class="preset-label">Presets</span>
+              <button type="button" class="preset-btn detected" id="detected-preset-btn" hidden></button>
+              <button type="button" class="preset-btn" data-preset="python">Python</button>
+              <button type="button" class="preset-btn" data-preset="rust">Rust (Cargo)</button>
+              <button type="button" class="preset-btn" data-preset="cpp">C/C++ (Make)</button>
+              <button type="button" class="preset-btn" data-preset="node">Node.js</button>
+              <button type="button" class="preset-btn" data-preset="go">Go</button>
+            </div>
+
+            <div class="field-grid" id="gate-cmds-group">
+              <div class="field">
+                <label for="gate-bench-cmd">Benchmark command</label>
+                <input id="gate-bench-cmd" type="text" placeholder="python3 bench.py" autocomplete="off">
+                <div class="cmd-chips">
+                  <button type="button" class="cmd-chip" data-fill-target="gate-bench-cmd" data-fill-value="python3 bench.py">python3 bench.py</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-bench-cmd" data-fill-value="pytest --benchmark-only">pytest --benchmark-only</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-bench-cmd" data-fill-value="cargo bench">cargo bench</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-bench-cmd" data-fill-value="./bench">./bench</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="gate-test-cmd">Test command (optional)</label>
+                <input id="gate-test-cmd" type="text" placeholder="pytest -q" autocomplete="off">
+                <div class="cmd-chips">
+                  <button type="button" class="cmd-chip" data-fill-target="gate-test-cmd" data-fill-value="pytest -q">pytest -q</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-test-cmd" data-fill-value="cargo test --quiet">cargo test --quiet</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-test-cmd" data-fill-value="make test">make test</button>
+                  <button type="button" class="cmd-chip clear-chip" data-fill-target="gate-test-cmd" data-fill-value="">Clear</button>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="gate-setup-cmd">Setup command before snapshot (optional)</label>
+                <input id="gate-setup-cmd" type="text" placeholder="pip install -e ." autocomplete="off">
+                <div class="cmd-chips">
+                  <button type="button" class="cmd-chip" data-fill-target="gate-setup-cmd" data-fill-value="pip install -e .">pip install -e .</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-setup-cmd" data-fill-value="pip install -r requirements.txt">pip install -r requirements.txt</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-setup-cmd" data-fill-value="cargo fetch">cargo fetch</button>
+                  <button type="button" class="cmd-chip" data-fill-target="gate-setup-cmd" data-fill-value="make -j$(nproc)">make -j$(nproc)</button>
+                  <button type="button" class="cmd-chip clear-chip" data-fill-target="gate-setup-cmd" data-fill-value="">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid four">
+              <div class="field">
+                <label for="gate-runs">Timed runs</label>
+                <input id="gate-runs" type="number" min="1" max="10000" value="5">
+              </div>
+              <div class="field">
+                <label for="gate-warmups">Warmups</label>
+                <input id="gate-warmups" type="number" min="0" max="1000" value="1">
+              </div>
+              <div class="field">
+                <label for="gate-canary">A/A canary pairs</label>
+                <input id="gate-canary" type="number" min="0" max="500" value="0">
+              </div>
+              <div class="field">
+                <label for="gate-image">OCI image (optional)</label>
+                <input id="gate-image" type="text" placeholder="python:3.12-slim" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="check-row">
+              <label class="check-item"><input id="gate-interleave" type="checkbox">Interleave A/B benchmark order</label>
+              <label class="check-item"><input id="gate-no-cache" type="checkbox">Disable persistent Point cache</label>
+            </div>
+
+            <div class="launch-actions">
+              <button id="gate-submit" type="submit">Launch Gate Run</button>
+              <span id="gate-launch-status" class="launch-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
         </div>
       </section>
 
-      <section class="panel" id="panel-results">
+      <section class="panel" id="panel-results" data-tabs="overview all">
         <div class="panel-head"><h2>Candidate Results</h2><span class="meta" id="arena-note">No report loaded</span></div>
         <div class="panel-body">
+          <p class="panel-desc">Each patch is unit-tested first, then timed in its own isolated microVM clone. Click any row to inspect full logs and samples.</p>
           <div class="scroll tall" tabindex="0">
             <table id="candidate-table">
-              <thead><tr><th>Candidate</th><th>Verdict</th><th>Status</th><th class="num">Median ms</th><th class="num">IQR / CV</th><th class="num">Speedup</th><th>Checksum</th></tr></thead>
+              <thead><tr><th>Candidate</th><th>Verdict</th><th>Status</th><th class="num" title="Middle runtime across all benchmark runs">Median ms</th><th class="num" title="Spread (IQR) and noise percentage (CV)">Spread / noise</th><th class="num" title="Higher than 1.0x is faster than baseline">Speedup</th><th title="Verifies the patch produced identical output to baseline">Checksum</th></tr></thead>
               <tbody id="results"></tbody>
             </table>
           </div>
         </div>
       </section>
+
+      <section class="panel" id="panel-waterfall" data-tabs="overview all">
+        <div class="panel-head"><h2>Per-Stage Latency Waterfall</h2><span class="meta">ms · stacked by stage</span></div>
+        <div class="panel-body">
+          <p class="panel-desc">Where time went for each patch: cloning the VM (fork), applying the diff, running tests, and timing the benchmark.</p>
+          <div class="wf-legend" aria-hidden="true">
+            <span><i class="swatch swatch-fork"></i>fork_ms</span>
+            <span><i class="swatch swatch-apply"></i>apply_ms</span>
+            <span><i class="swatch swatch-test"></i>test_ms</span>
+            <span><i class="swatch swatch-bench"></i>bench_ms</span>
+            <span><i class="swatch swatch-overhead"></i>exec_overhead_ms</span>
+          </div>
+          <div id="waterfall"><p class="empty">No arena run yet. Run the demo race to capture per-stage latencies.</p></div>
+        </div>
+      </section>
     </div>
 
-    <div class="col">
-      <section class="panel" id="panel-variance">
+    <div class="col" id="col-right">
+      <section class="panel" id="panel-variance" data-tabs="benchmarks all">
         <div class="panel-head"><h2>Variance &amp; Distribution</h2><span class="meta" id="var-note">No variance loaded</span></div>
         <div class="panel-body">
+          <p class="panel-desc">Compares benchmark stability on bare metal vs. inside a Virtax microVM, plus CoW fork speed vs. cold VM boot.</p>
           <p class="empty" id="var-empty">No variance benchmark yet. Run <span class="mono">virtax-arena variance</span>, then restart the dashboard.</p>
           <div id="var-body" hidden>
             <div id="variance-chart" class="chart-box"></div>
             <div class="mini-figures">
-              <div><span class="mini-label">FORK VS COLD BOOT</span><span class="mini-value cyan" id="v-speed">-</span></div>
-              <div><span class="mini-label">MEDIAN OVERHEAD</span><span class="mini-value" id="v-over">-</span></div>
-              <div><span class="mini-label">CV DELTA</span><span class="mini-value" id="v-cv">-</span></div>
+              <div><span class="mini-label">Fork vs Cold Boot</span><span class="mini-value cyan" id="v-speed">-</span></div>
+              <div><span class="mini-label">Median Overhead</span><span class="mini-value" id="v-over">-</span></div>
+              <div><span class="mini-label">CV Delta</span><span class="mini-value" id="v-cv">-</span></div>
             </div>
             <div class="fork-bars">
               <span>Cold boot</span><div class="track"><i id="b-cold"></i></div><span class="num" id="v-cold"></span>
@@ -432,24 +1005,40 @@ pre {
         </div>
       </section>
 
-      <section class="panel" id="panel-cluster">
+      <section class="panel" id="panel-env" data-tabs="cluster all">
+        <div class="panel-head"><h2>Runtime &amp; Environment</h2><span class="meta">Live system status</span></div>
+        <div class="panel-body">
+          <div class="status-cluster" aria-label="Live system status">
+            <div class="chip" title="Cluster reachability"><span class="dot" id="conn-dot"></span><span class="chip-label">Cluster</span><span class="mono" id="conn">Connecting</span></div>
+            <div class="chip" title="Cluster API host"><span class="chip-label">Host</span><span class="mono" id="api">-</span></div>
+            <div class="chip" title="Arena version and cluster build"><span class="chip-label">Arena</span><span class="mono" id="version">-</span><span class="mono dim" id="build"></span></div>
+            <div class="chip" title="Persistent Point cache status"><span class="chip-label">Point Cache</span><span class="pill" id="point-cache">-</span></div>
+            <div class="chip" title="Guest kernel clocksource"><span class="chip-label">Clocksource</span><span class="pill" id="clocksource">-</span></div>
+            <div class="chip" title="A/A canary result"><span class="chip-label">Canary</span><span class="pill dim" id="canary-badge">-</span></div>
+            <div class="chip" title="Server-sent events connection"><span class="dot" id="sse-dot"></span><span class="chip-label">SSE</span><span class="mono" id="sse-status">Connecting</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-cluster" data-tabs="cluster all">
         <div class="panel-head"><h2>Cluster &amp; Cache Telemetry</h2><span class="meta" id="fleet-note"></span></div>
         <div class="panel-body">
+          <p class="panel-desc" id="cluster-desc">Live host workers, memory/pool usage, active microVMs, and cached copy-on-write snapshot points (requires VIRTAX_API).</p>
           <div class="cluster-facts">
-            <span>WORKERS <b id="k-workers">-</b></span>
-            <span>MEMORY <b id="k-mem">-</b></span>
-            <span>POOL <b id="k-pool">-</b></span>
-            <span>MICROVMS <b id="k-vms">-</b></span>
+            <span>Workers <b id="k-workers">-</b></span>
+            <span>Memory <b id="k-mem">-</b></span>
+            <span>Pool <b id="k-pool">-</b></span>
+            <span>MicroVMs <b id="k-vms">-</b></span>
           </div>
           <div class="head">
             <h2>Memory and pool utilization</h2>
-            <div class="legend"><span><i style="background:#22b8cf"></i>Memory</span><span><i style="background:#e3a52b"></i>Pool</span></div>
+            <div class="legend"><span><i class="legend-mem"></i>Memory</span><span><i class="legend-pool"></i>Pool</span></div>
           </div>
           <div id="chart"><div id="tip" hidden></div></div>
           <details><summary>Recent samples as a table</summary><div class="scroll" tabindex="0"><table>
             <thead><tr><th>Time</th><th class="num">Memory</th><th class="num">Pool</th></tr></thead><tbody id="samples"></tbody></table></div></details>
           <h3>Nodes</h3>
-          <div class="scroll" style="max-height:none" tabindex="0"><table><thead><tr><th>Node</th><th>Role</th><th>State</th><th class="num">CPUs</th><th class="num">Memory</th></tr></thead><tbody id="nodes"></tbody></table></div>
+          <div class="scroll scroll-auto" tabindex="0"><table><thead><tr><th>Node</th><th>Role</th><th>State</th><th class="num">CPUs</th><th class="num">Memory</th></tr></thead><tbody id="nodes"></tbody></table></div>
           <h3>MicroVMs</h3>
           <div class="scroll" tabindex="0"><table><thead><tr><th>Machine</th><th>Phase</th><th>Worker</th><th class="num">CPUs</th><th class="num">Memory</th></tr></thead><tbody id="machines"></tbody></table></div>
           <h3>Copy-on-write points</h3>
@@ -459,9 +1048,10 @@ pre {
     </div>
   </div>
 
-  <section class="panel" id="panel-gate" style="margin-top:14px">
+  <section class="panel mt-16" id="panel-gate" data-tabs="benchmarks all">
     <div class="panel-head"><h2>Gate Verdicts</h2><span class="meta" id="gate-note">No gate run loaded</span></div>
     <div class="panel-body">
+      <p class="panel-desc">Automated promotion gate: rejects noisy or broken patches and only promotes wins that clear the dynamic noise floor.</p>
       <p class="empty" id="gate-empty">No gate result yet. Run <span class="mono">virtax-arena gate</span> to evaluate candidates.</p>
       <div id="gate-body" hidden>
         <div class="cluster-facts" id="gate-facts"></div>
@@ -475,15 +1065,16 @@ pre {
     </div>
   </section>
 
-  <section class="panel" id="panel-bench" style="margin-top:14px">
+  <section class="panel mt-16" id="panel-bench" data-tabs="benchmarks all">
     <div class="panel-head"><h2>Virtax Virtualization Benchmark</h2><span class="meta" id="bench-note">No virtualization benchmark loaded</span></div>
     <div class="panel-body">
+      <p class="panel-desc">Low-level hypervisor probes: compares host vs. guest clock jitter, syscall cost, CoW page-fault cost, and parallel fork throughput.</p>
       <p class="empty" id="bench-empty">No virtualization timing benchmark yet. Run <span class="mono">virtax-arena bench-virtax</span> to capture host vs guest determinism and fork scaling.</p>
       <div id="bench-body" hidden>
         <div class="mini-figures">
-          <div><span class="mini-label">TIMER JITTER RATIO</span><span class="mini-value cyan" id="b-jitter-ratio">-</span></div>
-          <div><span class="mini-label">SYSCALL GETPID RATIO</span><span class="mini-value" id="b-syscall-ratio">-</span></div>
-          <div><span class="mini-label">COW TOUCH RATIO</span><span class="mini-value" id="b-cow-ratio">-</span></div>
+          <div><span class="mini-label">Timer Jitter Ratio</span><span class="mini-value cyan" id="b-jitter-ratio">-</span></div>
+          <div><span class="mini-label">Syscall getpid Ratio</span><span class="mini-value" id="b-syscall-ratio">-</span></div>
+          <div><span class="mini-label">CoW Touch Ratio</span><span class="mini-value" id="b-cow-ratio">-</span></div>
         </div>
         <div class="scroll" tabindex="0">
           <table>
@@ -491,7 +1082,7 @@ pre {
             <tbody id="bench-probe-rows"></tbody>
           </table>
         </div>
-        <div class="cluster-facts" id="bench-flags" style="margin-top:10px"></div>
+        <div class="cluster-facts mt-12" id="bench-flags"></div>
         <h3>Concurrent CoW Fork Scaling</h3>
         <div class="scroll" tabindex="0">
           <table>
@@ -503,7 +1094,7 @@ pre {
     </div>
   </section>
 
-  <section class="panel" id="timeline" style="margin-top:14px">
+  <section class="panel mt-16" id="timeline" data-tabs="cluster all">
     <div class="panel-head"><h2>Live Event Timeline</h2><span class="meta" id="event-count">0 events · fork / apply / test / bench / cache</span></div>
     <div class="panel-body">
       <div id="log" tabindex="0" aria-live="polite"><p class="muted" id="log-empty">No events yet.</p></div>
@@ -511,14 +1102,16 @@ pre {
   </section>
 </main>
 
+<footer class="site-footer">
+  <span>Copyright &copy; 2027 BuccaneerSalvage. Brand name and logo excluded from the MIT License.</span>
+  <span>Source code licensed under the MIT License.</span>
+</footer>
+
 <div id="inspector-backdrop" class="backdrop" hidden></div>
 <aside id="inspector" class="inspector" aria-hidden="true" aria-label="Candidate inspector">
   <div class="inspector-head">
-    <div>
-      <div class="eyebrow">CANDIDATE INSPECTOR</div>
-      <h2 id="inspector-name">—</h2>
-    </div>
-    <button id="inspector-close" class="inspector-close" type="button" aria-label="Close inspector">✕</button>
+    <h2 id="inspector-name">-</h2>
+    <button id="inspector-close" class="inspector-close" type="button" aria-label="Close inspector">Close</button>
   </div>
   <div class="inspector-body">
     <div class="insp-grid" id="inspector-summary"></div>
@@ -537,14 +1130,40 @@ pre {
   </div>
 </aside>
 
+<div id="fs-modal-backdrop" class="fs-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="fs-modal-title">
+  <div class="fs-modal">
+    <div class="fs-modal-head">
+      <h3 id="fs-modal-title">Browse Server</h3>
+      <button id="fs-modal-close" class="inspector-close" type="button" aria-label="Close browser">Close</button>
+    </div>
+    <div class="fs-modal-toolbar">
+      <div class="fs-roots" id="fs-roots"></div>
+      <input id="fs-filter" class="fs-filter" type="text" placeholder="Filter entries…" autocomplete="off">
+      <label class="check-item" style="min-height:28px;font-size:12px"><input id="fs-hidden-toggle" type="checkbox">Hidden</label>
+    </div>
+    <div class="fs-pathbar">
+      <button id="fs-up-btn" class="fs-root-btn" type="button">↑ Up</button>
+      <span id="fs-current-path" class="fs-path-text">/</span>
+    </div>
+    <div id="fs-list" class="fs-list" role="listbox" aria-label="Directory entries"></div>
+    <div class="fs-modal-foot">
+      <span id="fs-hint" class="fs-hint">Click a folder to open it, or Use to select it.</span>
+      <div class="fs-foot-actions">
+        <button id="fs-use-current-btn" class="fs-use-btn" type="button">Use This Folder</button>
+        <button id="fs-cancel-btn" class="fs-root-btn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
 const SVG_NS = "http://www.w3.org/2000/svg";
 const MAX_SAMPLES = 120, MAX_LOG = 400;
 const COLORS = {
-  fork: "#22b8cf", apply: "#e3a52b", test: "#6f8fa8", bench: "#2fbf71", overhead: "#8a99a6",
-  bare: "#6f8fa8", microvm: "#22b8cf",
+  fork: "#f0d078", apply: "#e2a93b", test: "#8f826d", bench: "#4cc38a", overhead: "#6b5f4d",
+  bare: "#8f826d", microvm: "#f0d078",
 };
 const state = { report: null, variance: null, canary: null, gate: null, bench: null, health: null, selected: null };
 
@@ -635,6 +1254,7 @@ function renderSnapshot(s) {
   put("k-pool", bytes(s.pool_used_bytes) + " / " + bytes(s.pool_total_bytes) + " (" + pool.toFixed(1) + "%)");
   const pinned = (s.points || []).filter((p) => p.pinned).length;
   put("k-vms", (s.machines_running ?? "-") + " / " + (s.machines_total ?? "-") + " running · " + pinned + " pinned · " + (s.disks_count ?? "-") + " disks");
+  put("hud-vms", (s.machines_running ?? 0) + " VM" + ((s.machines_running ?? 0) === 1 ? "" : "s") + " active");
   put("fleet-note", "Updated " + clock(s.timestamp));
 
   fill("nodes", s.nodes, 5, "No nodes reported.", (n) => {
@@ -653,8 +1273,8 @@ function renderSnapshot(s) {
 const chart = svg("svg", { role: "img" });
 chart.tabIndex = 0;
 $("chart").prepend(chart);
-const SERIES = [["Memory", "#22b8cf", (s) => pct(s.memory_used_bytes, s.memory_total_bytes)],
-                ["Pool", "#e3a52b", (s) => pct(s.pool_used_bytes, s.pool_total_bytes)]];
+const SERIES = [["Memory", "#f0d078", (s) => pct(s.memory_used_bytes, s.memory_total_bytes)],
+                ["Pool", "#c5a028", (s) => pct(s.pool_used_bytes, s.pool_total_bytes)]];
 let geometry = null, hover = null;
 function shape(tag, attrs, style, text) {
   const node = svg(tag, attrs, text);
@@ -668,7 +1288,7 @@ function renderChart() {
   chart.replaceChildren();
   const y = (v) => bottom - (bottom - top) * v / 100;
   for (const tick of [0, 50, 100]) {
-    shape("line", { x1: left, x2: right, y1: y(tick), y2: y(tick) }, "stroke:#24313a");
+    shape("line", { x1: left, x2: right, y1: y(tick), y2: y(tick) }, "stroke:#2c2319");
     shape("text", { x: left - 6, y: y(tick) + 4, "text-anchor": "end" }, "", tick + "%");
   }
   if (!samples.length) { geometry = null; return; }
@@ -679,13 +1299,13 @@ function renderChart() {
   if (t1 > t0) shape("text", { x: left, y: h - 4 }, "", clock(t0));
   if (hover !== null && samples[hover]) {
     const hx = x(samples[hover].timestamp);
-    shape("line", { x1: hx, x2: hx, y1: top, y2: bottom }, "stroke:#8a9aa6");
+    shape("line", { x1: hx, x2: hx, y1: top, y2: bottom }, "stroke:#8a7b64");
   }
   const marked = samples[hover !== null && samples[hover] ? hover : samples.length - 1];
   for (const [, color, value] of SERIES) {
     const d = samples.map((s, i) => (i ? "L" : "M") + x(s.timestamp).toFixed(1) + " " + y(value(s)).toFixed(1)).join("");
     shape("path", { d }, "fill:none;stroke:" + color + ";stroke-width:2;stroke-linejoin:round;stroke-linecap:round");
-    shape("circle", { cx: x(marked.timestamp), cy: y(value(marked)), r: 3.5 }, "fill:" + color + ";stroke:#10161a;stroke-width:2");
+    shape("circle", { cx: x(marked.timestamp), cy: y(value(marked)), r: 3.5 }, "fill:" + color + ";stroke:#0c0907;stroke-width:2");
   }
   const last = samples[samples.length - 1];
   chart.setAttribute("aria-label", SERIES.map(([n, , v]) => n + " " + v(last).toFixed(1) + "%").join(", "));
@@ -775,12 +1395,21 @@ function updatePointCache(hit, reused) {
     node.title = "";
   }
 }
-function onReport(r) {
+function flashUpdatedPanels() {
+  const targets = [...document.querySelectorAll(".kpi"), $("panel-results")].filter(Boolean);
+  for (const node of targets) {
+    node.classList.remove("flash-update");
+    void node.offsetWidth;
+    node.classList.add("flash-update");
+  }
+}
+function onReport(r, isLive = false) {
   if (!r || typeof r !== "object") return;
   state.report = r;
   updatePointCache(r.point_cache_hit, r.oci_disk_reused);
   const results = Array.isArray(r.results) ? r.results : [];
-  put("arena-note", results.length + " candidates · golden boot " + fmt(r.golden_boot_ms, 0) + " ms · capture " +
+  const liveTag = isLive ? "LIVE " + clock(Date.now() / 1000) + " · " : "";
+  put("arena-note", liveTag + results.length + " candidates · golden boot " + fmt(r.golden_boot_ms, 0) + " ms · capture " +
     fmt(r.point_capture_ms, 0) + " ms · total " + fmt(r.total_wall_ms / 1000, 2) + " s");
   let best = null;
   for (const c of results) {
@@ -794,35 +1423,143 @@ function onReport(r) {
     put("k-best-sub", "No speedup data");
   }
   put("k-warm-total", isNum(r.total_wall_ms) ? fmt(r.total_wall_ms / 1000, 2, " s") : "-");
-  put("k-warm-sub", "golden boot " + fmt(r.golden_boot_ms, 0) + " ms · capture " + fmt(r.point_capture_ms, 0) + " ms · " + results.length + " candidates");
+  put("k-warm-sub", (isLive ? "LIVE · " : "") + "golden boot " + fmt(r.golden_boot_ms, 0) + " ms · capture " + fmt(r.point_capture_ms, 0) + " ms · " + results.length + " candidates");
   renderWaterfall(results);
   renderResults(results);
+  if (isLive) flashUpdatedPanels();
   if (state.selected) {
     const fresh = results.find((c) => c.name === state.selected.name);
     if (fresh) openInspector(fresh, false);
     else closeInspector();
   }
 }
-function renderWaterfall(results) {
+function waterfallStagesFor(c, lane) {
+  let benchVal = c.bench_stats && isNum(c.bench_stats.median_ms) ? c.bench_stats.median_ms : null;
+  let benchWarmup = false;
+  if (benchVal === null && lane && lane.warmups > 0 && isNum(lane.lastMs)) {
+    benchVal = lane.lastMs;
+    benchWarmup = true;
+  }
+  return [
+    { key: "fork", label: "fork_ms", value: c.fork_ms, color: COLORS.fork, warmup: false },
+    { key: "apply", label: "apply_ms", value: c.apply_ms, color: COLORS.apply, warmup: false },
+    { key: "test", label: "test_ms", value: c.test_ms, color: COLORS.test, warmup: false },
+    { key: "bench", label: "bench_ms", value: benchVal, color: COLORS.bench, warmup: benchWarmup },
+    { key: "overhead", label: "exec_overhead_ms", value: c.exec_overhead_ms, color: COLORS.overhead, warmup: false },
+  ];
+}
+function ensureLiveWaterfallRow(wrap, name, stages) {
+  for (const child of wrap.children) {
+    if (child.dataset && child.dataset.live === "1" && child.dataset.cand === name) return child;
+  }
+  const block = el("div", null, "wf-row");
+  block.dataset.cand = name;
+  block.dataset.live = "1";
+  const head = el("div", null, "wf-head");
+  const headLeft = el("span", null, "wf-head-left");
+  headLeft.append(el("span", name, "wf-name mono"), el("span", "QUEUED", "status-chip dim"));
+  head.append(headLeft, el("span", "Σ —", "wf-total mono"));
+  const bar = svg("svg", { viewBox: "0 0 1000 24", preserveAspectRatio: "none", "class": "wf-svg", role: "img", "aria-label": name + " stage latency waterfall" });
+  bar.append(svg("rect", { x: 0, y: 3, width: 1000, height: 18, fill: "#1c1612" }));
+  for (const s of stages) {
+    const rect = svg("rect", { x: "0", y: 3, width: "0", height: 18, fill: s.color, "data-stage": s.key });
+    rect.append(svg("title", {}, name + " · " + s.label + ": waiting"));
+    bar.append(rect);
+  }
+  const labels = el("div", null, "wf-labels mono");
+  for (const s of stages) {
+    const item = el("span", null, "wf-label");
+    item.dataset.stage = s.key;
+    const swatch = el("i", null, "swatch");
+    swatch.style.background = s.color;
+    item.append(swatch, el("span", s.label + " -"));
+    labels.append(item);
+  }
+  block.append(head, bar, labels);
+  wrap.append(block);
+  return block;
+}
+function renderWaterfall(results, opts) {
   const wrap = $("waterfall");
+  if (!wrap) return;
+  const live = Boolean(opts && opts.live);
   if (!results.length) {
     wrap.replaceChildren(el("p", "No arena run yet. Run the demo race to capture per-stage latencies.", "empty"));
     return;
   }
+  if (live) {
+    const first = wrap.firstElementChild;
+    if (!first || first.dataset.live !== "1") wrap.replaceChildren();
+    const entries = results.map((c) => {
+      const lane = race.lanes.get(c.name) || null;
+      const stages = waterfallStagesFor(c, lane);
+      const total = stages.reduce((sum, s) => sum + (isNum(s.value) && s.value > 0 ? s.value : 0), 0);
+      return { c, lane, stages, total };
+    });
+    const scaleMax = Math.max(1, ...entries.map((e) => e.total));
+    for (const { c, lane, stages, total } of entries) {
+      const block = ensureLiveWaterfallRow(wrap, c.name, stages);
+      block.classList.toggle("wf-live-active", Boolean(lane && lane.status === "active"));
+      const head = block.children[0];
+      const chipEl = head.children[0].children[1];
+      const totalEl = head.children[1];
+      if (lane) {
+        const chip = laneStatusChip(lane);
+        chipEl.textContent = chip.text;
+        chipEl.className = "status-chip " + chip.cls;
+      }
+      totalEl.textContent = total > 0 ? "Σ " + fmtMs(total) : "Σ —";
+
+      const bar = block.children[1];
+      const rects = bar.querySelectorAll("rect[data-stage]");
+      let x = 0;
+      stages.forEach((s, idx) => {
+        const rect = rects[idx];
+        if (!rect) return;
+        const value = isNum(s.value) && s.value > 0 ? s.value : 0;
+        if (value <= 0 || total <= 0) {
+          rect.setAttribute("x", x.toFixed(2));
+          rect.setAttribute("width", "0");
+          if (rect.firstChild) rect.firstChild.textContent = c.name + " · " + s.label + ": waiting";
+          return;
+        }
+        const width = Math.min(Math.max(2, 1000 * value / scaleMax), Math.max(0, 1000 - x));
+        rect.setAttribute("x", x.toFixed(2));
+        rect.setAttribute("width", width.toFixed(2));
+        if (rect.firstChild) {
+          const pct = (100 * value / total).toFixed(1);
+          rect.firstChild.textContent = c.name + " · " + s.label + (s.warmup ? " (warmup)" : "") + ": " + value.toFixed(3) + " ms (" + pct + "%)";
+        }
+        x += width;
+      });
+
+      const labelNodes = block.children[2].children;
+      stages.forEach((s, idx) => {
+        const item = labelNodes[idx];
+        if (!item) return;
+        const isActive = Boolean(lane && lane.stages && lane.stages[s.key] === "active");
+        item.classList.toggle("wf-active", isActive);
+        const valText = isNum(s.value) ? fmtMs(s.value) + (s.warmup ? "*" : "") : "-";
+        if (item.children[1]) item.children[1].textContent = s.label + " " + valText;
+      });
+
+      if (opts.pulse && opts.changed === c.name) {
+        block.classList.remove("wf-tick");
+        void block.offsetWidth;
+        block.classList.add("wf-tick");
+      }
+    }
+    return;
+  }
   const blocks = results.map((c) => {
-    const stages = [
-      { label: "fork_ms", value: c.fork_ms, color: COLORS.fork },
-      { label: "apply_ms", value: c.apply_ms, color: COLORS.apply },
-      { label: "test_ms", value: c.test_ms, color: COLORS.test },
-      { label: "bench_ms", value: c.bench_stats ? c.bench_stats.median_ms : 0, color: COLORS.bench },
-      { label: "exec_overhead_ms", value: c.exec_overhead_ms, color: COLORS.overhead },
-    ];
+    const stages = waterfallStagesFor(c, null);
     const total = stages.reduce((sum, s) => sum + (isNum(s.value) && s.value > 0 ? s.value : 0), 0);
     const block = el("div", null, "wf-row");
+    block.dataset.cand = c.name;
     const head = el("div", null, "wf-head");
     head.append(el("span", c.name, "wf-name mono"), el("span", "Σ " + fmtMs(total), "wf-total mono"));
     const bar = svg("svg", { viewBox: "0 0 1000 24", preserveAspectRatio: "none", "class": "wf-svg", role: "img", "aria-label": c.name + " stage latency waterfall" });
-    bar.append(svg("rect", { x: 0, y: 3, width: 1000, height: 18, fill: "#182229" }));
+    bar.append(svg("rect", { x: 0, y: 3, width: 1000, height: 18, fill: "#1c1612" }));
     let x = 0;
     for (const s of stages) {
       const value = isNum(s.value) && s.value > 0 ? s.value : 0;
@@ -931,7 +1668,7 @@ function renderVarianceChart(v) {
   for (let i = 0; i <= ticks; i++) {
     const val = domain * i / ticks;
     const gx = x(val);
-    chartSvg.append(svg("line", { x1: gx, y1: top - 6, x2: gx, y2: axisY, stroke: "#24313a", "stroke-width": 1 }));
+    chartSvg.append(svg("line", { x1: gx, y1: top - 6, x2: gx, y2: axisY, stroke: "#2c2319", "stroke-width": 1 }));
     chartSvg.append(svg("text", { x: gx, y: axisY + 15, "text-anchor": "middle", "class": "axis-text" }, val >= 100 ? val.toFixed(0) : val.toFixed(1)));
   }
   chartSvg.append(svg("text", { x: right, y: H - 5, "text-anchor": "end", "class": "axis-text" }, "workload time (ms)"));
@@ -957,7 +1694,7 @@ function renderVarianceChart(v) {
       x: x(lo), y: cy - 14, width: Math.max(2, x(hi) - x(lo)), height: 28,
       fill: color, "fill-opacity": 0.22, stroke: color, "stroke-width": 1.5,
     }));
-    g.append(svg("line", { x1: x(med), y1: cy - 20, x2: x(med), y2: cy + 20, stroke: "#e7eef3", "stroke-width": 2.5 }));
+    g.append(svg("line", { x1: x(med), y1: cy - 20, x2: x(med), y2: cy + 20, stroke: "#f3ead8", "stroke-width": 2.5 }));
     const vals = Array.isArray(s.samples_ms) ? s.samples_ms : [];
     vals.forEach((val, i) => {
       if (!isNum(val)) return;
@@ -1149,9 +1886,529 @@ async function loadBench() {
   onBench(await loadJson("/api/bench/latest"));
 }
 
+/* ---- God Mode Live Pit-Wall HUD ---- */
+let hudHydrated = false;
+const race = {
+  active: false,
+  status: "idle", // idle | running | done | fail
+  label: "Live Pit Wall",
+  phase: "INITIALIZING",
+  cache: null, // null | "hit" | "miss"
+  startedAt: 0,
+  finalMs: null,
+  runsTarget: 5,
+  eventCount: 0,
+  ticker: "Waiting for Virtax cluster events…",
+  lanes: new Map(),
+  laneOrder: [],
+  timer: null,
+};
+function fmtClock(ms) {
+  const sec = Math.max(0, ms) / 1000;
+  const mins = Math.floor(sec / 60);
+  const rem = sec - mins * 60;
+  return String(mins).padStart(2, "0") + ":" + rem.toFixed(1).padStart(4, "0");
+}
+function raceEnsureLane(name) {
+  const key = String(name || "candidate");
+  if (!race.lanes.has(key)) {
+    race.lanes.set(key, {
+      name: key,
+      vmId: "",
+      status: "queued", // queued | active | pass | fail
+      rawStatus: "",
+      stages: { fork: "wait", apply: "wait", test: "wait", bench: "wait", done: "wait" },
+      forkMs: null, applyMs: null, testMs: null, execOverheadMs: null,
+      warmups: 0,
+      samples: [],
+      lastMs: null,
+      medianMs: null,
+      verdict: null,
+      error: "",
+    });
+    race.laneOrder.push(key);
+  }
+  return race.lanes.get(key);
+}
+function percentile(sorted, p) {
+  if (!sorted.length) return null;
+  if (sorted.length === 1) return sorted[0];
+  const pos = (sorted.length - 1) * p;
+  const lo = Math.floor(pos), hi = Math.ceil(pos);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+function liveBenchStats(samples, overrideMedian) {
+  const vals = (samples || []).filter(isNum);
+  const sorted = vals.slice().sort((a, b) => a - b);
+  if (!sorted.length) {
+    return isNum(overrideMedian) ? {
+      median_ms: overrideMedian, iqr_ms: null, cv_pct: null,
+      min_ms: null, max_ms: null, mean_ms: null, stdev_ms: null, p95_ms: null,
+      samples_ms: [],
+    } : null;
+  }
+  const n = sorted.length;
+  const mean = sorted.reduce((a, b) => a + b, 0) / n;
+  const med = isNum(overrideMedian) ? overrideMedian : median(sorted);
+  const q1 = percentile(sorted, 0.25);
+  const q3 = percentile(sorted, 0.75);
+  const iqr = n >= 2 ? (q3 - q1) : 0;
+  let stdev = 0;
+  if (n >= 2) {
+    const variance = sorted.reduce((acc, v) => acc + (v - mean) * (v - mean), 0) / (n - 1);
+    stdev = Math.sqrt(variance);
+  }
+  const cv = (n >= 2 && mean > 0) ? (100 * stdev / mean) : null;
+  return {
+    median_ms: med,
+    iqr_ms: iqr,
+    cv_pct: cv,
+    min_ms: sorted[0],
+    max_ms: sorted[n - 1],
+    mean_ms: mean,
+    stdev_ms: stdev,
+    p95_ms: percentile(sorted, 0.95),
+    samples_ms: vals,
+  };
+}
+function raceBaselineMedian() {
+  const base = race.lanes.get("baseline") || (race.laneOrder.length ? race.lanes.get(race.laneOrder[0]) : null);
+  if (!base) return null;
+  return isNum(base.medianMs) ? base.medianMs : median(base.samples);
+}
+function laneSpeedup(lane) {
+  const baseMed = raceBaselineMedian();
+  const candMed = isNum(lane.medianMs) ? lane.medianMs : median(lane.samples);
+  if (isNum(baseMed) && baseMed > 0 && isNum(candMed) && candMed > 0) return baseMed / candMed;
+  return null;
+}
+function laneToCandidate(lane) {
+  const st = liveBenchStats(lane.samples, lane.medianMs);
+  return {
+    name: lane.name,
+    status: lane.rawStatus || (lane.status === "pass" ? "pass" : lane.status === "fail" ? "failed" : "running"),
+    verdict: lane.verdict || (lane.status === "fail" ? "failed" : "pending"),
+    speedup_vs_baseline: laneSpeedup(lane),
+    fork_ms: lane.forkMs,
+    apply_ms: lane.applyMs,
+    test_ms: lane.testMs,
+    exec_overhead_ms: lane.execOverheadMs,
+    machine_id: lane.vmId || null,
+    bench_stats: st,
+    error: lane.error || null,
+    stdout_tail: "",
+    stderr_tail: "",
+  };
+}
+function laneStatusChip(lane) {
+  if (lane.status === "pass") return { text: String(lane.rawStatus || "pass").toUpperCase(), cls: "good" };
+  if (lane.status === "fail") return { text: String(lane.rawStatus || "failed").toUpperCase(), cls: "bad" };
+  if (lane.samples.length) return { text: "BENCH " + lane.samples.length + "/" + race.runsTarget, cls: "live" };
+  if (lane.warmups > 0) return { text: "WARMUP #" + lane.warmups, cls: "live" };
+  if (lane.stages.bench === "active") return { text: "BENCHING", cls: "live" };
+  if (lane.stages.test === "active") return { text: "TESTING", cls: "live" };
+  if (lane.stages.apply === "active") return { text: "APPLYING", cls: "live" };
+  if (lane.stages.fork === "active") return { text: "FORKING", cls: "live" };
+  return { text: "QUEUED", cls: "dim" };
+}
+function laneSubline(lane) {
+  if (lane.error) return lane.error;
+  if (lane.status === "fail" && lane.rawStatus && lane.rawStatus !== "pass") return String(lane.rawStatus).replaceAll("_", " ");
+  if (lane.status === "pass") {
+    const vm = lane.vmId ? "vm " + lane.vmId.slice(0, 12) + " · " : "";
+    return vm + lane.samples.length + " run" + (lane.samples.length === 1 ? "" : "s") + " complete";
+  }
+  if (lane.samples.length) {
+    return "run " + lane.samples.length + "/" + race.runsTarget + (isNum(lane.lastMs) ? " · last " + fmtMs(lane.lastMs) : "");
+  }
+  if (lane.warmups > 0) {
+    return "warmup #" + lane.warmups + (isNum(lane.lastMs) ? " · " + fmtMs(lane.lastMs) : "");
+  }
+  return lane.vmId ? "vm " + lane.vmId.slice(0, 12) : "";
+}
+function ensureLiveResultRow(tbody, lane) {
+  for (const tr of tbody.children) {
+    if (tr.dataset && tr.dataset.live === "1" && tr.dataset.cand === lane.name) return tr;
+  }
+  const tr = el("tr", null, "candidate-row");
+  tr.tabIndex = 0;
+  tr.setAttribute("role", "button");
+  tr.setAttribute("aria-label", "Inspect candidate " + lane.name);
+  tr.dataset.cand = lane.name;
+  tr.dataset.live = "1";
+  const nameTd = el("td");
+  const verdictTd = el("td");
+  const statusTd = el("td");
+  const medianTd = num("-");
+  const iqrTd = num("-");
+  const speedTd = num("-");
+  const csTd = el("td");
+  tr.append(nameTd, verdictTd, statusTd, medianTd, iqrTd, speedTd, csTd);
+  const open = () => {
+    const cur = race.lanes.get(lane.name);
+    if (cur) openInspector(laneToCandidate(cur));
+  };
+  tr.addEventListener("click", open);
+  tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  tbody.append(tr);
+  return tr;
+}
+function patchLiveResultRow(tr, lane, pulse) {
+  const st = liveBenchStats(lane.samples, lane.medianMs);
+  const spd = laneSpeedup(lane);
+  tr.classList.toggle("selected", Boolean(state.selected && state.selected.name === lane.name));
+  tr.classList.toggle("live-active", lane.status === "active");
+  tr.classList.toggle("live-pass", lane.status === "pass");
+  tr.classList.toggle("live-fail", lane.status === "fail");
+
+  const [nameTd, verdictTd, statusTd, medianTd, iqrTd, speedTd, csTd] = tr.children;
+  const sub = laneSubline(lane);
+  const nameNodes = [el("span", lane.name, "cand-name mono")];
+  if (sub) nameNodes.push(el("span", sub, "sub mono"));
+  nameTd.replaceChildren(...nameNodes);
+
+  const verdictKey = lane.verdict || (lane.status === "fail" ? "failed" : "pending");
+  verdictTd.replaceChildren(verdictBadge(verdictKey));
+
+  const chip = laneStatusChip(lane);
+  statusTd.replaceChildren(el("span", chip.text, "status-chip " + chip.cls));
+
+  medianTd.textContent = st && isNum(st.median_ms) ? fmt(st.median_ms, 2) : "-";
+  if (st && st.samples_ms.length >= 2) {
+    iqrTd.textContent = fmt(st.iqr_ms, 2) + " / " + fmt(st.cv_pct, 2, "%");
+  } else if (st && st.samples_ms.length === 1) {
+    iqrTd.textContent = "1 run";
+  } else {
+    iqrTd.textContent = "-";
+  }
+  speedTd.textContent = isNum(spd) ? spd.toFixed(2) + "x" : "-";
+
+  const csText = lane.status === "fail" ? "N/A" : "LIVE";
+  csTd.replaceChildren(el("span", csText, "checksum dim"));
+
+  if (pulse) {
+    tr.classList.remove("row-tick");
+    void tr.offsetWidth;
+    tr.classList.add("row-tick");
+  }
+}
+function syncLiveResultsTable(changedName, pulse) {
+  const tbody = $("results");
+  if (!tbody || !race.laneOrder.length) return;
+  const first = tbody.firstElementChild;
+  if (!first || first.dataset.live !== "1") tbody.replaceChildren();
+  let doneCount = 0;
+  let bestLane = null, bestSpd = null;
+  for (const name of race.laneOrder) {
+    const lane = race.lanes.get(name);
+    if (!lane) continue;
+    if (lane.status === "pass" || lane.status === "fail") doneCount += 1;
+    const spd = laneSpeedup(lane);
+    if (isNum(spd) && (bestSpd === null || spd > bestSpd)) {
+      bestSpd = spd;
+      bestLane = lane;
+    }
+    const tr = ensureLiveResultRow(tbody, lane);
+    patchLiveResultRow(tr, lane, Boolean(pulse && name === changedName));
+  }
+  put("arena-note", "LIVE · " + race.laneOrder.length + " candidates · " + doneCount + "/" + race.laneOrder.length + " finished");
+  if (bestLane && isNum(bestSpd)) {
+    put("k-best-speedup", fmt(bestSpd, 2, "x"));
+    put("k-best-sub", "LIVE · " + bestLane.name + " · " + String(bestLane.verdict || (bestLane.status === "pass" ? "PASS" : "RACING")).toUpperCase());
+  }
+  if (state.selected && changedName && state.selected.name === changedName) {
+    const cur = race.lanes.get(changedName);
+    if (cur) renderInspector(laneToCandidate(cur));
+  }
+}
+function raceLaneProgress(lane) {
+  if (lane.status === "pass" || lane.status === "fail") return 100;
+  let score = 0;
+  if (lane.stages.fork === "active") score = 8;
+  if (lane.stages.fork === "done") score = 20;
+  if (lane.stages.apply === "active") score = Math.max(score, 28);
+  if (lane.stages.apply === "done") score = Math.max(score, 36);
+  if (lane.stages.test === "active") score = Math.max(score, 44);
+  if (lane.stages.test === "done") score = Math.max(score, 52);
+  if (lane.stages.bench === "active" || lane.stages.bench === "done") {
+    const target = Math.max(1, race.runsTarget || 5);
+    const frac = Math.min(1, lane.samples.length / target);
+    score = Math.max(score, 55 + Math.round(frac * 40));
+  }
+  return Math.min(99, score);
+}
+function raceOverallProgress() {
+  if (race.status === "done") return 100;
+  if (!race.laneOrder.length) {
+    if (race.phase === "POINT CACHE HIT" || race.phase === "SNAPSHOT CAPTURED") return 18;
+    if (race.phase === "FORKING MICROVMS") return 24;
+    if (race.phase === "BOOTING GOLDEN VM" || race.phase === "SEEDING GOLDEN VM") return 12;
+    return race.active ? 5 : 0;
+  }
+  let sum = 0;
+  for (const name of race.laneOrder) sum += raceLaneProgress(race.lanes.get(name));
+  return Math.min(99, Math.round(10 + 0.9 * (sum / race.laneOrder.length)));
+}
+function raceTickClock() {
+  if (!race.active || !race.startedAt) return;
+  const elapsed = Date.now() - race.startedAt;
+  put("hud-clock", fmtClock(elapsed));
+  put("k-warm-total", (elapsed / 1000).toFixed(1) + " s");
+  put("k-warm-sub", "LIVE · " + race.phase + (race.laneOrder.length ? " · " + race.laneOrder.length + " candidates" : ""));
+}
+function raceStopClock() {
+  if (race.timer) { clearInterval(race.timer); race.timer = null; }
+}
+function raceStartClock() {
+  raceStopClock();
+  raceTickClock();
+  race.timer = setInterval(raceTickClock, 100);
+}
+function raceRender() {
+  const hud = $("live-hud");
+  if (!hud) return;
+  if (race.status === "idle") { hud.hidden = true; return; }
+  hud.hidden = false;
+  hud.className = race.status === "running" ? "hud-running" : (race.status === "done" ? "hud-done" : "hud-fail");
+  put("hud-title", race.label);
+  const phaseNode = $("hud-phase");
+  phaseNode.textContent = race.phase;
+  phaseNode.className = "pill " + (race.status === "done" ? "good" : (race.status === "fail" ? "bad" : "cyan"));
+  const cacheNode = $("hud-cache-pill");
+  if (race.cache === "hit") { cacheNode.textContent = "POINT CACHE HIT"; cacheNode.className = "pill good"; }
+  else if (race.cache === "miss") { cacheNode.textContent = "GOLDEN BOOT"; cacheNode.className = "pill warn"; }
+  else { cacheNode.textContent = "CACHE —"; cacheNode.className = "pill dim"; }
+  const pctVal = raceOverallProgress();
+  put("hud-progress-pct", pctVal + "%");
+  $("hud-progress-fill").style.width = pctVal + "%";
+  $("hud-progress-bar").setAttribute("aria-valuenow", String(pctVal));
+  if (race.status !== "running" && isNum(race.finalMs)) put("hud-clock", fmtClock(race.finalMs));
+  $("hud-close").hidden = race.status === "running";
+  put("hud-ticker-msg", race.ticker);
+  put("hud-ticker-count", race.eventCount + " live event" + (race.eventCount === 1 ? "" : "s"));
+
+  const wrap = $("hud-lanes");
+  if (!race.laneOrder.length) {
+    wrap.replaceChildren(el("p", "Preparing golden microVM snapshot and staging candidate lanes…", "empty"));
+    return;
+  }
+  const nodes = race.laneOrder.map((name) => {
+    const lane = race.lanes.get(name);
+    const rowEl = el("div", null, "hud-lane" + (lane.status === "pass" ? " lane-pass" : lane.status === "fail" ? " lane-fail" : lane.status === "active" ? " lane-active" : ""));
+    const idBox = el("div", null, "lane-id");
+    idBox.append(el("span", lane.name, "lane-name"));
+    const vmText = lane.vmId ? "vm " + lane.vmId.slice(0, 12) : (lane.status === "queued" ? "queued on grid" : "starting microVM…");
+    idBox.append(el("span", vmText, "lane-vm"));
+
+    const stagesBox = el("div", null, "lane-stages");
+    const defs = [
+      ["FORK", lane.stages.fork, lane.forkMs],
+      ["APPLY", lane.stages.apply, lane.applyMs],
+      ["TEST", lane.stages.test, lane.testMs],
+      ["BENCH", lane.stages.bench, null],
+      ["DONE", lane.stages.done, null],
+    ];
+    for (const [label, st, ms] of defs) {
+      const cls = st === "done" ? "st-done" : st === "active" ? "st-active" : st === "fail" ? "st-fail" : "";
+      const txt = isNum(ms) ? label + " " + Math.round(ms) + "ms" : label;
+      stagesBox.append(el("span", txt, "stage-pill " + cls));
+    }
+
+    const metBox = el("div", null, "lane-metrics");
+    let readout = "waiting…";
+    if (lane.verdict) {
+      readout = String(lane.verdict).toUpperCase() + (isNum(lane.medianMs) ? " · " + fmtMs(lane.medianMs) : "");
+    } else if (lane.status === "fail") {
+      readout = "FAILED" + (lane.error ? " · " + lane.error.slice(0, 26) : "");
+    } else if (lane.samples.length) {
+      const med = isNum(lane.medianMs) ? lane.medianMs : median(lane.samples);
+      readout = lane.samples.length + "/" + race.runsTarget + " runs · med " + fmtMs(med);
+    } else if (lane.warmups > 0) {
+      readout = "warmup #" + lane.warmups + (isNum(lane.lastMs) ? " · " + fmtMs(lane.lastMs) : "");
+    } else if (lane.stages.test === "active") {
+      readout = "running unit tests…";
+    } else if (lane.stages.apply === "active") {
+      readout = "applying patch…";
+    } else if (lane.stages.fork === "active") {
+      readout = "cloning CoW VM…";
+    }
+    metBox.append(el("span", readout, "lane-readout"));
+    const bar = el("div", null, "lane-bar");
+    const fillBar = el("i");
+    fillBar.style.width = raceLaneProgress(lane) + "%";
+    bar.append(fillBar);
+    metBox.append(bar);
+
+    rowEl.append(idBox, stagesBox, metBox);
+    return rowEl;
+  });
+  wrap.replaceChildren(...nodes);
+}
+function raceReset(label, runsTarget) {
+  race.active = true;
+  race.status = "running";
+  race.label = label || "Live Pit Wall";
+  race.phase = "INITIALIZING";
+  race.cache = null;
+  race.startedAt = Date.now();
+  race.finalMs = null;
+  race.runsTarget = isNum(runsTarget) && runsTarget > 0 ? runsTarget : 5;
+  race.eventCount = 0;
+  race.ticker = "Dispatching run to Virtax cluster…";
+  race.lanes.clear();
+  race.laneOrder = [];
+  raceStartClock();
+  raceRender();
+}
+function raceHandleEvent(e, kind) {
+  const isRunStart = kind === "demo_started" || kind === "gate_started";
+  const isRunOver = kind === "demo_finished" || kind === "demo_failed" || kind === "gate_finished" || kind === "gate_failed";
+  if (!hudHydrated && !race.active) return;
+
+  if (isRunStart) {
+    const label = kind === "gate_started" ? "Live Gate Run" : "Live Demo Race";
+    if (!race.active || race.eventCount > 0) raceReset(label, Number(e.runs || 5));
+    else { race.label = label; if (isNum(Number(e.runs)) && Number(e.runs) > 0) race.runsTarget = Number(e.runs); }
+  }
+  if (!race.active && !isRunStart) return;
+
+  race.eventCount += 1;
+  const cand = e.candidate ? String(e.candidate) : "";
+  const msPart = isNum(e.ms) ? " (" + fmtMs(e.ms) + ")" : "";
+  race.ticker = clockMs(e.timestamp || Date.now() / 1000) + " · " + kind + (cand ? " [" + cand + "]" : "") + msPart + (e.message ? " — " + e.message : "");
+
+  let syncTable = false, pulseRow = false, pulseWf = false;
+  if (kind === "arena_started") {
+    race.phase = "PREPARING GOLDEN VM";
+    if (Array.isArray(e.candidates)) {
+      e.candidates.forEach((n) => raceEnsureLane(n));
+      syncTable = true;
+    }
+  } else if (kind === "point_cache_hit") {
+    race.cache = "hit";
+    race.phase = "POINT CACHE HIT";
+  } else if (kind === "golden_booting") {
+    race.cache = "miss";
+    race.phase = "BOOTING GOLDEN VM";
+  } else if (kind === "golden_booted" || kind === "seed_written") {
+    race.phase = "SEEDING GOLDEN VM";
+  } else if (kind === "point_captured") {
+    race.phase = "SNAPSHOT CAPTURED";
+  } else if (kind === "fork_disks_premaked") {
+    race.phase = "FORKING MICROVMS";
+  } else if (kind === "candidate_started" && cand) {
+    race.phase = "RACING MICROVMS";
+    const lane = raceEnsureLane(cand);
+    lane.status = "active";
+    lane.stages.fork = "active";
+    syncTable = true;
+  } else if (kind === "candidate_forked" && cand) {
+    race.phase = "RACING MICROVMS";
+    const lane = raceEnsureLane(cand);
+    lane.status = "active";
+    if (e.machine_id) lane.vmId = String(e.machine_id);
+    lane.forkMs = isNum(e.ms) ? e.ms : lane.forkMs;
+    lane.stages.fork = "done";
+    lane.stages.apply = "active";
+    syncTable = true;
+    pulseWf = true;
+  } else if (kind === "candidate_applied" && cand) {
+    const lane = raceEnsureLane(cand);
+    lane.status = "active";
+    lane.applyMs = isNum(e.ms) ? e.ms : lane.applyMs;
+    lane.stages.fork = "done";
+    lane.stages.apply = e.ok === false ? "fail" : "done";
+    if (e.ok !== false) lane.stages.test = "active";
+    else { lane.status = "fail"; lane.stages.done = "fail"; }
+    syncTable = true;
+    pulseWf = true;
+  } else if (kind === "candidate_tested" && cand) {
+    const lane = raceEnsureLane(cand);
+    lane.testMs = isNum(e.ms) ? e.ms : lane.testMs;
+    lane.stages.fork = "done";
+    lane.stages.apply = "done";
+    lane.stages.test = e.ok === false ? "fail" : "done";
+    if (e.ok !== false) lane.stages.bench = "active";
+    else { lane.status = "fail"; lane.stages.done = "fail"; }
+    syncTable = true;
+    pulseWf = true;
+  } else if (kind === "bench_sample" && cand) {
+    race.phase = "BENCHMARKING";
+    const lane = raceEnsureLane(cand);
+    lane.status = "active";
+    lane.stages.fork = "done";
+    lane.stages.apply = "done";
+    if (lane.stages.test !== "fail") lane.stages.test = "done";
+    lane.stages.bench = "active";
+    if (isNum(e.ms)) lane.lastMs = e.ms;
+    if (e.warmup) {
+      lane.warmups += 1;
+    } else if (isNum(e.ms)) {
+      lane.samples.push(e.ms);
+      if (isNum(e.run) && e.run > race.runsTarget) race.runsTarget = e.run;
+    }
+    syncTable = true;
+    pulseRow = true;
+    pulseWf = true;
+  } else if (kind === "candidate_finished" && cand) {
+    const lane = raceEnsureLane(cand);
+    const ok = e.status === "pass";
+    lane.status = ok ? "pass" : "fail";
+    if (e.status) lane.rawStatus = String(e.status);
+    if (e.machine_id) lane.vmId = String(e.machine_id);
+    if (isNum(e.median_ms)) lane.medianMs = e.median_ms;
+    if (isNum(e.exec_overhead_ms)) lane.execOverheadMs = e.exec_overhead_ms;
+    if (e.error) lane.error = String(e.error);
+    if (ok) {
+      lane.stages.fork = "done"; lane.stages.apply = "done";
+      lane.stages.test = "done"; lane.stages.bench = "done"; lane.stages.done = "done";
+    } else {
+      lane.stages.done = "fail";
+    }
+    syncTable = true;
+    pulseRow = true;
+    pulseWf = true;
+  } else if (kind === "verdicts_assigned" && e.verdicts && typeof e.verdicts === "object") {
+    race.phase = "VERDICTS ASSIGNED";
+    for (const [name, verdict] of Object.entries(e.verdicts)) {
+      const lane = raceEnsureLane(name);
+      lane.verdict = verdict;
+    }
+    syncTable = true;
+  } else if (kind === "arena_finished") {
+    if (isNum(e.total_wall_ms)) race.finalMs = e.total_wall_ms;
+    race.phase = "FINALIZING REPORT";
+  } else if (kind === "arena_failed" || kind === "demo_failed" || kind === "gate_failed") {
+    race.active = false;
+    race.status = "fail";
+    race.phase = "RUN FAILED";
+    race.finalMs = Date.now() - race.startedAt;
+    raceStopClock();
+  } else if (isRunOver) {
+    race.active = false;
+    race.status = "done";
+    race.phase = "RACE COMPLETE";
+    if (!isNum(race.finalMs)) race.finalMs = Date.now() - race.startedAt;
+    raceStopClock();
+  }
+  raceRender();
+  if (syncTable) {
+    syncLiveResultsTable(cand, pulseRow);
+    const liveCandidates = race.laneOrder.map((n) => laneToCandidate(race.lanes.get(n)));
+    renderWaterfall(liveCandidates, { live: true, changed: cand, pulse: pulseWf });
+  }
+}
+$("hud-close").addEventListener("click", () => {
+  raceStopClock();
+  race.active = false;
+  race.status = "idle";
+  raceRender();
+});
+
 /* ---- events ---- */
 const seen = new Set();
-const RUN_OVER = new Set(["demo_finished", "demo_failed"]);
+const RUN_START = new Set(["demo_started", "gate_started"]);
+const RUN_OVER = new Set(["demo_finished", "demo_failed", "gate_finished", "gate_failed"]);
 let demoEventCount = 0, eventCount = 0;
 function eventCategory(kind) {
   const k = String(kind || "").toLowerCase();
@@ -1169,13 +2426,22 @@ function onEvent(e) {
   seen.add(key);
   if (seen.size > 2000) seen.delete(seen.values().next().value);
   const kind = e.event || e.type || "event";
-  if (kind === "demo_started") { demoEventCount++; setRunning(true); }
-  if (RUN_OVER.has(kind)) { demoEventCount++; setRunning(false); loadCanary(); loadGate(); loadBench(); }
+  if (RUN_START.has(kind)) { demoEventCount++; setRunning(true); }
+  if (RUN_OVER.has(kind)) {
+    demoEventCount++;
+    setRunning(false);
+    loadCanary();
+    loadGate();
+    loadBench();
+    if (kind === "gate_finished") setLaunchStatus(e.message || "Gate run finished.", "ok");
+    if (kind === "gate_failed") setLaunchStatus(e.message || "Gate run failed.", "err");
+  }
   if (kind === "cluster_unreachable" || kind === "cluster_reachable") {
     clusterDown = kind === "cluster_unreachable";
     renderConnection();
   }
   if (kind === "point_cache_hit") updatePointCache(true, false);
+  raceHandleEvent(e, kind);
 
   const skip = new Set(["type", "event", "timestamp", "seq", "arena_id", "message"]);
   const rest = Object.entries(e).filter(([k, v]) => !skip.has(k) && v !== null && v !== "")
@@ -1310,15 +2576,27 @@ $("inspector-close").addEventListener("click", closeInspector);
 $("inspector-backdrop").addEventListener("click", closeInspector);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInspector(); });
 
-/* ---- demo trigger ---- */
+/* ---- demo & gate triggers ---- */
 function setRunning(on) {
   const btn = $("run");
   btn.disabled = on;
-  put("run", on ? "Arena Running…" : "▶ Run Demo Race");
+  put("run", on ? "Arena Running…" : "Run Demo Race");
+  const gateBtn = $("gate-submit");
+  if (gateBtn) {
+    gateBtn.disabled = on;
+    put("gate-submit", on ? "Arena Running…" : "Launch Gate Run");
+  }
+}
+function setLaunchStatus(msg, tone) {
+  const node = $("gate-launch-status");
+  if (!node) return;
+  node.textContent = msg || "";
+  node.className = "launch-status" + (tone ? " " + tone : "");
 }
 $("run").addEventListener("click", async () => {
   notice("");
   setRunning(true);
+  raceReset("Live Demo Race", 5);
   try {
     const res = await fetch("/api/demo", { method: "POST" });
     if (res.ok || res.status === 409) return;  // on 409 a run is active, so stay disabled
@@ -1327,18 +2605,464 @@ $("run").addEventListener("click", async () => {
   } catch (err) {
     notice("Could not start the demo race: the dashboard server did not answer.");
   }
+  raceStopClock();
+  race.active = false;
+  race.status = "idle";
+  raceRender();
   setRunning(false);
 });
+
+let gateMode = "patch_dir";
+let inlinePatchSeq = 0;
+function addInlinePatchRow(defaultName, defaultDiff) {
+  inlinePatchSeq += 1;
+  const idx = inlinePatchSeq;
+  const card = el("div", null, "patch-card");
+  const head = el("div", null, "patch-card-head");
+  const title = el("span", "Candidate Patch #" + idx, "chip-label");
+  const removeBtn = el("button", "Remove", "btn-ghost");
+  removeBtn.type = "button";
+  removeBtn.addEventListener("click", () => {
+    card.remove();
+    if (!$("inline-patch-list").children.length) addInlinePatchRow("opt-1", "");
+  });
+  head.append(title, removeBtn);
+
+  const nameField = el("div", null, "field");
+  const nameId = "inline-patch-name-" + idx;
+  const nameLabel = el("label", "Candidate name");
+  nameLabel.htmlFor = nameId;
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.id = nameId;
+  nameInput.className = "inline-patch-name";
+  nameInput.placeholder = "candidate-1";
+  nameInput.value = defaultName || "";
+  nameField.append(nameLabel, nameInput);
+
+  const diffField = el("div", null, "field");
+  const diffId = "inline-patch-diff-" + idx;
+  const diffLabel = el("label", "Unified diff (git diff output)");
+  diffLabel.htmlFor = diffId;
+  const diffArea = document.createElement("textarea");
+  diffArea.id = diffId;
+  diffArea.className = "inline-patch-diff";
+  diffArea.placeholder = "diff --git a/app.py b/app.py\n--- a/app.py\n+++ b/app.py\n@@ -1,3 +1,3 @@";
+  diffArea.value = defaultDiff || "";
+  diffField.append(diffLabel, diffArea);
+
+  card.append(head, nameField, diffField);
+  $("inline-patch-list").append(card);
+}
+function setGateMode(mode) {
+  gateMode = mode;
+  document.querySelectorAll(".mode-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.mode === mode);
+  });
+  $("gate-paths-group").hidden = mode === "demo";
+  $("f-repo").hidden = mode === "demo";
+  $("f-patch-dir").hidden = mode !== "patch_dir";
+  $("f-spec").hidden = mode !== "spec";
+  $("gate-inline-group").hidden = mode !== "inline";
+  $("gate-presets-group").hidden = mode === "demo";
+  $("gate-cmds-group").hidden = mode === "demo";
+  if (mode === "inline" && !$("inline-patch-list").children.length) {
+    addInlinePatchRow("opt-1", "");
+  }
+  setLaunchStatus("", "");
+}
+
+/* ---- Command presets, quick-fill chips & server filesystem browser ---- */
+const CMD_PRESETS = {
+  python: { label: "Python", bench_cmd: "python3 bench.py", test_cmd: "pytest -q", setup_cmd: "pip install -e .", image: "python:3.12-slim" },
+  rust: { label: "Rust (Cargo)", bench_cmd: "cargo bench", test_cmd: "cargo test --quiet", setup_cmd: "cargo fetch", image: "rust:1.83-slim" },
+  cpp: { label: "C/C++ (Make)", bench_cmd: "./bench", test_cmd: "make test", setup_cmd: "make -j$(nproc)", image: "gcc:14" },
+  node: { label: "Node.js", bench_cmd: "npm run bench", test_cmd: "npm test", setup_cmd: "npm ci", image: "node:22-slim" },
+  go: { label: "Go", bench_cmd: "go test -bench=. -benchmem ./...", test_cmd: "go test ./...", setup_cmd: "go mod download", image: "golang:1.23" },
+};
+let detectedProfile = null;
+
+function applyCommandPreset(preset, onlyEmpty, activeKey) {
+  if (!preset) return;
+  const setVal = (id, val) => {
+    if (val === undefined || val === null) return;
+    const input = $(id);
+    if (!input) return;
+    if (onlyEmpty && input.value.trim()) return;
+    input.value = val;
+  };
+  setVal("gate-bench-cmd", preset.bench_cmd);
+  setVal("gate-test-cmd", preset.test_cmd);
+  setVal("gate-setup-cmd", preset.setup_cmd);
+  setVal("gate-image", preset.image);
+  if (preset.patch_dir && !$("gate-patch-dir").value.trim()) $("gate-patch-dir").value = preset.patch_dir;
+  if (preset.spec && !$("gate-spec").value.trim()) $("gate-spec").value = preset.spec;
+  document.querySelectorAll("#gate-presets-group .preset-btn").forEach((btn) => {
+    btn.classList.toggle("active", Boolean(activeKey) && btn.dataset.preset === activeKey);
+  });
+}
+
+document.querySelectorAll("#gate-presets-group .preset-btn[data-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.preset;
+    applyCommandPreset(CMD_PRESETS[key], false, key);
+    setLaunchStatus("Applied " + CMD_PRESETS[key].label + " command defaults.", "ok");
+  });
+});
+
+$("detected-preset-btn").addEventListener("click", () => {
+  if (!detectedProfile) return;
+  applyCommandPreset(detectedProfile, false, null);
+  setLaunchStatus("Applied detected " + (detectedProfile.label || "project") + " commands.", "ok");
+});
+
+document.querySelectorAll(".cmd-chip[data-fill-target]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const target = $(chip.dataset.fillTarget);
+    if (!target) return;
+    target.value = chip.dataset.fillValue || "";
+    target.focus();
+  });
+});
+
+const fsState = {
+  targetId: null,
+  mode: "dir",
+  currentPath: "",
+  parentPath: null,
+  entries: [],
+  detected: null,
+};
+
+function closeFsModal() {
+  $("fs-modal-backdrop").hidden = true;
+  if (fsState.targetId && $(fsState.targetId)) $(fsState.targetId).focus();
+}
+
+function selectFsPath(selectedPath, detected) {
+  const target = fsState.targetId ? $(fsState.targetId) : null;
+  if (target) target.value = selectedPath;
+  if (fsState.targetId === "gate-repo" && detected) {
+    detectedProfile = detected;
+    const detBtn = $("detected-preset-btn");
+    detBtn.textContent = "Detected: " + (detected.label || "Project");
+    detBtn.hidden = false;
+    applyCommandPreset(detected, true, null);
+    setLaunchStatus("Selected repo (" + (detected.label || "project") + " detected — empty command fields prefilled).", "ok");
+  }
+  closeFsModal();
+}
+
+function renderFsList() {
+  const list = $("fs-list");
+  const q = $("fs-filter").value.trim().toLowerCase();
+  const visible = fsState.entries.filter((e) => !q || e.name.toLowerCase().includes(q));
+  if (!visible.length) {
+    list.replaceChildren(el("div", q ? "No entries match filter." : "Empty directory.", "fs-hint"));
+    return;
+  }
+  const nodes = visible.map((entry) => {
+    const rowDiv = el("div", null, "fs-row");
+    const mainBtn = el("button", null, "fs-row-main");
+    mainBtn.type = "button";
+    const icon = el("span", entry.is_dir ? "▸" : "·", "fs-icon" + (entry.is_dir ? "" : " file"));
+    const name = el("span", entry.name + (entry.is_dir ? "/" : ""), "fs-name");
+    mainBtn.append(icon, name);
+    mainBtn.addEventListener("click", () => {
+      if (entry.is_dir) loadFsDir(entry.path);
+      else selectFsPath(entry.path, fsState.detected);
+    });
+
+    const badges = el("span", null, "fs-badges");
+    if (entry.is_dir) {
+      if (entry.is_git) badges.append(el("span", "git", "fs-badge git"));
+      if (entry.patch_count > 0) badges.append(el("span", entry.patch_count + " patch" + (entry.patch_count === 1 ? "" : "es"), "fs-badge patch"));
+      if (entry.has_toml) badges.append(el("span", "toml", "fs-badge"));
+    } else if (isNum(entry.size)) {
+      badges.append(el("span", bytes(entry.size), "fs-badge"));
+    }
+
+    rowDiv.append(mainBtn, badges);
+    if (entry.is_dir && fsState.mode === "dir") {
+      const useBtn = el("button", "Use", "fs-use-btn");
+      useBtn.type = "button";
+      useBtn.addEventListener("click", async () => {
+        if (fsState.targetId === "gate-repo") {
+          try {
+            const r = await fetch("/api/fs/browse?path=" + encodeURIComponent(entry.path) + "&mode=dir");
+            const data = r.ok ? await r.json() : null;
+            selectFsPath(entry.path, data ? data.detected : null);
+            return;
+          } catch (_) { /* fall through */ }
+        }
+        selectFsPath(entry.path, null);
+      });
+      rowDiv.append(useBtn);
+    } else if (!entry.is_dir) {
+      const useBtn = el("button", "Select", "fs-use-btn");
+      useBtn.type = "button";
+      useBtn.addEventListener("click", () => selectFsPath(entry.path, fsState.detected));
+      rowDiv.append(useBtn);
+    }
+    return rowDiv;
+  });
+  list.replaceChildren(...nodes);
+}
+
+async function loadFsDir(path) {
+  const list = $("fs-list");
+  list.replaceChildren(el("div", "Loading…", "fs-hint"));
+  const params = new URLSearchParams({ mode: fsState.mode });
+  if (path) params.set("path", path);
+  if ($("fs-hidden-toggle").checked) params.set("show_hidden", "true");
+  try {
+    const res = await fetch("/api/fs/browse?" + params.toString());
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (path) {
+        await loadFsDir("");
+        return;
+      }
+      list.replaceChildren(el("div", data.detail || "Could not read directory.", "fs-hint"));
+      return;
+    }
+    fsState.currentPath = data.path || "";
+    fsState.parentPath = data.parent || null;
+    fsState.entries = Array.isArray(data.entries) ? data.entries : [];
+    fsState.detected = data.detected || null;
+    $("fs-current-path").textContent = fsState.currentPath;
+    $("fs-current-path").title = fsState.currentPath;
+    $("fs-up-btn").disabled = !fsState.parentPath;
+    $("fs-use-current-btn").hidden = fsState.mode !== "dir";
+    const rootsBox = $("fs-roots");
+    rootsBox.replaceChildren(...(data.roots || []).map((rt) => {
+      const b = el("button", rt.label, "fs-root-btn");
+      b.type = "button";
+      b.addEventListener("click", () => loadFsDir(rt.path));
+      return b;
+    }));
+    let hint = fsState.mode === "toml"
+      ? "Open a folder or click a .toml file to select it."
+      : "Click a folder to open it, or click Use to pick it.";
+    if (fsState.detected && fsState.detected.label) {
+      hint = "Detected " + fsState.detected.label + " project here. " + hint;
+    }
+    if (data.truncated) hint += " (Showing first 250 entries.)";
+    $("fs-hint").textContent = hint;
+    renderFsList();
+  } catch (err) {
+    list.replaceChildren(el("div", "Failed to reach /api/fs/browse.", "fs-hint"));
+  }
+}
+
+function openFsModal(targetId, mode) {
+  fsState.targetId = targetId;
+  fsState.mode = mode || "dir";
+  $("fs-filter").value = "";
+  const titles = {
+    "gate-repo": "Select Repository Folder",
+    "gate-patch-dir": "Select Patch Directory",
+    "gate-spec": "Select TOML Spec File",
+  };
+  $("fs-modal-title").textContent = titles[targetId] || "Browse Server";
+  $("fs-modal-backdrop").hidden = false;
+  const currentVal = $(targetId) ? $(targetId).value.trim() : "";
+  const fallbackVal = !currentVal && targetId !== "gate-repo" ? $("gate-repo").value.trim() : "";
+  loadFsDir(currentVal || fallbackVal || "");
+  $("fs-filter").focus();
+}
+
+document.querySelectorAll(".btn-browse[data-browse-target]").forEach((btn) => {
+  btn.addEventListener("click", () => openFsModal(btn.dataset.browseTarget, btn.dataset.browseMode));
+});
+$("fs-modal-close").addEventListener("click", closeFsModal);
+$("fs-cancel-btn").addEventListener("click", closeFsModal);
+$("fs-modal-backdrop").addEventListener("click", (e) => {
+  if (e.target === $("fs-modal-backdrop")) closeFsModal();
+});
+$("fs-up-btn").addEventListener("click", () => {
+  if (fsState.parentPath) loadFsDir(fsState.parentPath);
+});
+$("fs-use-current-btn").addEventListener("click", () => {
+  if (fsState.currentPath) selectFsPath(fsState.currentPath, fsState.detected);
+});
+$("fs-filter").addEventListener("input", renderFsList);
+$("fs-hidden-toggle").addEventListener("change", () => loadFsDir(fsState.currentPath));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("fs-modal-backdrop").hidden) closeFsModal();
+});
+document.querySelectorAll(".mode-btn").forEach((b) => {
+  b.addEventListener("click", () => setGateMode(b.dataset.mode));
+});
+$("add-inline-patch").addEventListener("click", () => {
+  addInlinePatchRow("opt-" + (inlinePatchSeq + 1), "");
+});
+$("gate-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  notice("");
+  setLaunchStatus("", "");
+  const payload = {
+    runs: Number($("gate-runs").value || 5),
+    warmups: Number($("gate-warmups").value || 1),
+    canary_samples: Number($("gate-canary").value || 0),
+    interleave: $("gate-interleave").checked,
+    no_point_cache: $("gate-no-cache").checked,
+  };
+  const img = $("gate-image").value.trim();
+  if (img) payload.image = img;
+
+  if (gateMode === "demo") {
+    payload.demo = true;
+  } else {
+    const repo = $("gate-repo").value.trim();
+    const benchCmd = $("gate-bench-cmd").value.trim();
+    const testCmd = $("gate-test-cmd").value.trim();
+    const setupCmd = $("gate-setup-cmd").value.trim();
+    if (repo) payload.repo = repo;
+    if (benchCmd) payload.bench_cmd = benchCmd;
+    if (testCmd) payload.test_cmd = testCmd;
+    if (setupCmd) payload.setup_cmd = setupCmd;
+
+    if (gateMode === "patch_dir") {
+      const pdir = $("gate-patch-dir").value.trim();
+      if (!repo || !pdir || !benchCmd) {
+        setLaunchStatus("Repository path, patch directory, and benchmark command are required.", "err");
+        return;
+      }
+      payload.patch_dir = pdir;
+    } else if (gateMode === "spec") {
+      const specPath = $("gate-spec").value.trim();
+      if (!specPath) {
+        setLaunchStatus("TOML spec file path is required.", "err");
+        return;
+      }
+      payload.spec = specPath;
+    } else if (gateMode === "inline") {
+      if (!repo || !benchCmd) {
+        setLaunchStatus("Repository path and benchmark command are required.", "err");
+        return;
+      }
+      const patches = [];
+      document.querySelectorAll("#inline-patch-list .patch-card").forEach((card) => {
+        const name = card.querySelector(".inline-patch-name").value.trim();
+        const diff = card.querySelector(".inline-patch-diff").value;
+        if (name || diff.trim()) patches.push({ name: name, patch_diff: diff });
+      });
+      if (!patches.length) {
+        setLaunchStatus("Add at least one candidate patch with a name and unified diff.", "err");
+        return;
+      }
+      payload.patches = patches;
+    }
+  }
+
+  setRunning(true);
+  raceReset("Live Gate Run", payload.runs || 5);
+  setLaunchStatus("Starting gate run…", "");
+  try {
+    const res = await fetch("/api/gate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok) {
+      setLaunchStatus(
+        "Gate run started (" + (body.mode || gateMode) + ", " + (body.candidates || 0) + " candidates). Watching live events…",
+        "ok"
+      );
+      return;
+    }
+    if (res.status === 409) {
+      setLaunchStatus("An arena run is already active.", "err");
+      return;
+    }
+    setLaunchStatus("Could not start gate run: " + (body.detail || "HTTP " + res.status), "err");
+  } catch (err) {
+    setLaunchStatus("Could not start gate run: the dashboard server did not answer.", "err");
+  }
+  raceStopClock();
+  race.active = false;
+  race.status = "idle";
+  raceRender();
+  setRunning(false);
+});
+
+/* ---- tabs & plain-English summary ---- */
+const TAB_HINTS = {
+  overview: "Patch leaderboard & stage timings",
+  benchmarks: "Gate verdicts, bare-metal vs. microVM variance & hypervisor probes",
+  launch: "Launch a real repository or patch gate run from the browser",
+  cluster: "Runtime environment, live cluster telemetry & event log",
+  all: "All engineering panels",
+};
+function setTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const active = btn.dataset.tab === tab;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  document.querySelectorAll("[data-tabs]").forEach((panel) => {
+    const allowed = (panel.dataset.tabs || "").split(/\s+/);
+    panel.classList.toggle("tab-hidden", !allowed.includes(tab));
+  });
+  const leftVis = Array.from($("col-left").children).some((c) => !c.classList.contains("tab-hidden"));
+  const rightVis = Array.from($("col-right").children).some((c) => !c.classList.contains("tab-hidden"));
+  $("col-left").classList.toggle("tab-hidden", !leftVis);
+  $("col-right").classList.toggle("tab-hidden", !rightVis);
+  $("main-grid").style.gridTemplateColumns = (leftVis && rightVis) ? "" : "minmax(0, 1fr)";
+  put("tab-hint", TAB_HINTS[tab] || "");
+  if (tab === "cluster" || tab === "all") renderChart();
+}
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => setTab(btn.dataset.tab));
+});
+
+function updateSummaryBanner() {
+  const parts = [];
+  const rep = state.report;
+  if (rep && Array.isArray(rep.results) && rep.results.length) {
+    const passed = rep.results.filter((r) => r.status === "pass" && isNum(r.speedup_vs_baseline));
+    const best = passed.reduce((a, b) => (!a || b.speedup_vs_baseline > a.speedup_vs_baseline ? b : a), null);
+    if (best && best.speedup_vs_baseline > 1.0) {
+      parts.push("Top passing patch (" + best.name + ") ran " + best.speedup_vs_baseline.toFixed(2) + "x faster than baseline");
+    } else {
+      parts.push(rep.results.length + " candidate patches evaluated in isolated microVM clones");
+    }
+  }
+  const v = state.variance;
+  if (v && v.bare_metal && v.microvm && isNum(v.microvm.cv_pct) && isNum(v.bare_metal.cv_pct)) {
+    parts.push("microVM timing noise matched bare metal (" + v.microvm.cv_pct.toFixed(2) + "% vs " + v.bare_metal.cv_pct.toFixed(2) + "% CV)");
+  }
+  if (v && isNum(v.fork_speedup) && v.fork_speedup > 0) {
+    parts.push("CoW forks booted " + v.fork_speedup.toFixed(2) + "x faster than cold starts");
+  }
+  if (parts.length) {
+    put("summary-text", parts.join(" · ") + ". Click any candidate row to inspect raw timings.");
+  }
+}
 
 /* ---- connection ---- */
 function renderConnection() {
   const age = lastSeen ? Math.round((Date.now() - lastSeen) / 1000) : null;
+  const offlineMode = clusterDown && !(state.health && state.health.cluster_host);
   let level = "good", text = "Reachable";
-  if (clusterDown) { level = "critical"; text = "Unreachable"; }
+  if (offlineMode) { level = "warning"; text = "Offline (saved)"; }
+  else if (clusterDown) { level = "critical"; text = "Unreachable"; }
   else if (age === null) { level = "warning"; text = "Waiting"; }
   else if (age > 30) { level = "warning"; text = age + " s old"; }
   $("conn-dot").className = "dot " + level;
   if ($("conn").textContent !== text) put("conn", text);
+  const modePill = $("mode-pill");
+  if (modePill) {
+    if (level === "good") {
+      modePill.className = "pill good";
+      put("mode-pill", "Live Cluster");
+    } else {
+      modePill.className = "pill cyan";
+      put("mode-pill", "Saved Results");
+    }
+  }
   const sseDot = $("sse-dot");
   if (streamUp) {
     sseDot.className = "dot good";
@@ -1360,7 +3084,10 @@ async function syncHealth() {
     if (health.version) put("version", health.version);
     if (health.cluster_build) put("build", health.cluster_build);
     if (health.cluster_host) put("api", health.cluster_host);
-    if (demoEventCount === before) setRunning(Boolean(health.demo_running));
+    if (demoEventCount === before) {
+      setRunning(Boolean(health.demo_running));
+      if (health.demo_running && !race.active) raceReset("Live Arena Run", 5);
+    }
   } catch (err) { /* the stream below reports the connection state */ }
 }
 
@@ -1383,11 +3110,14 @@ async function start() {
   loadCanary();
   loadGate();
   loadBench();
+  updateSummaryBanner();
   renderChart();
   renderConnection();
   const source = new EventSource("/api/stream");
   source.onopen = () => {
     streamUp = true;
+    hudHydrated = false;
+    setTimeout(() => { hudHydrated = true; }, 400);
     seen.clear();
     eventCount = 0;
     $("log").replaceChildren();
@@ -1395,6 +3125,7 @@ async function start() {
     loadCanary();
     loadGate();
     loadBench();
+    updateSummaryBanner();
     renderConnection();
   };
   source.onerror = () => { streamUp = false; renderConnection(); };
@@ -1403,9 +3134,10 @@ async function start() {
   });
   on("snapshot", onSnapshot);
   on("event", onEvent);
-  on("report", onReport);
-  on("variance", onVariance);
+  on("report", (r) => { onReport(r, hudHydrated); updateSummaryBanner(); });
+  on("variance", (v) => { onVariance(v); updateSummaryBanner(); });
 }
+setTab("overview");
 renderWaterfall([]);
 renderResults([]);
 start();
