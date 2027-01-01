@@ -11,3 +11,4 @@ build/
 results/*
 cluster-*.toml
 *-install.log
+scripts/build_arcade_demo.py
