@@ -239,15 +239,14 @@ system calls are faster in a microVM.
 
 The microVM was 12.5% slower with the same CV. Forking was 2.30x faster than one cold boot.
 
-## Demo videos
+## Demo video
 
-Both videos were recorded with release [`v0.9.0`](https://github.com/jollyroger1480/virtax-perf-arena/releases/tag/v0.9.0). They also show features that are
-not in this version.
+A 56-second 1080p walkthrough of the `v0.9.2` CLI workflow and live dashboard is on YouTube and attached to
+[Release `v0.9.2`](https://github.com/jollyroger1480/virtax-perf-arena/releases/tag/v0.9.2):
 
 | Video | Length | MP4 |
-|---|---|---|
-| [Demo](https://youtu.be/VjlQdBw_oiY) | 1m33s | [1080p](https://github.com/jollyroger1480/virtax-perf-arena/releases/download/v0.9.0/virtax-perf-arena-v0.9.0-arcade-demo.mp4) |
-| [How-to](https://youtu.be/MFXSj2XwgkU) | 58s | [1080p](https://github.com/jollyroger1480/virtax-perf-arena/releases/download/v0.9.0/virtax-perf-arena-v0.9.0-howto-quickstart.mp4) |
+|---|---:|---|
+| [Demo (`v0.9.2`)](https://youtu.be/E2xJJeI-fm0) | 56s | [1080p](https://github.com/jollyroger1480/virtax-perf-arena/releases/download/v0.9.2/virtax-perf-arena-v0.9.2-demo.mp4) |
 
 ## Development
 
