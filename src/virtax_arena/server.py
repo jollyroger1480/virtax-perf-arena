@@ -1,6 +1,7 @@
 """FastAPI dashboard server: JSON endpoints, demo trigger and an SSE stream."""
 from __future__ import annotations
 
+import argparse
 import asyncio
 import datetime as _dt
 import ipaddress
@@ -8,10 +9,9 @@ import json
 import logging
 import os
 import threading
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -416,7 +416,7 @@ async def _read_json_body(request: Request) -> tuple[dict[str, Any] | None, JSON
 
 def _prepare_gate_run(
     body: dict[str, Any],
-) -> tuple[ArenaConfig, dict[str, str | bytes], list[PatchSpec], list[str] | None, int, bool, str]:
+) -> tuple[ArenaConfig, Mapping[str, str | bytes], list[PatchSpec], list[str] | None, int, bool, str]:
     """Validate and resolve a POST /api/gate JSON payload into runnable arena inputs."""
     from virtax_arena.cli import _collect_repo_files, _load_gate_inputs, _parse_cmd
 
@@ -531,7 +531,7 @@ def _prepare_gate_run(
             )
         return config, seed_files, patches, setup_cmd, canary_samples, no_defer_teardown, "inline"
 
-    args = SimpleNamespace(
+    args = argparse.Namespace(
         demo=demo,
         spec=spec,
         patch_dir=patch_dir,
@@ -551,9 +551,9 @@ def _prepare_gate_run(
         no_point_cache=no_point_cache,
         no_defer_teardown=no_defer_teardown,
     )
-    config, seed_files, patches, setup_cmd = _load_gate_inputs(args)
+    config, loaded_seed_files, patches, setup_cmd = _load_gate_inputs(args)
     mode = "demo" if demo else ("spec" if spec else "patch_dir")
-    return config, seed_files, patches, setup_cmd, canary_samples, no_defer_teardown, mode
+    return config, loaded_seed_files, patches, setup_cmd, canary_samples, no_defer_teardown, mode
 
 
 def _run_gate(
@@ -561,7 +561,7 @@ def _run_gate(
     results_dir: Path,
     *,
     config: ArenaConfig,
-    seed_files: dict[str, str | bytes],
+    seed_files: Mapping[str, str | bytes],
     patches: list[PatchSpec],
     setup_cmd: list[str] | None = None,
     canary_samples: int = 0,
