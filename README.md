@@ -1,7 +1,9 @@
 # virtax-perf-arena
 
 [![CI](https://github.com/jollyroger1480/virtax-perf-arena/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jollyroger1480/virtax-perf-arena/actions/workflows/ci.yml)
-![Version 0.9.4](https://img.shields.io/badge/version-0.9.4-22c55e)
+[![Release](https://img.shields.io/github/v/release/jollyroger1480/virtax-perf-arena?color=22c55e)](https://github.com/jollyroger1480/virtax-perf-arena/releases/latest)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ![Buccaneer Salvage — Cap'n Jules](assets/hero.jpg)
 
@@ -188,7 +190,7 @@ keeps other websites from reaching it through your browser.
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/health` | Server status, version (`0.9.2`), and `results_loaded` flags (`arena`, `variance`, `canary`, `gate`, `bench`) |
+| `GET /api/health` | Server status, package version, and `results_loaded` flags (`arena`, `variance`, `canary`, `gate`, `bench`) |
 | `GET /api/cluster` | Latest snapshot, or 503 if none could be taken |
 | `GET /api/history` | Snapshots, oldest first |
 | `GET /api/events?limit=100` | Recent events, oldest first |
@@ -197,7 +199,9 @@ keeps other websites from reaching it through your browser.
 | `GET /api/canary/latest` | Latest A/A noise canary report, or 404 |
 | `GET /api/gate/latest` | Latest gate verdicts, or 404 |
 | `GET /api/bench/latest` | Latest host and guest timing benchmark, or 404 |
-| `POST /api/arena/demo` | 202 when started, 409 if a dashboard run is already active, 403 for cross-origin requests |
+| `GET /api/fs/browse` | Directory listing (`?path=...&mode=dir\|toml\|file&show_hidden=false`) for the dashboard file browser |
+| `POST /api/arena/demo` | Start a demo run (also aliased at `POST /api/demo`); 202 when started, 409 if active, 403 for cross-origin |
+| `POST /api/gate` | Start a gate run from the dashboard; 202 when started, 409 if active, 422 on invalid params, 403 for cross-origin |
 | `GET /api/stream` | SSE: `snapshot`, `event`, `report`, `variance` |
 
 The stream starts with the current state. For scripts, `?limit=N` closes it after N messages and
@@ -206,8 +210,8 @@ The stream starts with the current state. For scripts, `?limit=N` closes it afte
 ## Measured results
 
 Measured on 2026-12-25 with v0.2.0 (variance) and v0.3.0 (the rest), on a single-host Virtax 0.1.21 cluster
-(AMD, build `8c7846ee18fee6db`). Version 0.9.2 has been tested offline only, so these numbers have not been
-repeated with it.
+(AMD, build `8c7846ee18fee6db`). Versions 0.9.2–0.9.4 have been tested offline only, so these numbers have not been
+repeated with them.
 
 ### Demo (`virtax-arena demo --runs 5`, `python:3.12-alpine`, 1 vCPU, 512 MiB)
 

@@ -3,6 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Updated `README.md` with a dynamic GitHub release badge, Python/license badges, current offline-testing note, and full dashboard API table (`GET /api/fs/browse`, `POST /api/gate`).
+- Added `[project.urls]` and PyPI classifiers to `pyproject.toml`.
+
 ## [0.9.4] - 2027-01-02
 
 ### Fixed
