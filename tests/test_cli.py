@@ -584,10 +584,18 @@ def test_repo_files_leave_out_ignored_files_and_links(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     (tmp_path / "outside.txt").write_text("secret")
-    for name, text in {"app.py": "a", "new.py": "n", ".env": "KEY=1", ".gitignore": ".env\n"}.items():
+    for name, text in {
+        "app.py": "a",
+        "new.py": "n",
+        "build.log": "tmp",
+        ".env": "KEY=1",
+        "ca.pem": "PRIVATE",
+        ".gitignore": "build.log\n.env\n",
+    }.items():
         (repo / name).write_text(text)
     (repo / "link.txt").symlink_to(tmp_path / "outside.txt")
-    assert set(cli._collect_repo_files(repo)) == {"app.py", "new.py", ".env", ".gitignore"}
+    # Even outside a git checkout, sensitive files (.env, *.pem) and symlinks stay out.
+    assert set(cli._collect_repo_files(repo)) == {"app.py", "new.py", "build.log", ".gitignore"}
 
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
     subprocess.run(["git", "-C", str(repo), "add", "app.py"], check=True)

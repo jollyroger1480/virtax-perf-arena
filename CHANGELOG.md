@@ -3,6 +3,17 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Exclude sensitive files (`.env`, `.env.*`, `*.pem`, `*.key`, `*.p12`, `*.pfx` case-insensitively, SSH keys, `.virtax-state/`) even when `_collect_repo_files` falls back outside a git checkout.
+- Enforce scheme matching in `_check_same_origin` and catch `PermissionError`/`OSError` cleanly in `/api/gate`.
+- Ensure unattached pre-made probe disks are cleaned up in `run_virtax_benchmark`'s `finally` block if creation fails before attachment.
+- Close a lock race in `PatchArena._defer_or_destroy` / `_drain_pending_teardowns` by checking and clearing `_defer_active` under `_state_lock`.
+- Deep-copy report and variance payloads across `ClusterTelemetry` boundaries so subscriber mutations cannot alias cached state.
+- Replace local `/home/bot/...` placeholder paths in `src/virtax_arena/static/index.html` with generic `/path/to/...` placeholders.
+
 ## [0.9.3] - 2027-01-01
 
 ### Fixed

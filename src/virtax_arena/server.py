@@ -385,11 +385,13 @@ def _parse_optional_str(value: Any, name: str) -> str | None:
 def _check_same_origin(request: Request) -> JSONResponse | None:
     """Reject cross-origin POSTs so other sites cannot trigger microVM runs."""
     origin = request.headers.get("origin")
+    if not origin:
+        return None
     try:
-        origin_host = urlsplit(origin).netloc if origin else None
+        parsed = urlsplit(origin)
     except ValueError:
         return _error(400, "malformed_origin", "The Origin header is not a valid URL")
-    if origin and origin_host != request.headers.get("host"):
+    if parsed.scheme != request.url.scheme or parsed.netloc != request.headers.get("host"):
         return _error(403, "cross_origin", "Cross-origin requests may not start a run")
     return None
 
@@ -933,7 +935,7 @@ def create_app(
                 no_defer_teardown,
                 mode,
             ) = _prepare_gate_run(body or {})
-        except (ValueError, FileNotFoundError) as exc:
+        except (ValueError, FileNotFoundError, PermissionError, OSError) as exc:
             return _error(422, "invalid_params", str(exc))
 
         if not demo_running.acquire(blocking=False):

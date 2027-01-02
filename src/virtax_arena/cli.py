@@ -41,8 +41,10 @@ _SKIP_REPO_DIRS = frozenset({
     ".ruff_cache",
     ".venv",
     ".tox",
+    ".virtax-state",
 })
-_SKIP_REPO_SUFFIXES = frozenset({".pyc", ".pyo"})
+_SKIP_REPO_SUFFIXES = frozenset({".pyc", ".pyo", ".pem", ".key", ".p12", ".pfx"})
+_SKIP_REPO_NAMES = frozenset({".env", "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa"})
 
 
 def _positive_int(text: str) -> int:
@@ -346,7 +348,7 @@ def _collect_repo_files(repo_dir: Path) -> dict[str, bytes]:
         rel = path.relative_to(repo_dir)
         if any(part in _SKIP_REPO_DIRS for part in rel.parts[:-1]):
             continue
-        if path.suffix in _SKIP_REPO_SUFFIXES:
+        if path.suffix.lower() in _SKIP_REPO_SUFFIXES or path.name in _SKIP_REPO_NAMES or path.name.startswith(".env."):
             continue
         seed[rel.as_posix()] = path.read_bytes()
     return seed

@@ -5,6 +5,7 @@ arena runs publish events from another, and HTTP handlers read concurrently.
 """
 from __future__ import annotations
 
+import copy
 import json
 import logging
 import math
@@ -283,24 +284,24 @@ class ClusterTelemetry:
     # -- results -----------------------------------------------------------
 
     def set_last_report(self, report: ArenaReport | dict[str, Any]) -> None:
-        payload = to_jsonable(report)
+        payload = copy.deepcopy(to_jsonable(report))
         with self._lock:
             self._report = payload
-        self._notify("report", payload)
+        self._notify("report", copy.deepcopy(payload))
 
     def get_last_report(self) -> dict[str, Any] | None:
         with self._lock:
-            return self._report
+            return copy.deepcopy(self._report)
 
     def set_last_variance(self, comparison: VarianceComparison | dict[str, Any]) -> None:
-        payload = to_jsonable(comparison)
+        payload = copy.deepcopy(to_jsonable(comparison))
         with self._lock:
             self._variance = payload
-        self._notify("variance", payload)
+        self._notify("variance", copy.deepcopy(payload))
 
     def get_last_variance(self) -> dict[str, Any] | None:
         with self._lock:
-            return self._variance
+            return copy.deepcopy(self._variance)
 
     def load_saved_results(self, results_dir: Path) -> None:
         """Load results saved by earlier runs. Missing or corrupt files are skipped."""

@@ -876,11 +876,11 @@ class PatchArena:
         result: CandidateResult | None,
     ) -> bool:
         """Queue a fork (and any unhanded disk) for quiet-window teardown, or remove it now."""
-        if self._defer_active:
-            if machine_id is not None or unhanded_disk_id is not None:
-                with self._state_lock:
+        with self._state_lock:
+            if self._defer_active:
+                if machine_id is not None or unhanded_disk_id is not None:
                     self._pending_teardowns.append((machine_id, unhanded_disk_id, result))
-            return True
+                return True
         if unhanded_disk_id is not None:
             self._remove_disk(client, unhanded_disk_id)
         if machine_id is not None:
@@ -890,6 +890,7 @@ class PatchArena:
     def _drain_pending_teardowns(self) -> None:
         """Destroy all deferred forks and unhanded disks in parallel after benchmarking completes."""
         with self._state_lock:
+            self._defer_active = False
             pending, self._pending_teardowns = list(self._pending_teardowns), []
         if not pending:
             return

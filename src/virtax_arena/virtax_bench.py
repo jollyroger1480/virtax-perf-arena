@@ -446,6 +446,7 @@ def run_virtax_benchmark(
     fork_scaling: list[ForkScalePoint] = []
     probe_machine_id: str | None = None
     probe_disks: list[str] = []
+    unattached_probe_disk: str | None = None
 
     try:
         _golden_id, point_id, cold_boot_ms, point_capture_ms = arena.prepare_golden(
@@ -457,6 +458,7 @@ def run_virtax_benchmark(
         if cfg.premake_disks:
             probe_disks = arena._premake_fork_disks(client, point_id, 1)
         probe_disk = probe_disks.pop(0) if probe_disks else None
+        unattached_probe_disk = probe_disk
         fork_spec: Any = (
             virtax.FromPoint(point=point_id, disk=probe_disk)
             if probe_disk is not None
@@ -469,6 +471,7 @@ def run_virtax_benchmark(
             arena._name("bench-probe"),
             labels=arena._labels("fork", arena_candidate="virtax-bench-probe"),
         )
+        unattached_probe_disk = None
         guest_fork_ms = max(0.0, _now_ms() - t0)
         probe_machine_id = _ref_id(machine)
 
@@ -492,6 +495,8 @@ def run_virtax_benchmark(
             )
             fork_scaling.append(point)
     finally:
+        if unattached_probe_disk is not None:
+            arena._remove_disk(client, unattached_probe_disk)
         for leftover in probe_disks:
             arena._remove_disk(client, leftover)
         if probe_machine_id is not None:
