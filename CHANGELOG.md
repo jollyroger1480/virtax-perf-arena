@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.9.4] - 2027-01-02
 
 ### Fixed
 
@@ -12,7 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Ensure unattached pre-made probe disks are cleaned up in `run_virtax_benchmark`'s `finally` block if creation fails before attachment.
 - Close a lock race in `PatchArena._defer_or_destroy` / `_drain_pending_teardowns` by checking and clearing `_defer_active` under `_state_lock`.
 - Deep-copy report and variance payloads across `ClusterTelemetry` boundaries so subscriber mutations cannot alias cached state.
-- Replace local `/home/bot/...` placeholder paths in `src/virtax_arena/static/index.html` with generic `/path/to/...` placeholders.
+- Replace machine-specific placeholder paths in `src/virtax_arena/static/index.html` with generic `/path/to/...` placeholders.
+
+### Changed
+
+- Updated GitHub Actions workflow (`actions/checkout` and `actions/setup-python`) to v7 (Node 24).
 
 ## [0.9.3] - 2027-01-01
 
